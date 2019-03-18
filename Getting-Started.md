@@ -18,8 +18,7 @@ Latest binary builds are always available at:
 2. Run `StartIW4MAdmin.sh` (Linux)
 2. Configure **IW4MAdmin**
 ### Updating
-1. Extract newer version of **IW4MAdmin** into pre-existing **IW4MAdmin** folder and overwrite existing files
-- _Your configuration and database will be saved_
+1. Extract newer version of **IW4MAdmin** into pre-existing **IW4MAdmin** folder and overwrite existing files  (_Your configuration and database will be saved_)
 ---
 ### Help
 Feel free to join the **IW4MAdmin** [Discord](https://discord.gg/ZZFK5p3)  
