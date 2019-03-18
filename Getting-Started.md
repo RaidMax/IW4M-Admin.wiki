@@ -2,8 +2,8 @@
 **IW4MAdmin** is an administration tool for [IW4x](https://iw4xcachep26muba.onion.link/), [Plutonium T6](https://forum.plutonium.pw/category/33/plutonium-t6), [Tekno MW3](https://www.teknomw3.pw) and most [Call of Duty® dedicated servers](https://store.steampowered.com/search/?term=call%20of%20duty&category1=998). It allows complete control of your server; from changing maps, to banning players, **IW4MAdmin** monitors and records activity on your server(s). With plugin support, extending its functionality is a breeze.
 ### Download
 Latest binary builds are always available at:
-- [RaidMax](https://raidmax.org/IW4MAdmin)  
-- [GitHub](https://github.com/RaidMax/IW4M-Admin/releases)
+- [RaidMax.org](https://raidmax.org/IW4MAdmin)  
+- [GitHub &mdash; Releases](https://github.com/RaidMax/IW4M-Admin/releases)
 
 ---
 ### Setup
