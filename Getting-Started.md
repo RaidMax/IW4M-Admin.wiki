@@ -3,7 +3,7 @@
 ### Download
 Latest binary builds are always available at:
 - [RaidMax.org](https://raidmax.org/IW4MAdmin)  
-- [GitHub &mdash; Releases](https://github.com/RaidMax/IW4M-Admin/releases)
+- [GitHub &ndash; Releases](https://github.com/RaidMax/IW4M-Admin/releases)
 
 ---
 ### Setup
