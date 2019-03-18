@@ -11,8 +11,7 @@ Latest binary builds are always available at:
 #### Prerequisites
 * [.NET Core 2.2 Runtime](https://www.microsoft.com/net/download) *or newer*  
 #### Installation
-1. Install .NET Core Runtime
-   - [Installation guide for Linux](https://www.ostechnix.com/how-to-install-microsoft-net-core-sdk-on-linux/)
+1. Install .NET Core Runtime [Installation guide for Linux](https://www.ostechnix.com/how-to-install-microsoft-net-core-sdk-on-linux/)
 2.  Extract `IW4MAdmin-<version>.zip`  
 #### Launching
 Windows
