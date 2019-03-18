@@ -1,1 +1,0 @@
-This will hold the getting started content (mostly pulled from the readme)
