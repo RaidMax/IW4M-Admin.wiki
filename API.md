@@ -38,7 +38,7 @@ GET `api/client/find`
 ```
 
 ## Stats
-### Get Client Stats
+### Get Client Stats Request
 GET `api/stats/{clientId}`
 | Parameter | Method | Description                                    | Type    | Validation                     | Default    |
 |-----------|--------|------------------------------------------------|---------|--------------------------------|------------|
