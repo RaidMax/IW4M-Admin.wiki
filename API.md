@@ -47,6 +47,7 @@ GET `api/stats/{clientId}`
 ### Get Client Stats Response (Array)
 | Name               | Description                                  | Type     |
 |--------------------|----------------------------------------------|----------|
+| name               | Last used client name                        | Integer  |
 | ranking            | Client ranking on the server                 | Integer  |
 | kills              | Number of kills                              | Integer  |
 | deaths             | Number of kills                              | Integer  |
