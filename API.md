@@ -62,6 +62,7 @@ GET `api/stats/{clientId}`
 ```json
 [
    {
+      "name": "/dev/../",
       "ranking":125,
       "kills":8,
       "deaths":21,
