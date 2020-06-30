@@ -15,4 +15,4 @@
 ### Application
 | Name               | Description                                            | Validation                                        | Default |
 |--------------------|--------------------------------------------------------|---------------------------------------------------|---------|
-|MasterUrl           | HTTP Url location of the master server                 | HTTP Uri                                          | http://fn-p.master.threadsafe.sh/|
+|MasterUrl           | HTTP Url location of the master server                 | HTTP Uri                                          | https://fn-p.master.threadsafe.sh/|
