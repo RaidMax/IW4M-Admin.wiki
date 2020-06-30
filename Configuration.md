@@ -11,3 +11,8 @@
 | ReservedSlotNumber | Number of client slots to reserve for privileged users | 0-32                                              | 0       |
 | GameLogServerUrl   | HTTP Url for the Game Log Server                       | HTTP endpoint                                     | null    |
 | CustomHostname     | Override server title (hostname)                       | Length >= 3 &mdash; Length <= 128                 | null    |
+
+### Application
+| Name               | Description                                            | Validation                                        | Default |
+|--------------------|--------------------------------------------------------|---------------------------------------------------|---------|
+|MasterUrl           | HTTP Url location of the master server                 | HTTP Uri                                          | http://fn-p.master.threadsafe.sh/|
