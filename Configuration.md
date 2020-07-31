@@ -16,3 +16,4 @@
 | Name               | Description                                            | Validation                                        | Default |
 |--------------------|--------------------------------------------------------|---------------------------------------------------|---------|
 |MasterUrl           | HTTP Url location of the master server                 | HTTP Uri                                          | https://fn-p.master.threadsafe.sh/|
+|CommandPrefix       | Prefix indicating the chat message is a command        | Not empty                                         | !        |
