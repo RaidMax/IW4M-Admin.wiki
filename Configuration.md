@@ -13,7 +13,8 @@
 | CustomHostname     | Override server title (hostname)                       | Length >= 3 &mdash; Length <= 128                 | null    |
 
 ### Application
-| Name               | Description                                            | Validation                                        | Default |
-|--------------------|--------------------------------------------------------|---------------------------------------------------|---------|
-|MasterUrl           | HTTP Url location of the master server                 | HTTP Uri                                          | https://fn-p.master.threadsafe.sh/|
-|CommandPrefix       | Prefix indicating the chat message is a command        | Not empty                                         | !        |
+| Name                  | Description                                               | Validation                                        | Default |
+|-----------------------|-----------------------------------------------------------|---------------------------------------------------|---------|
+|MasterUrl              | HTTP Url location of the master server                    | HTTP Uri                                          | https://fn-p.master.threadsafe.sh/|
+|CommandPrefix          | Prefix indicating the chat message is a command           | Not empty                                         | !        |
+|BroadcastCommandPrefix | Prefix indicating the chat message is a broadcast command | Not empty                                         | @        |
