@@ -16,5 +16,6 @@
 | Name                  | Description                                               | Validation                                        | Default |
 |-----------------------|-----------------------------------------------------------|---------------------------------------------------|---------|
 |MasterUrl              | HTTP Url location of the master server                    | HTTP Uri                                          | https://fn-p.master.threadsafe.sh/|
+|ManualWebfrontURL              | URL for webfront (useful for things like [YADB](https://forum.awog.at/topic/89/release-yadb-yet-another-discord-bridge))                    | HTTP Uri                                          | null|
 |CommandPrefix          | Prefix indicating the chat message is a command           | Not empty                                         | !        |
 |BroadcastCommandPrefix | Prefix indicating the chat message is a broadcast command | Not empty                                         | @        |
