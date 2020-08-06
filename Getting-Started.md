@@ -5,7 +5,9 @@ Latest binary builds are always available at:
 
 ---
 ### Setup
-**IW4MAdmin** requires minimal effort to get up and running.
+**IW4MAdmin** requires minimal effort to get up and running.  
+See the [FAQ](https://github.com/RaidMax/IW4M-Admin/wiki/FAQ) for walkthrough videos .
+
 #### Prerequisites
 * [.NET Core 3.1.x Runtime](https://www.microsoft.com/net/download) *or newer*
     * [Direct Download (Windows)](https://dotnet.microsoft.com/download/dotnet-core/thank-you/runtime-aspnetcore-3.1.6-windows-hosting-bundle-installer)
