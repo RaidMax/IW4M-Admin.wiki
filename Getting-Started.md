@@ -8,7 +8,7 @@ Latest binary builds are always available at:
 **IW4MAdmin** requires minimal effort to get up and running.
 #### Prerequisites
 * [.NET Core 3.1.x Runtime](https://www.microsoft.com/net/download) *or newer*
-    * [Direct Download (Windows)](https://dotnet.microsoft.com/download/dotnet-core/thank-you/runtime-aspnetcore-3.1.4-windows-hosting-bundle-installer)
+    * [Direct Download (Windows)](https://dotnet.microsoft.com/download/dotnet-core/thank-you/runtime-aspnetcore-3.1.6-windows-hosting-bundle-installer)
     * [Package Installation (Linux)](https://docs.microsoft.com/en-us/dotnet/core/install/linux-package-manager-ubuntu-1910)
 #### Installation
 1. Install .NET Core Runtime
