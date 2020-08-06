@@ -42,8 +42,6 @@
 
 _These commands include all shipped plugin commands._
 
----
-
 ## Player Identification
 All players are identified 5 separate ways   
 1. `npID/GUID/XUID` - The ID corresponding to the player's hardware or forum account   
@@ -59,8 +57,6 @@ The `Client ID` is specified by prefixing a player's reference number with `@`.
 For example, `@123` would reference the player with a `Client ID` of 123.  
 
 **All commands that require a `target` look at the `first argument` for a form of player identification**
-
----
 
 ## Additional Command Examples
 `setlevel`
