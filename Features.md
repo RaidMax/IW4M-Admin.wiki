@@ -1,7 +1,5 @@
-## Webfront
-### Custom Display Hostname
-You can provide a custom display server title (hostname) by setting the `CustomHostname` value in `IW4MAdminSettings.json`  
-[Feature Request Reference](https://github.com/RaidMax/IW4M-Admin/issues/137)  
-[Configuration](Configuration#servers)  
+## Features
 
+IW4MAdmin has many features, such as the ability to kick/ban players, report cheaters, and more. 
 
+See [Commands](https://github.com/RaidMax/IW4M-Admin/wiki/Commands) for more.
