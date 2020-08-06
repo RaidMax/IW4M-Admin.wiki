@@ -12,7 +12,7 @@ See the [FAQ](https://github.com/RaidMax/IW4M-Admin/wiki/FAQ) for walkthrough vi
    * [Direct Download (Windows)](https://dotnet.microsoft.com/download/dotnet-core/thank-you/runtime-aspnetcore-3.1.6-windows-hosting-bundle-installer)
    * [Package Installation (Linux)](https://docs.microsoft.com/en-us/dotnet/core/install/linux-package-manager-ubuntu-1910)
 
-## Installation
+## Installing
 1. Install .NET Core Runtime
 2. Extract `IW4MAdmin-<version>.zip`  
 
