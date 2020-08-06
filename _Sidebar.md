@@ -1,5 +1,6 @@
   * [Home](https://github.com/RaidMax/IW4M-Admin/wiki/Home)
   * [Getting Started](https://github.com/RaidMax/IW4M-Admin/wiki/Getting-Started)
+  * [FAQ](https://github.com/RaidMax/IW4M-Admin/wiki/FAQ)
   * [Features](https://github.com/RaidMax/IW4M-Admin/wiki/Features)
 	* [Commands](https://github.com/RaidMax/IW4M-Admin/wiki/Commands)
 	* [Plugins](https://github.com/RaidMax/IW4M-Admin/wiki/Plugins)
