@@ -1,4 +1,7 @@
-### Webfront
+The webfront is a web-based user interface that allows you to see an overview of your servers and execute commands as if you were ingame.
+
+## Pages
+
 `Home`
 * Shows an overview of the monitored server(s)
 
