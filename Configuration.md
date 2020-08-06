@@ -158,4 +158,3 @@ If you wish to further customize your experience of **IW4MAdmin**, the following
 	* Specifies the name of the map as returned by the game (usually the file name sans the file extension)
 * `Alias`
 	* Specifies the display name of the map (as seen while loading in)
-___
