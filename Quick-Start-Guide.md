@@ -44,3 +44,7 @@ Linux
 ### Help
 Feel free to join the **IW4MAdmin** [Discord](https://discord.gg/ZZFK5p3)  
 If you come across an issue,  bug, or feature request please post an [issue](https://github.com/RaidMax/IW4M-Admin/issues)
+
+---
+
+[See Configuration for more information](https://github.com/RaidMax/IW4M-Admin/wiki/Configuration)
