@@ -1,4 +1,3 @@
-### Commands
 |Name              |Alias|Description        |Requires Target|Syntax           |Required Level|
 |--------------| -----| --------------------------------------------------------| -----------------| -------------| ---------------|
 |prune|pa|demote any trusted clients that have not connected recently (defaults to 30 days)|False|!pa \<optional inactive days\>|Owner|
@@ -45,7 +44,7 @@ _These commands include all shipped plugin commands._
 
 ---
 
-#### Player Identification
+## Player Identification
 All players are identified 5 separate ways   
 1. `npID/GUID/XUID` - The ID corresponding to the player's hardware or forum account   
 2. `IP` - The player's IP Address   
@@ -63,7 +62,7 @@ For example, `@123` would reference the player with a `Client ID` of 123.
 
 ---
 
-#### Additional Command Examples
+## Additional Command Examples
 `setlevel`
 - _shortcut_ - `sl`
 - _Parameter 1_ - Player to modify level of
