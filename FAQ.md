@@ -24,7 +24,7 @@ rcon_password "this is right"
 - You can verify this by entering `net_port` or `get net_port` (for Plutonium T6/IW5) into the server console and comparing the output with IW4MAdmin configuration to make sure they are **identical**.
 
 **Your router may not support NAT Loopback**  
-- If you are hosting from a home PC, try changing your server IP in the IW4MAdmin configuration to 127.0.0.1
+- If you are hosting from a home PC, and using your external IP Address, try changing your server IP in the IW4MAdmin configuration to 127.0.0.1
 
 ### Commands not responding
 **Make sure your game log file is being created and log sync is turned on**  
