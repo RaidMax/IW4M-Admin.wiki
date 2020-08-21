@@ -8,7 +8,7 @@ Latest binary builds are always available at:
 See the [FAQ](https://github.com/RaidMax/IW4M-Admin/wiki/FAQ) for walkthrough videos .
 
 ## Prerequisites
-* [.NET Core 3.1.x Runtime](https://www.microsoft.com/net/download) *or newer*
+* [.NET Core 3.1.x Runtime](https://www.microsoft.com/net/download)
    * [Direct Download (Windows)](https://dotnet.microsoft.com/download/dotnet-core/thank-you/runtime-aspnetcore-3.1.6-windows-hosting-bundle-installer)
    * [Package Installation (Linux)](https://docs.microsoft.com/en-us/dotnet/core/install/linux-package-manager-ubuntu-1910)
 
