@@ -73,8 +73,8 @@ If you wish to further customize your experience of **IW4MAdmin**, the following
 |-----------------------|-----------------------------------------------------------|---------------------------------------------------|---------|
 |WebfrontBindUrl		| Specifies the address and port the webfront will listen on.| HTTP Uri											| http://0.0.0.0:1624
 |ManualWebfrontUrl      | URL for webfront (useful for things like [YADB](https://forum.awog.at/topic/89/release-yadb-yet-another-discord-bridge))                    | HTTP Uri                                          | null|
-|WebfrontPrimaryColor	| Hex Value for the Primary Webfront color.					| Hex Color Code									| #
-|WebfrontSecondaryColor	| Hex Value for the Secondary Webfront color.					| Hex Color Code									| #
+|WebfrontPrimaryColor	| Hex Value for the Primary Webfront color.					| Hex Color Code									| --
+|WebfrontSecondaryColor	| Hex Value for the Secondary Webfront color.					| Hex Color Code									| --
 |WebfrontCustomBranding	| Name of application.										| Text												| IW4MAdmin
 |CommandPrefix          | Prefix indicating the chat message is a command           | Not empty                                         | !        |
 |BroadcastCommandPrefix | Prefix indicating the chat message is a broadcast command | Not empty                                         | @        |
