@@ -6,6 +6,8 @@
 	* [Plugins](https://github.com/RaidMax/IW4M-Admin/wiki/Plugins)
 	* [API](https://github.com/RaidMax/IW4M-Admin/wiki/API)
 	* [Searching](https://github.com/RaidMax/IW4M-Admin/wiki/Searching)
+  * [Plugin Development](https://github.com/RaidMax/IW4M-Admin/wiki/Plugin-Development)
+	* [Examples](https://github.com/RaidMax/IW4M-Admin/wiki/Plugin-Examples)
   * [Configuration](https://github.com/RaidMax/IW4M-Admin/wiki/Configuration)
   * [Game Log Server](https://github.com/RaidMax/IW4M-Admin/wiki/Game-Log-Server)
   * [Webfront](https://github.com/RaidMax/IW4M-Admin/wiki/Webfront)
