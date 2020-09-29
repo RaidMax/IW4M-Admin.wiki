@@ -1,4 +1,4 @@
-## Extending Plugins
+You can extend the functionality of IW4MAdmin by writing your own plugins.
 
 ### NuGet Package
 The NuGet package for **IW4MAdmin's** "Shared Library" can be obtained from the [NuGet Gallery](https://www.nuget.org/packages/RaidMax.IW4MAdmin.SharedLibraryCore)
