@@ -76,6 +76,7 @@ If you wish to further customize your experience of **IW4MAdmin**, the following
 |WebfrontPrimaryColor	| Hex Value for the Primary Webfront color.					| Hex Color Code									| --
 |WebfrontSecondaryColor	| Hex Value for the Secondary Webfront color.					| Hex Color Code									| --
 |WebfrontCustomBranding	| Name of application.										| Text												| IW4MAdmin
+|ContactUri             | Website/email/etc.. that users can contact the administrator on               | Text                          | this server's website|
 |CommandPrefix          | Prefix indicating the chat message is a command           | Not empty                                         | !        |
 |BroadcastCommandPrefix | Prefix indicating the chat message is a broadcast command | Not empty                                         | @        |
 |MasterUrl              | HTTP Url location of the master server                    | HTTP Uri                                          | http://api.raidmax.org:5000|
