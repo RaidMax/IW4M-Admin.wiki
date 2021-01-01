@@ -87,6 +87,8 @@ If you wish to further customize your experience of **IW4MAdmin**, the following
 |RConPollRate			| Specifies (in milliseconds) how often to poll each server for updates | Number								| 5000
 |AutoMessagePeriod		| Specifies (in seconds) how often messages should be broadcasted to each server | Number						| 60
 |GlobalRules			| Specifies the list of rules that apply to **all** servers` | Not empty										| []
+|BanDurations                   | Specifies the dropdown ban duration list for webfront bans | Not empty | 1h, 6h, 1d, 2d, 1w, 4w |
+|PresetPenaltyReasons               | Specifies the dropdown penalty reason list for webfront | Not empty | afk, ci |
 
 
 `AutoMessages`
