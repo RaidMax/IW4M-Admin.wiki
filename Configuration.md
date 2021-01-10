@@ -89,6 +89,7 @@ If you wish to further customize your experience of **IW4MAdmin**, the following
 |GlobalRules			| Specifies the list of rules that apply to **all** servers` | Not empty										| []
 |BanDurations                   | Specifies the dropdown ban duration list for webfront bans | Not empty | 1h, 6h, 1d, 2d, 1w, 4w |
 |PresetPenaltyReasons               | Specifies the dropdown penalty reason list for webfront | Not empty | afk, ci |
+|EnablePrivilegedUserPrivacy | Hides privileged user levels and chat history from guests on webfront | True or False | False | 
 
 
 `AutoMessages`
