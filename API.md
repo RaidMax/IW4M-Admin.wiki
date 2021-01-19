@@ -42,7 +42,7 @@ POST `api/client/<clientId>/login`
 | Parameter | Method    | Description                                    | Type    | Validation                     | Default    |
 |-----------|-----------|------------------------------------------------|---------|--------------------------------|------------|
 | clientId  | URI/Route | Client identifier                              | Integer | Required                       | --         |
-
+| password  | POST Body | Client password                                | String  | Required                       | --         |
 
 **Adds cookie with key `.AspNetCore.Cookies` to be used to authenticate subsequent requests**
 
@@ -51,7 +51,6 @@ POST `api/client/<clientId>/logout`
 | Parameter | Method    | Description                                    | Type    | Validation                     | Default    |
 |-----------|-----------|------------------------------------------------|---------|--------------------------------|------------|
 | clientId  | URI/Route | Client identifier                              | Integer | Required                       | --         |
-| password  | POST Body | Client password                                | String  | Required                       | --         |
 
 **Invalidates and removes cookie with key `.AspNetCore.Cookies`**
 
