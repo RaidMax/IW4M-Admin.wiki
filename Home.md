@@ -11,5 +11,5 @@ This version type is released as new feature requests and bug-fixes are pushed.
 
 Both versions are tested before release, but the `Prerelease` version has a higher chance of small unintentional bugs while implementing new features. 
 
-_Note unless otherwise specified all documentation is valid for the pre-release version of **IW4MAdmin**.  
+_Unless otherwise specified all documentation is valid for the pre-release version of **IW4MAdmin**.  
 As such, you may find documentation for features that are not yet available in the latest verified version_
