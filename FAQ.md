@@ -8,6 +8,8 @@ Please watch the following videos that walkthrough the background and initial se
 
 ## Common Issues
 ### Could not communicate with [IP:Port]
+### OR
+### Reached maximum retry attempts to send RCon data to server
 This is always a configuration error.  
 Note &mdash; IW4MAdmin configuration is stored as a text file in `Configuration/IW4MAdminSettings.json`  
 
