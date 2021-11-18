@@ -27,7 +27,7 @@ rcon_password "this is right"
 
 **Note for Tekno MW3**
 - You must use the auth port `8766` (default)
-- You must use the following launch parameters `-enable_rcon -enable_b3 -secure_b3`
+- You must use the following server launch parameters `-enable_rcon -enable_b3 -secure_b3`
 
 **Your router may not support NAT Loopback**  
 - If you are hosting from a home PC, and using your external IP Address, try changing your server IP in the IW4MAdmin configuration to 127.0.0.1
