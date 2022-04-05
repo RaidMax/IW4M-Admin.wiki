@@ -26,6 +26,8 @@ Linux
 2. Run `./StartIW4MAdmin.sh`
 3. Configure **IW4MAdmin**
 
+**If you run into an issue or error, take a look at the [FAQ](https://github.com/RaidMax/IW4M-Admin/wiki/FAQ) for common issues and the [Knowledge Base](https://github.com/RaidMax/IW4M-Admin/wiki/Knowledge-Base) for extra insights.**
+
 ## First Steps
 1. Go ingame and type via the **ingame chat** `!owner` to claim ownership (full admin permissions) of the server
 2. Login to the webfront by accessing http://<machine_ip_here>:1624 and clicking on the key icon
@@ -49,5 +51,6 @@ Use the provided `UpdateIW4MAdmin` script to download and install automatically
 | -Directory (d)           | Directory to install to                                   |
 
 ## Help
-Feel free to join the **IW4MAdmin** [Discord](https://discord.gg/ZZFK5p3)  
+Feel free to join the **IW4MAdmin** [Discord](https://discord.gg/ZZFK5p3)   
+Take a look at the [FAQ](https://github.com/RaidMax/IW4M-Admin/wiki/FAQ) for common issues and the [Knowledge Base](https://github.com/RaidMax/IW4M-Admin/wiki/Knowledge-Base) for extra insights.  
 If you come across an issue, bug, or feature request please post an [issue](https://github.com/RaidMax/IW4M-Admin/issues)
