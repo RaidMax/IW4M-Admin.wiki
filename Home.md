@@ -2,6 +2,10 @@
 
 It allows complete control of your server; from changing maps, to banning players, **IW4MAdmin** monitors and records activity on your server(s). With plugin support, extending its functionality is a breeze. 
 
+#### If you are new to IW4MAdmin, check out the [Getting Started](https://github.com/RaidMax/IW4M-Admin/wiki/Getting-Started) page.
+
+***
+
 ### Versions
 #### Verified
 This version type is released at a slower pace and includes features after they have been adopted and tested for some time. 
