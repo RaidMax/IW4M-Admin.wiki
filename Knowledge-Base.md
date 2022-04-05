@@ -1,5 +1,4 @@
-## Knowledge Base
-#### This page encapsulates a set of questions and answers in no particular order that users of IW4MAdmin may find useful.
+### This page encapsulates a set of questions and answers in no particular order that users of IW4MAdmin may find useful.
 
 ### What is "http://0.0.0.0:1624" and should I modify it?
 `0.0.0.0` is a string symbol used to represent a set of IP Addresses.  
