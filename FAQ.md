@@ -17,10 +17,10 @@ Note &mdash; IW4MAdmin configuration is stored as a text file in `Configuration/
 rcon_password "this is right"
 ```
 
-- You can verify this by entering `rcon_password` or `get rcon_password` (for Plutonium T6/IW5) into the server console and comparing the output with IW4MAdmin configuration to make sure they are **identical**.
+- You can verify this by entering `rcon_password` into the server console and comparing the output with IW4MAdmin configuration to make sure they are **identical**.
 
 **Make sure the port the server is running on matches what you entered for IW4MAdmin**
-- You can verify this by entering `net_port` or `get net_port` (for Plutonium T6/IW5) into the server console and comparing the output with IW4MAdmin configuration to make sure they are **identical**.
+- You can verify this by entering `net_port` into the server console and comparing the output with IW4MAdmin configuration to make sure they are **identical**.
 
 **Note for Tekno MW3**
 - You must use the auth port `8766` (default)
