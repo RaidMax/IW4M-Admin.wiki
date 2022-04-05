@@ -1,6 +1,7 @@
   * [Home](https://github.com/RaidMax/IW4M-Admin/wiki/Home)
   * [Getting Started](https://github.com/RaidMax/IW4M-Admin/wiki/Getting-Started)
   * [FAQ](https://github.com/RaidMax/IW4M-Admin/wiki/FAQ)
+  * [Knowledge Base](https://github.com/RaidMax/IW4M-Admin/wiki/Knowledge-Base)
   * [Features](https://github.com/RaidMax/IW4M-Admin/wiki/Features)
 	* [Commands](https://github.com/RaidMax/IW4M-Admin/wiki/Commands)  
     * [Permission Sets](https://github.com/RaidMax/IW4M-Admin/wiki/Permission-Sets)
