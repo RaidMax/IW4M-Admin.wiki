@@ -56,7 +56,7 @@ rcon_password "this is right"
 
 *** 
 
-### How do I add more servers after IW4MAdmin is already configured?
+## How do I add more servers after IW4MAdmin is already configured?
 Open up `IW4MAdminSettings.json`, scroll down to the `Servers` section and add a new entry.  
 For a list of acceptable RCon/event parsers, see [Parser Names](https://github.com/RaidMax/IW4M-Admin/wiki/Configuration#parser-names).   
 **`EventParser` and `RConParser` should be the same.**
