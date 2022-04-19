@@ -27,7 +27,7 @@ Permissions are separated into component and access pairs, separated with a `.`
 - `Delete`
 
 *The asterisk (\*) character is used to denote all permissions*.  
-*The minus (-) character prefix is used to denote removed permissions,*
+*The minus (-) character prefix is used to denote removed permissions*  
 **This set of components will grow as the system is further implemented**.
 
 ## Examples
@@ -42,3 +42,6 @@ Permissions are separated into component and access pairs, separated with a `.`
 
 ### Read IP Address and Alias Updates
 `"Moderator": ["IPAddress.Read", "MetaAliasUpdate.Read"]`
+
+### All Permissions Except Console Page
+``"Moderator": ["*", "-ConsolePage.Read"]``
