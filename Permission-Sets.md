@@ -21,10 +21,10 @@ Permissions are separated into component and access pairs, separated with a `.`
 `AdminMenu`  
 
 ### Available Access Levels
-- `Read`
-- `Update`
-- `Create`
-- `Delete`
+`Read`  
+`Update`  
+`Create`  
+`Delete`  
 
 *The asterisk (\*) character is used to denote all permissions*.  
 *The minus (-) character prefix is used to denote removed permissions*  
@@ -38,10 +38,10 @@ Permissions are separated into component and access pairs, separated with a `.`
 `"Moderator": ["*"]`
 
 ### Read IP Address
-`"Moderator": ["IPAddress.Read"]`
+`"Moderator": ["ClientIPAddress.Read"]`
 
 ### Read IP Address and Alias Updates
-`"Moderator": ["IPAddress.Read", "MetaAliasUpdate.Read"]`
+`"Moderator": ["ClientIPAddress.Read", "MetaAliasUpdate.Read"]`
 
 ### All Permissions Except Console Page
 ``"Moderator": ["*", "-ConsolePage.Read"]``
