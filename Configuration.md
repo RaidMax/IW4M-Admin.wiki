@@ -138,6 +138,7 @@ If you wish to further customize your experience of **IW4MAdmin**, the following
 | CoD4x                          | CoD4x Parser                        |
 | Plutonium IW5                  | Plutonium IW5 Parser                |
 | Plutonium T6                   | Plutonium T6 Parser                 |
+| Plutonium T5                   | Plutonium T5 Parser                 |
 | Plutonium T4 (Multiplayer)     | Plutonium T4 MP Parser              |
 | Plutonium T4 (CO-OP & Zombies) | Plutonium T4 CO-OP/Zombies Parser   |
 | Tekno MW3                      | Tekno MW3 Parser                    |
