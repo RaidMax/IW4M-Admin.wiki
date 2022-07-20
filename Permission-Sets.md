@@ -18,12 +18,12 @@ Permissions are separated into component and access pairs, separated with a `.`
 `AuditPage`  
 `RecentPlayersPage`  
 `ProfilePage`  
-`AdminMenu`  
+`AdminMenu`
+`ClientNote`  
 
 ### Available Access Levels
 `Read`  
-`Update`  
-`Create`  
+`Write` 
 `Delete`  
 
 *The asterisk (\*) character is used to denote all permissions*.  
