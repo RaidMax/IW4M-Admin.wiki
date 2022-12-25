@@ -49,7 +49,7 @@ There is an open PR to resolve this https://github.com/XLabsProject/iw4x-client/
 *** 
 
 ### How do I know what was changed in each update? / Should I update every time a new release is published?
-Although there is no explicit change log due to the nature of [rolling releases](https://en.wikipedia.org/wiki/Rolling_release), the [Github Releases](https://tracker.iplocation.net/hnns/) includes a commit changes section which outline the high level changes for a given release.  
+Although there is no explicit change log due to the nature of [rolling releases](https://en.wikipedia.org/wiki/Rolling_release), the [Github Releases](https://github.com/RaidMax/IW4M-Admin/releases) includes a commit changes section which outline the high level changes for a given release.  
 View the [versions definition](https://github.com/RaidMax/IW4M-Admin/wiki#versions) to see which release cadence works best for you.
 
 ***
