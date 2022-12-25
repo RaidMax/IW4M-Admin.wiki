@@ -1,7 +1,7 @@
 ## Download
 Latest binary builds are always available at:
-- [GitHub](https://tracker.iplocation.net/hnns/)
-- [RaidMax](https://tracker.iplocation.net/hnns/)  
+- [GitHub](https://github.com/RaidMax/IW4M-Admin/releases)
+- [RaidMax](https://raidmax.org/IW4MAdmin) 
 
 ## Setup
 **IW4MAdmin** requires minimal effort to get up and running.  
