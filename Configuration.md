@@ -145,6 +145,7 @@ If you wish to further customize your experience of **IW4MAdmin**, the following
 | Rekt T5m                       | RektT5m Parser                      |
 | T4 (World at War Retail)       | Call of Duty 5: World at War Parser |
 | T7 (Black Ops 3 Retail)        | Black Ops 3 Parser                  |
+| BOIII (X Labs T7)              | BOIII Parser
 | Modern Warfare Remastered      | H1-Mod Parser                       |
 | CS: GO                         | CS:GO Parser                        |
 | CS: GO /w SourceMod            | CS:GO (SourceMod) Parser            |
