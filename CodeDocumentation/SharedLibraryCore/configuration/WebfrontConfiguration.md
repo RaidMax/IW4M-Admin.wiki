@@ -20,6 +20,7 @@
 ## Details
 ### Constructors
 #### WebfrontConfiguration
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Data/Migrations/MySql/20180601172317_AddActivityAmount.Designer.cs#L18)
 ```csharp
 public WebfrontConfiguration()
 ```

@@ -27,6 +27,7 @@ defines the capabilities of game server instance factory
 
 ### Methods
 #### CreateServer
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Data/Models/Vector3.cs#L11)
 ```csharp
 public Server CreateServer(ServerConfiguration config, IManager manager)
 ```

@@ -20,7 +20,7 @@ SharedLibraryCore.Events.Game.ClientGameEvent --> SharedLibraryCore.Events.Game.
 #### Public  properties
 | Type | Name | Methods |
 | --- | --- | --- |
-| `EFClient` | [`Consumer`](#consumer) | `get` |
+| [`EFClient`](../../../../../data/models/client/EFClient.md) | [`Consumer`](#consumer) | `get` |
 | `string` | [`PerkName`](#perkname) | `get, init` |
 
 ## Details
@@ -31,6 +31,7 @@ SharedLibraryCore.Events.Game.ClientGameEvent --> SharedLibraryCore.Events.Game.
 
 ### Constructors
 #### PlayerConsumedPerkGameEvent
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Data/Models/Client/Stats/EFHitLocationCount.cs#L21)
 ```csharp
 public PlayerConsumedPerkGameEvent()
 ```

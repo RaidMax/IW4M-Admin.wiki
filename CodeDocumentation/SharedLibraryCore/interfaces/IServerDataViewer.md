@@ -30,6 +30,7 @@ Exposes methods to get analytical data about server(s)
 
 ### Methods
 #### MaxConcurrentClientsAsync
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/API/Master/IMasterApi.cs#L27)
 ```csharp
 public Task<(Nullable<int> Item1, Nullable<DateTime> Item2)> MaxConcurrentClientsAsync(Nullable<long> serverId, Nullable<Game> gameCode, Nullable<TimeSpan> overPeriod, CancellationToken token)
 ```
@@ -42,6 +43,7 @@ public Task<(Nullable<int> Item1, Nullable<DateTime> Item2)> MaxConcurrentClient
 | `CancellationToken` | token |   |
 
 #### ClientCountsAsync
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/API/Master/IMasterApi.cs#L31)
 ```csharp
 public Task<(int Item1, int Item2)> ClientCountsAsync(Nullable<TimeSpan> overPeriod, Nullable<Game> gameCode, CancellationToken token)
 ```
@@ -53,6 +55,7 @@ public Task<(int Item1, int Item2)> ClientCountsAsync(Nullable<TimeSpan> overPer
 | `CancellationToken` | token |   |
 
 #### ClientHistoryAsync
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/API/Master/IMasterApi.cs#L31)
 ```csharp
 public Task<IEnumerable<ClientHistoryInfo>> ClientHistoryAsync(Nullable<TimeSpan> overPeriod, CancellationToken token)
 ```
@@ -63,6 +66,7 @@ public Task<IEnumerable<ClientHistoryInfo>> ClientHistoryAsync(Nullable<TimeSpan
 | `CancellationToken` | token |   |
 
 #### RankedClientsCountAsync
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Data/Models/Client/EFClient.cs#L66)
 ```csharp
 public Task<int> RankedClientsCountAsync(Nullable<long> serverId, CancellationToken token)
 ```

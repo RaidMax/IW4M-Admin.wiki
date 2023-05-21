@@ -21,6 +21,7 @@
 ## Details
 ### Methods
 #### Register
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/EventParsers/DynamicEventParserConfiguration.cs#L19)
 ```csharp
 public void Register()
 ```

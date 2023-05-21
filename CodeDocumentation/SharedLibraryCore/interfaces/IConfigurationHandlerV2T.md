@@ -23,6 +23,7 @@
 ## Details
 ### Methods
 #### Get
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/Misc/RemoteAssemblyHandler.cs#L24)
 ```csharp
 public Task<TConfigurationType> Get(string configurationName, TConfigurationType defaultConfiguration)
 ```
@@ -33,6 +34,7 @@ public Task<TConfigurationType> Get(string configurationName, TConfigurationType
 | `TConfigurationType` | defaultConfiguration |   |
 
 #### Set [1/2]
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/Misc/RemoteAssemblyHandler.cs#L31)
 ```csharp
 public Task Set(TConfigurationType configuration)
 ```
@@ -42,6 +44,7 @@ public Task Set(TConfigurationType configuration)
 | `TConfigurationType` | configuration |   |
 
 #### Set [2/2]
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/Misc/RemoteAssemblyHandler.cs#L37)
 ```csharp
 public Task Set()
 ```

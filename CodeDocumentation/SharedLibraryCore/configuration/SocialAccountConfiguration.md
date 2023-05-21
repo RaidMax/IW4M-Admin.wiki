@@ -23,6 +23,7 @@
 ## Details
 ### Constructors
 #### SocialAccountConfiguration
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/Alerts/AlertManager.cs#L50)
 ```csharp
 public SocialAccountConfiguration()
 ```

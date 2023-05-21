@@ -33,7 +33,7 @@ Microsoft.AspNetCore.Razor.TagHelpers.TagHelper --> SharedLibraryCore.ColorCode
 
 ### Constructors
 #### ColorCode
-[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/SharedLibraryCore/TagHelpers/ColorCode.cs#L13)
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/RConParsers/BaseRConParser.cs#L130)
 ```csharp
 public ColorCode(ApplicationConfiguration appConfig)
 ```
@@ -44,7 +44,7 @@ public ColorCode(ApplicationConfiguration appConfig)
 
 ### Methods
 #### Process
-[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/SharedLibraryCore/TagHelpers/ColorCode.cs#L21)
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/RConParsers/DynamicRConParserConfiguration.cs#L16)
 ```csharp
 public override void Process(TagHelperContext context, TagHelperOutput output)
 ```

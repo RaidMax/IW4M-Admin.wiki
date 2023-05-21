@@ -55,7 +55,7 @@ SharedLibraryCore.Interfaces.IResourceQueryHelper_2 --> SharedLibraryCore.Servic
 
 ### Constructors
 #### ClientService
-[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/SharedLibraryCore/Services/ClientService.cs#L53)
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/Plugin/Script/ScriptPlugin.cs#L401)
 ```csharp
 public ClientService(ILogger<ClientService> logger, IDatabaseContextFactory databaseContextFactory, ApplicationConfiguration appConfig, IGeoLocationService geoLocationService)
 ```
@@ -63,12 +63,13 @@ public ClientService(ILogger<ClientService> logger, IDatabaseContextFactory data
 | Type | Name | Description |
 | --- | --- | --- |
 | `ILogger`&lt;[`ClientService`](sharedlibrarycore/services/ClientService.md)&gt; | logger |   |
-| `IDatabaseContextFactory` | databaseContextFactory |   |
+| [`IDatabaseContextFactory`](../../data/abstractions/IDatabaseContextFactory.md) | databaseContextFactory |   |
 | [`ApplicationConfiguration`](../configuration/ApplicationConfiguration.md) | appConfig |   |
 | [`IGeoLocationService`](../interfaces/IGeoLocationService.md) | geoLocationService |   |
 
 ### Methods
 #### Create
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/Plugin/Script/ScriptPlugin.cs#L518)
 ```csharp
 public virtual async Task<EFClient> Create(EFClient entity)
 ```
@@ -78,7 +79,7 @@ public virtual async Task<EFClient> Create(EFClient entity)
 | [`EFClient`](../database/models/EFClient.md) | entity |   |
 
 #### Delete
-[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/SharedLibraryCore/Services/ClientService.cs#L165)
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/Plugin/Script/ScriptPlugin.cs#L314)
 ```csharp
 public virtual Task<EFClient> Delete(EFClient entity)
 ```
@@ -88,7 +89,7 @@ public virtual Task<EFClient> Delete(EFClient entity)
 | [`EFClient`](../database/models/EFClient.md) | entity |   |
 
 #### Find
-[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/SharedLibraryCore/Services/ClientService.cs#L170)
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/Plugin/Script/ScriptPlugin.cs#L556)
 ```csharp
 public virtual Task<IList<EFClient>> Find(Func<EFClient, bool> e)
 ```
@@ -126,6 +127,7 @@ public virtual async Task<EFClient> Update(EFClient temporalClient)
 | [`EFClient`](../database/models/EFClient.md) | temporalClient |   |
 
 #### QueryResource
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/Plugin/Script/ScriptPluginConfigurationWrapper.cs#L23)
 ```csharp
 public virtual async Task<ResourceQueryHelperResult<FindClientResult>> QueryResource(FindClientRequest query)
 ```
@@ -141,6 +143,7 @@ find clients matching the given query
 
 
 #### UpdateLevel
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/Plugin/Script/ScriptPluginConfigurationWrapper.cs#L80)
 ```csharp
 public virtual async Task UpdateLevel(Permission newPermission, EFClient temporalClient, EFClient origin)
 ```
@@ -152,6 +155,7 @@ public virtual async Task UpdateLevel(Permission newPermission, EFClient tempora
 | [`EFClient`](../database/models/EFClient.md) | origin |   |
 
 #### UpdateAlias
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/Plugin/Script/ScriptPluginConfigurationWrapper.cs#L83)
 ```csharp
 public async Task UpdateAlias(EFClient temporalClient)
 ```
@@ -161,6 +165,7 @@ public async Task UpdateAlias(EFClient temporalClient)
 | [`EFClient`](../database/models/EFClient.md) | temporalClient |   |
 
 #### GetClientReportCount
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/Plugin/Script/ScriptPluginConfigurationWrapper.cs#L119)
 ```csharp
 public async Task<int> GetClientReportCount(int clientId)
 ```
@@ -176,6 +181,7 @@ retrieves the number of times the given client id has been reported
 
 
 #### CanBeAutoFlagged
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/Plugin/Script/ScriptPluginConfigurationWrapper.cs#L124)
 ```csharp
 public async Task<bool> CanBeAutoFlagged(int clientId)
 ```
@@ -191,6 +197,7 @@ indicates if the given clientid can be autoflagged
 
 
 #### UnlinkClient
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/Plugin/Script/ScriptPluginFactory.cs#L13)
 ```csharp
 public async Task UnlinkClient(int clientId)
 ```
@@ -206,11 +213,13 @@ Unlinks shared GUID account into its own separate account
 
 
 #### GetOwners
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/Plugin/Script/ScriptPluginFactory.cs#L19)
 ```csharp
 public async Task<IList<EFClient>> GetOwners()
 ```
 
 #### HasOwnerAsync
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/Plugin/Script/ScriptPluginHelper.cs#L17)
 ```csharp
 public async Task<bool> HasOwnerAsync(CancellationToken token)
 ```
@@ -220,6 +229,7 @@ public async Task<bool> HasOwnerAsync(CancellationToken token)
 | `CancellationToken` | token |   |
 
 #### GetOwnerCount
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/Plugin/Script/ScriptPluginHelper.cs#L27)
 ```csharp
 public virtual async Task<int> GetOwnerCount()
 ```
@@ -231,6 +241,7 @@ retrieves the number of owners
 
 
 #### GetClientForLogin
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/Plugin/Script/ScriptPluginHelper.cs#L32)
 ```csharp
 public async Task<EFClient> GetClientForLogin(int clientId)
 ```
@@ -240,6 +251,7 @@ public async Task<EFClient> GetClientForLogin(int clientId)
 | `int` | clientId |   |
 
 #### GetPrivilegedClients
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/Plugin/Script/ScriptPluginHelper.cs#L38)
 ```csharp
 public async Task<List<EFClient>> GetPrivilegedClients(bool includeName)
 ```
@@ -249,6 +261,7 @@ public async Task<List<EFClient>> GetPrivilegedClients(bool includeName)
 | `bool` | includeName |   |
 
 #### FindClientsByIdentifier
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/Plugin/Script/ScriptPluginHelper.cs#L16707566)
 ```csharp
 public async Task<IList<PlayerInfo>> FindClientsByIdentifier(string identifier)
 ```
@@ -258,11 +271,13 @@ public async Task<IList<PlayerInfo>> FindClientsByIdentifier(string identifier)
 | `string` | identifier |   |
 
 #### GetTotalClientsAsync
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/Plugin/Script/ScriptPluginHelper.cs#L16707566)
 ```csharp
 public async Task<int> GetTotalClientsAsync()
 ```
 
 #### GetRecentClientCount
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/Plugin/Script/ScriptPluginHelper.cs#L80)
 ```csharp
 public async Task<int> GetRecentClientCount()
 ```
@@ -273,6 +288,7 @@ Returns the number of clients seen today
 
 
 #### GetRecentClients
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/Plugin/Script/ScriptPluginServiceResolver.cs#L14)
 ```csharp
 public async Task<IList<PlayerInfo>> GetRecentClients(PaginationRequest request)
 ```
@@ -288,6 +304,7 @@ gets the 10 most recently added clients to IW4MAdmin
 
 
 #### GetClientNameById
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/Plugin/Script/ScriptPluginServiceResolver.cs#L20)
 ```csharp
 public async Task<string> GetClientNameById(int clientId)
 ```

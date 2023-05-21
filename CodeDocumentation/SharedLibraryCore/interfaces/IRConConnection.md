@@ -28,6 +28,7 @@ defines the capabilities of an RCon connection
 
 ### Methods
 #### SendQueryAsync
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/Commands/SayCommand.cs#L34)
 ```csharp
 public Task<string> SendQueryAsync(QueryType type, string parameters, CancellationToken token)
 ```
@@ -39,6 +40,7 @@ public Task<string> SendQueryAsync(QueryType type, string parameters, Cancellati
 | `CancellationToken` | token |   |
 
 #### SetConfiguration
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/Commands/WhoAmICommand.cs#L14)
 ```csharp
 public void SetConfiguration(IRConParser config)
 ```

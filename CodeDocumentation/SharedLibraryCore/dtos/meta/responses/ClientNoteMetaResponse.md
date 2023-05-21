@@ -23,6 +23,7 @@
 ## Details
 ### Constructors
 #### ClientNoteMetaResponse
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/Misc/ServerDataViewer.cs#L16707566)
 ```csharp
 public ClientNoteMetaResponse()
 ```

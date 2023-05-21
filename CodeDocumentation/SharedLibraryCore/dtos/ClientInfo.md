@@ -26,6 +26,7 @@
 ## Details
 ### Constructors
 #### ClientInfo
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/Plugin/Script/ScriptPluginV2.cs#L518)
 ```csharp
 public ClientInfo()
 ```

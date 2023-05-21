@@ -29,6 +29,7 @@ SharedLibraryCore.Events.Management.ClientStateEvent --> SharedLibraryCore.Event
 
 ### Constructors
 #### ClientExecuteCommandEvent
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Data/Models/Client/Stats/EFClientRatingHistory.cs#L14)
 ```csharp
 public ClientExecuteCommandEvent()
 ```

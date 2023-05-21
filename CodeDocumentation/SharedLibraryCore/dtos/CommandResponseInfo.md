@@ -21,6 +21,7 @@
 ## Details
 ### Constructors
 #### CommandResponseInfo
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Data/Migrations/Sqlite/20180409183408_InitialCreate.cs#L448)
 ```csharp
 public CommandResponseInfo()
 ```

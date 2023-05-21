@@ -28,6 +28,7 @@ SharedLibraryCore.Events.Server.GameServerEvent --> SharedLibraryCore.Events.Ser
 
 ### Constructors
 #### ClientDataUpdateEvent
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/CoreEventHandler.cs#L16707566)
 ```csharp
 public ClientDataUpdateEvent()
 ```

@@ -63,26 +63,31 @@
 ## Details
 ### Methods
 #### Init
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/Factories/RConConnectionFactory.cs#L33)
 ```csharp
 public Task Init()
 ```
 
 #### Start
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/Factories/RConConnectionFactory.cs#L19)
 ```csharp
 public Task Start()
 ```
 
 #### Stop
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/Factories/ScriptCommandFactory.cs#L25)
 ```csharp
 public Task Stop()
 ```
 
 #### Restart
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/Factories/ScriptCommandFactory.cs#L35)
 ```csharp
 public Task Restart()
 ```
 
 #### GetLogger
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/Extensions/CommandExtensions.cs#L19)
 ```csharp
 public ILogger GetLogger(long serverId)
 ```
@@ -92,26 +97,31 @@ public ILogger GetLogger(long serverId)
 | `long` | serverId |   |
 
 #### GetServers
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/Extensions/CommandExtensions.cs#L16707566)
 ```csharp
 public IList<Server> GetServers()
 ```
 
 #### GetCommands
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/Extensions/CommandExtensions.cs#L16707566)
 ```csharp
 public IList<IManagerCommand> GetCommands()
 ```
 
 #### GetMessageTokens
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/Extensions/ScriptPluginExtensions.cs#L16707566)
 ```csharp
 public IList<MessageToken> GetMessageTokens()
 ```
 
 #### GetActiveClients
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/Extensions/ScriptPluginExtensions.cs#L16707566)
 ```csharp
 public IList<EFClient> GetActiveClients()
 ```
 
 #### FindActiveClient
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/Extensions/StartupExtensions.cs#L24)
 ```csharp
 public EFClient FindActiveClient(EFClient client)
 ```
@@ -121,21 +131,25 @@ public EFClient FindActiveClient(EFClient client)
 | [`EFClient`](../database/models/EFClient.md) | client |   |
 
 #### GetApplicationSettings
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/Extensions/StartupExtensions.cs#L16707566)
 ```csharp
 public IConfigurationHandler<ApplicationConfiguration> GetApplicationSettings()
 ```
 
 #### GetClientService
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/EventParsers/BaseEventParser.cs#L129)
 ```csharp
 public ClientService GetClientService()
 ```
 
 #### GetPenaltyService
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/EventParsers/BaseEventParser.cs#L127)
 ```csharp
 public PenaltyService GetPenaltyService()
 ```
 
 #### GetPageList
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/EventParsers/BaseEventParser.cs#L127)
 ```csharp
 public IPageList GetPageList()
 ```
@@ -146,6 +160,7 @@ provides a page list to add and remove from
 
 
 #### ExecuteSharedDatabaseOperation
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/EventParsers/BaseEventParser.cs#L129)
 ```csharp
 public Task<IList<T>> ExecuteSharedDatabaseOperation<T>(string operationName)
 where T : 
@@ -156,6 +171,7 @@ where T :
 | `string` | operationName |   |
 
 #### RegisterSharedDatabaseOperation
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/EventParsers/BaseEventParser.cs#L129)
 ```csharp
 public void RegisterSharedDatabaseOperation(Task<IList> operation, string operationName)
 ```
@@ -166,6 +182,7 @@ public void RegisterSharedDatabaseOperation(Task<IList> operation, string operat
 | `string` | operationName |   |
 
 #### GenerateDynamicRConParser
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/EventParsers/BaseEventParser.cs#L131)
 ```csharp
 public IRConParser GenerateDynamicRConParser(string name)
 ```
@@ -181,6 +198,7 @@ generates an rcon parser that can be configured by script plugins
 new rcon parser instance
 
 #### GenerateDynamicEventParser
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/EventParsers/BaseEventParser.cs#L131)
 ```csharp
 public IEventParser GenerateDynamicEventParser(string name)
 ```
@@ -196,6 +214,7 @@ Generates an event parser that can be configured by script plugins
 new event parser instance
 
 #### ExecuteEvent
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/EventParsers/BaseEventParser.cs#L133)
 ```csharp
 public Task ExecuteEvent(GameEvent gameEvent)
 ```
@@ -205,6 +224,7 @@ public Task ExecuteEvent(GameEvent gameEvent)
 | [`GameEvent`](../GameEvent.md) | gameEvent |   |
 
 #### AddEvent
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/EventParsers/BaseEventParser.cs#L133)
 ```csharp
 public void AddEvent(GameEvent gameEvent)
 ```
@@ -217,6 +237,7 @@ public void AddEvent(GameEvent gameEvent)
 queues an event for processing
 
 #### QueueEvent
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/EventParsers/BaseEventParser.cs#L135)
 ```csharp
 public void QueueEvent(CoreEvent coreEvent)
 ```
@@ -229,6 +250,7 @@ public void QueueEvent(CoreEvent coreEvent)
 queues an event for processing
 
 #### AddAdditionalCommand
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/EventParsers/BaseEventParser.cs#L135)
 ```csharp
 public void AddAdditionalCommand(IManagerCommand command)
 ```
@@ -241,6 +263,7 @@ public void AddAdditionalCommand(IManagerCommand command)
 adds an additional (script) command to the command list
 
 #### RemoveCommandByName
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/EventParsers/BaseEventParser.cs#L138)
 ```csharp
 public void RemoveCommandByName(string name)
 ```

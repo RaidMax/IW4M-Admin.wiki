@@ -29,6 +29,7 @@ SharedLibraryCore.Events.Game.ClientGameEvent --> SharedLibraryCore.Events.Game.
 
 ### Constructors
 #### ClientJoinTeamEvent
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/Plugin/Script/ScriptPlugin.cs#L375)
 ```csharp
 public ClientJoinTeamEvent()
 ```

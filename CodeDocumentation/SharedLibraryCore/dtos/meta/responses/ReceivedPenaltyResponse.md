@@ -39,6 +39,7 @@ SharedLibraryCore.Dtos.Meta.Responses.BaseMetaResponse --> SharedLibraryCore.Dto
 
 ### Constructors
 #### ReceivedPenaltyResponse
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/IO/BaseConfigurationHandlerV2.cs#L207)
 ```csharp
 public ReceivedPenaltyResponse()
 ```

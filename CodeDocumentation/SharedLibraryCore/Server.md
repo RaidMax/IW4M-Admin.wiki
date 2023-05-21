@@ -114,7 +114,7 @@ SharedLibraryCore.Interfaces.IGameServer --> SharedLibraryCore.Server
 
 ### Constructors
 #### Server
-[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/SharedLibraryCore/Server.cs#L103)
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/ApplicationManager.cs#L57)
 ```csharp
 public Server(ILogger<Server> logger, ILogger deprecatedLogger, ServerConfiguration config, IManager mgr, IRConConnectionFactory rconConnectionFactory, IGameLogReaderFactory gameLogReaderFactory, IServiceProvider serviceProvider)
 ```
@@ -131,6 +131,7 @@ public Server(ILogger<Server> logger, ILogger deprecatedLogger, ServerConfigurat
 
 ### Methods
 #### Kick [1/2]
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/Misc/PageList.cs#L21)
 ```csharp
 public abstract Task Kick(string reason, EFClient target, EFClient origin, EFPenalty originalPenalty)
 ```
@@ -140,9 +141,10 @@ public abstract Task Kick(string reason, EFClient target, EFClient origin, EFPen
 | `string` | reason |   |
 | [`EFClient`](database/models/EFClient.md) | target |   |
 | [`EFClient`](database/models/EFClient.md) | origin |   |
-| `EFPenalty` | originalPenalty |   |
+| [`EFPenalty`](../data/models/EFPenalty.md) | originalPenalty |   |
 
 #### ExecuteCommandAsync
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/RConParsers/BaseRConParser.cs#L76)
 ```csharp
 public abstract Task<string> ExecuteCommandAsync(string command, CancellationToken token)
 ```
@@ -153,6 +155,7 @@ public abstract Task<string> ExecuteCommandAsync(string command, CancellationTok
 | `CancellationToken` | token |   |
 
 #### SetDvarAsync
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/RConParsers/BaseRConParser.cs#L75)
 ```csharp
 public abstract Task SetDvarAsync(string name, object value, CancellationToken token)
 ```
@@ -164,7 +167,7 @@ public abstract Task SetDvarAsync(string name, object value, CancellationToken t
 | `CancellationToken` | token |   |
 
 #### GetClientsAsList
-[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/SharedLibraryCore/Server.cs#L176)
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/RConParsers/BaseRConParser.cs#L75)
 ```csharp
 public List<EFClient> GetClientsAsList()
 ```
@@ -175,6 +178,7 @@ Returns list of all current players
 
 
 #### OnClientConnected
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/RConParsers/BaseRConParser.cs#L76)
 ```csharp
 public abstract Task<EFClient> OnClientConnected(EFClient P)
 ```
@@ -190,6 +194,7 @@ Add a player to the server's player list
 True if player added successfully, false otherwise
 
 #### OnClientDisconnected
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/RConParsers/BaseRConParser.cs#L76)
 ```csharp
 public abstract Task OnClientDisconnected(EFClient client)
 ```
@@ -205,7 +210,7 @@ Remove player by client number
 true if removal succeeded, false otherwise
 
 #### GetClientByName
-[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/SharedLibraryCore/Server.cs#L16707566)
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/RConParsers/BaseRConParser.cs#L77)
 ```csharp
 public List<EFClient> GetClientByName(string pName)
 ```
@@ -222,7 +227,7 @@ Get a player by name
 Matching player if found
 
 #### ProcessUpdatesAsync
-[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/SharedLibraryCore/Server.cs#L229)
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/RConParsers/BaseRConParser.cs#L77)
 ```csharp
 public virtual Task<bool> ProcessUpdatesAsync(CancellationToken token)
 ```
@@ -232,6 +237,7 @@ public virtual Task<bool> ProcessUpdatesAsync(CancellationToken token)
 | `CancellationToken` | token |   |
 
 #### ProcessEvent
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/RConParsers/BaseRConParser.cs#L78)
 ```csharp
 protected abstract Task<bool> ProcessEvent(GameEvent E)
 ```
@@ -247,6 +253,7 @@ Process any server event
 True on sucess
 
 #### ExecuteEvent
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/RConParsers/BaseRConParser.cs#L78)
 ```csharp
 public abstract Task ExecuteEvent(GameEvent E)
 ```
@@ -256,7 +263,7 @@ public abstract Task ExecuteEvent(GameEvent E)
 | [`GameEvent`](./GameEvent.md) | E |   |
 
 #### Broadcast [1/2]
-[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/SharedLibraryCore/Server.cs#L248)
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/RConParsers/BaseRConParser.cs#L79)
 ```csharp
 public GameEvent Broadcast(string message, EFClient sender)
 ```
@@ -270,7 +277,7 @@ public GameEvent Broadcast(string message, EFClient sender)
 Send a message to all players
 
 #### Broadcast [2/2]
-[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/SharedLibraryCore/Server.cs#L270)
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/RConParsers/BaseRConParser.cs#L79)
 ```csharp
 public void Broadcast(IEnumerable<string> messages, EFClient sender)
 ```
@@ -281,6 +288,7 @@ public void Broadcast(IEnumerable<string> messages, EFClient sender)
 | [`EFClient`](database/models/EFClient.md) | sender |   |
 
 #### BroadcastAsync
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/RConParsers/BaseRConParser.cs#L80)
 ```csharp
 public async Task BroadcastAsync(IEnumerable<string> messages, EFClient sender, CancellationToken token)
 ```
@@ -292,6 +300,7 @@ public async Task BroadcastAsync(IEnumerable<string> messages, EFClient sender, 
 | `CancellationToken` | token |   |
 
 #### Tell
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/RConParsers/BaseRConParser.cs#L80)
 ```csharp
 protected async Task Tell(string message, EFClient targetClient)
 ```
@@ -305,7 +314,7 @@ protected async Task Tell(string message, EFClient targetClient)
 Send a message to a particular players
 
 #### ToAdmins
-[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/SharedLibraryCore/Server.cs#L343)
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/RConParsers/BaseRConParser.cs#L81)
 ```csharp
 public void ToAdmins(string message)
 ```
@@ -318,7 +327,7 @@ public void ToAdmins(string message)
 Send a message to all admins on the server
 
 #### Kick [2/2]
-[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/SharedLibraryCore/Server.cs#L356)
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/RConParsers/BaseRConParser.cs#L81)
 ```csharp
 public Task Kick(string reason, EFClient target, EFClient origin)
 ```
@@ -363,6 +372,7 @@ public abstract Task Ban(string reason, EFClient target, EFClient origin, bool i
 Perm ban a player from the server
 
 #### Warn
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/RConParsers/BaseRConParser.cs#L16707566)
 ```csharp
 public abstract Task Warn(string reason, EFClient target, EFClient origin)
 ```
@@ -391,6 +401,7 @@ Unban a player by npID / GUID
 
 
 #### LoadMap
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/RConParsers/BaseRConParser.cs#L187)
 ```csharp
 public async Task LoadMap(string mapName)
 ```
@@ -410,7 +421,7 @@ public abstract void InitializeTokens()
 Initalize the macro variables
 
 #### InitializeAutoMessages
-[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/SharedLibraryCore/Server.cs#L407)
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/RConParsers/BaseRConParser.cs#L16707566)
 ```csharp
 protected void InitializeAutoMessages()
 ```
@@ -418,17 +429,19 @@ protected void InitializeAutoMessages()
 Initialize the messages to be broadcasted
 
 #### ToString
-[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/SharedLibraryCore/Server.cs#L419)
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/RConParsers/BaseRConParser.cs#L251)
 ```csharp
 public override string ToString()
 ```
 
 #### ScriptLoaded
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/RConParsers/BaseRConParser.cs#L358)
 ```csharp
 protected async Task<bool> ScriptLoaded()
 ```
 
 #### GetIdForServer
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/RConParsers/BaseRConParser.cs#L367)
 ```csharp
 public abstract Task<long> GetIdForServer(Server server)
 ```
@@ -438,7 +451,7 @@ public abstract Task<long> GetIdForServer(Server server)
 | [`Server`](sharedlibrarycore/Server.md) | server |   |
 
 #### GetClientByNumber
-[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/SharedLibraryCore/Server.cs#L16707566)
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/RConParsers/BaseRConParser.cs#L372)
 ```csharp
 public EFClient GetClientByNumber(int clientNumber)
 ```

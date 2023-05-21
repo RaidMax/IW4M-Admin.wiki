@@ -20,7 +20,7 @@
 ## Details
 ### Constructors
 #### ChangeHistoryService
-[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/SharedLibraryCore/Services/ChangeHistoryService.cs#L16)
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/Plugin/Script/ScriptPlugin.cs#L16707566)
 ```csharp
 public ChangeHistoryService(ILogger<ChangeHistoryService> logger, IDatabaseContextFactory contextFactory)
 ```
@@ -28,10 +28,11 @@ public ChangeHistoryService(ILogger<ChangeHistoryService> logger, IDatabaseConte
 | Type | Name | Description |
 | --- | --- | --- |
 | `ILogger`&lt;[`ChangeHistoryService`](sharedlibrarycore/services/ChangeHistoryService.md)&gt; | logger |   |
-| `IDatabaseContextFactory` | contextFactory |   |
+| [`IDatabaseContextFactory`](../../data/abstractions/IDatabaseContextFactory.md) | contextFactory |   |
 
 ### Methods
 #### Add
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/Plugin/Script/ScriptPlugin.cs#L16707566)
 ```csharp
 public async Task Add(GameEvent e)
 ```

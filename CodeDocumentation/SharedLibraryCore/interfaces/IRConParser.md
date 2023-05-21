@@ -39,6 +39,7 @@
 ## Details
 ### Methods
 #### GetDvarAsync
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/Commands/ClientTags/TagMeta.cs#L8)
 ```csharp
 public Task<Dvar<T>> GetDvarAsync<T>(IRConConnection connection, string dvarName, T fallbackValue, CancellationToken token)
 where T : 
@@ -52,6 +53,7 @@ where T :
 | `CancellationToken` | token |   |
 
 #### SetDvarAsync
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/Commands/ClientTags/TagMeta.cs#L9)
 ```csharp
 public Task<bool> SetDvarAsync(IRConConnection connection, string dvarName, object dvarValue, CancellationToken token)
 ```
@@ -70,6 +72,7 @@ set value of DVAR by name
 
 
 #### ExecuteCommandAsync
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/Commands/ClientTags/TagMeta.cs#L11)
 ```csharp
 public Task<string> ExecuteCommandAsync(IRConConnection connection, string command, CancellationToken token)
 ```
@@ -87,6 +90,7 @@ executes a console command on the server
 
 
 #### GetStatusAsync
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/Commands/ClientTags/TagMeta.cs#L11)
 ```csharp
 public Task<IStatusResponse> GetStatusAsync(IRConConnection connection, CancellationToken token)
 ```
@@ -103,6 +107,7 @@ get the list of connected clients from status response
 [IStatusResponse](./IStatusResponse.md)
 
 #### GetOverrideDvarName
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/Commands/ClientTags/TagMeta.cs#L12)
 ```csharp
 public string GetOverrideDvarName(string dvarName)
 ```
@@ -119,6 +124,7 @@ retrieves the value of given dvar key if it exists in the override dict
 
 
 #### GetDefaultDvarValue
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/Commands/ClientTags/TagMeta.cs#L12)
 ```csharp
 public T GetDefaultDvarValue<T>(string dvarName)
 where T : 
@@ -129,6 +135,7 @@ where T :
 | `string` | dvarName |   |
 
 #### OverrideTimeoutForCommand
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Data/Models/Server/EFServerStatistics.cs#L14)
 ```csharp
 public Nullable<TimeSpan> OverrideTimeoutForCommand(string command)
 ```

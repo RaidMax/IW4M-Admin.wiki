@@ -9,7 +9,7 @@
   SharedLibraryCore.Database.Models.EFClient[[EFClient]]
   end
   subgraph Data.Models.Client
-Data.Models.Client.EFClient[[EFClient]]
+  Data.Models.Client.EFClient[[EFClient]]
   end
 Data.Models.Client.EFClient --> SharedLibraryCore.Database.Models.EFClient
 ```
@@ -77,7 +77,9 @@ Data.Models.Client.EFClient --> SharedLibraryCore.Database.Models.EFClient
 
 ## Details
 ### Inheritance
- - `EFClient`
+ - [
+`EFClient`
+](../../../data/models/client/EFClient.md)
 
 ### Nested types
 #### Enums
@@ -86,26 +88,26 @@ Data.Models.Client.EFClient --> SharedLibraryCore.Database.Models.EFClient
 
 ### Constructors
 #### EFClient
-[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/SharedLibraryCore/PartialEntities/EFClient.cs#L53)
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/Plugin/Script/ScriptPluginWebRequest.cs#L6)
 ```csharp
 public EFClient()
 ```
 
 ### Methods
 #### Finalize
-[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/SharedLibraryCore/PartialEntities/EFClient.cs#L147)
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/Misc/GeoLocationResult.cs#L10)
 ```csharp
 protected override void Finalize()
 ```
 
 #### ToString
-[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/SharedLibraryCore/PartialEntities/EFClient.cs#L152)
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/Misc/GeoLocationResult.cs#L10)
 ```csharp
 public override string ToString()
 ```
 
 #### Tell [1/2]
-[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/SharedLibraryCore/PartialEntities/EFClient.cs#L162)
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/Misc/GeoLocationResult.cs#L11)
 ```csharp
 public GameEvent Tell(string message)
 ```
@@ -118,7 +120,7 @@ public GameEvent Tell(string message)
 send a message directly to the connected client
 
 #### Tell [2/2]
-[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/SharedLibraryCore/PartialEntities/EFClient.cs#L186)
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/Misc/GeoLocationResult.cs#L11)
 ```csharp
 public void Tell(IEnumerable<string> messages)
 ```
@@ -128,6 +130,7 @@ public void Tell(IEnumerable<string> messages)
 | `IEnumerable`&lt;`string`&gt; | messages |   |
 
 #### TellAsync
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/Misc/GeoLocationResult.cs#L12)
 ```csharp
 public async Task TellAsync(IEnumerable<string> messages, CancellationToken token)
 ```
@@ -138,7 +141,7 @@ public async Task TellAsync(IEnumerable<string> messages, CancellationToken toke
 | `CancellationToken` | token |   |
 
 #### Warn
-[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/SharedLibraryCore/PartialEntities/EFClient.cs#L214)
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/Misc/GeoLocationResult.cs#L12)
 ```csharp
 public GameEvent Warn(string warnReason, EFClient sender)
 ```
@@ -168,7 +171,7 @@ clear all warnings for a client
 
 
 #### Report
-[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/SharedLibraryCore/PartialEntities/EFClient.cs#L16707566)
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/Misc/GeoLocationService.cs#L13)
 ```csharp
 public GameEvent Report(string reportReason, EFClient sender)
 ```
@@ -185,7 +188,7 @@ report a client for a given reason
 
 
 #### Flag
-[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/SharedLibraryCore/PartialEntities/EFClient.cs#L317)
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/Misc/GeoLocationService.cs#L19)
 ```csharp
 public GameEvent Flag(string flagReason, EFClient sender, Nullable<TimeSpan> flagLength)
 ```
@@ -197,7 +200,7 @@ public GameEvent Flag(string flagReason, EFClient sender, Nullable<TimeSpan> fla
 | `Nullable`&lt;`TimeSpan`&gt; | flagLength |   |
 
 #### Unflag
-[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/SharedLibraryCore/PartialEntities/EFClient.cs#L350)
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/Misc/InteractionRegistration.cs#L22)
 ```csharp
 public GameEvent Unflag(string unflagReason, EFClient sender)
 ```
@@ -214,7 +217,7 @@ unflag a client for a given reason
 game event for the un flug
 
 #### Kick [1/2]
-[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/SharedLibraryCore/PartialEntities/EFClient.cs#L381)
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/Misc/InteractionRegistration.cs#L16707566)
 ```csharp
 public GameEvent Kick(string kickReason, EFClient sender)
 ```
@@ -228,7 +231,7 @@ public GameEvent Kick(string kickReason, EFClient sender)
 kick a client for the given reason
 
 #### Kick [2/2]
-[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/SharedLibraryCore/PartialEntities/EFClient.cs#L392)
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/Misc/InteractionRegistration.cs#L62)
 ```csharp
 public GameEvent Kick(string kickReason, EFClient sender, EFPenalty originalPenalty)
 ```
@@ -237,13 +240,13 @@ public GameEvent Kick(string kickReason, EFClient sender, EFPenalty originalPena
 | --- | --- | --- |
 | `string` | kickReason | reason to kick for |
 | [`EFClient`](sharedlibrarycore/database/models/EFClient.md) | sender | client performing the kick |
-| `EFPenalty` | originalPenalty | original client penalty |
+| [`EFPenalty`](../../../data/models/EFPenalty.md) | originalPenalty | original client penalty |
 
 ##### Summary
 kick a client for the given reason
 
 #### TempBan
-[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/SharedLibraryCore/PartialEntities/EFClient.cs#L422)
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/Misc/InteractionRegistration.cs#L76)
 ```csharp
 public GameEvent TempBan(string tempbanReason, TimeSpan banLength, EFClient sender)
 ```
@@ -301,7 +304,7 @@ public GameEvent SetLevel(Permission newPermission, EFClient sender)
 | [`EFClient`](sharedlibrarycore/database/models/EFClient.md) | sender |   |
 
 #### IsAbleToConnectSimple
-[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/SharedLibraryCore/PartialEntities/EFClient.cs#L548)
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/Misc/LogPathGeneratorInfo.cs#L14)
 ```csharp
 public bool IsAbleToConnectSimple()
 ```
@@ -309,11 +312,13 @@ public bool IsAbleToConnectSimple()
 Handles any client related logic on connection
 
 #### OnDisconnect
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/Misc/LogPathGeneratorInfo.cs#L14)
 ```csharp
 public async Task OnDisconnect()
 ```
 
 #### OnJoin
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/Misc/LogPathGeneratorInfo.cs#L20)
 ```csharp
 public async Task OnJoin(Nullable<int> ipAddress, bool enableImplicitLinking)
 ```
@@ -324,6 +329,7 @@ public async Task OnJoin(Nullable<int> ipAddress, bool enableImplicitLinking)
 | `bool` | enableImplicitLinking |   |
 
 #### CanConnect
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/Misc/LogPathGeneratorInfo.cs#L20)
 ```csharp
 public async Task<bool> CanConnect(Nullable<int> ipAddress, bool enableImplicitLinking)
 ```
@@ -334,7 +340,7 @@ public async Task<bool> CanConnect(Nullable<int> ipAddress, bool enableImplicitL
 | `bool` | enableImplicitLinking |   |
 
 #### UpdateTeam
-[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/SharedLibraryCore/PartialEntities/EFClient.cs#L787)
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/Misc/LogPathGeneratorInfo.cs#L26)
 ```csharp
 public void UpdateTeam(string newTeam)
 ```
@@ -344,18 +350,19 @@ public void UpdateTeam(string newTeam)
 | `string` | newTeam |   |
 
 #### Lock
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/Misc/LogPathGeneratorInfo.cs#L26)
 ```csharp
 public async Task Lock()
 ```
 
 #### Unlock
-[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/SharedLibraryCore/PartialEntities/EFClient.cs#L810)
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/Misc/LogPathGeneratorInfo.cs#L32)
 ```csharp
 public void Unlock()
 ```
 
 #### Equals
-[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/SharedLibraryCore/PartialEntities/EFClient.cs#L818)
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/Misc/LogPathGeneratorInfo.cs#L32)
 ```csharp
 public override bool Equals(object obj)
 ```
@@ -365,7 +372,7 @@ public override bool Equals(object obj)
 | `object` | obj |   |
 
 #### GetHashCode
-[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/SharedLibraryCore/PartialEntities/EFClient.cs#L823)
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/Misc/LogPathGeneratorInfo.cs#L38)
 ```csharp
 public override int GetHashCode()
 ```

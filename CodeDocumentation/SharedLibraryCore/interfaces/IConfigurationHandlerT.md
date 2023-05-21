@@ -36,21 +36,25 @@ SharedLibraryCore.Interfaces.IBaseConfiguration --> SharedLibraryCore.Interfaces
 ## Details
 ### Methods
 #### Save
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/Misc/MiddlewareActionHandler.cs#L60)
 ```csharp
 public Task Save()
 ```
 
 #### BuildAsync
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/Misc/ParserMatchResult.cs#L14)
 ```csharp
 public Task BuildAsync()
 ```
 
 #### Configuration
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/Misc/ParserMatchResult.cs#L14)
 ```csharp
 public T Configuration()
 ```
 
 #### Set
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/Misc/ParserMatchResult.cs#L19)
 ```csharp
 public void Set(T config)
 ```

@@ -28,6 +28,7 @@ defines the capabilities of the communication to the master server
 
 ### Methods
 #### CheckVersion
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/EventParsers/DynamicEventParserConfiguration.cs#L16)
 ```csharp
 public Task CheckVersion()
 ```
@@ -38,6 +39,7 @@ checks the current version of IW4MAdmin against the master version
 
 
 #### RunUploadStatus
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/EventParsers/DynamicEventParserConfiguration.cs#L17)
 ```csharp
 public Task RunUploadStatus(CancellationToken token)
 ```

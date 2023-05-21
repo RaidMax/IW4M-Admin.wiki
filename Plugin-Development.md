@@ -5,43 +5,97 @@ The NuGet package for **IW4MAdmin's** "Shared Library" can be obtained from the 
 Referencing this package will give you the ability to write plugins against **IW4MAdmin's** core library.
 ### Code
 **IW4MAdmin's** functionality can be extended by writing additional plugins in C#.  
-Each class library must implement the `IPlugin` interface.   
-See the existing [plugins](https://github.com/RaidMax/IW4M-Admin/tree/master/Plugins) for examples.
+Each class library must implement the [IPluginV2](./CodeDocumentation/SharedLibraryCore/interfaces/IPluginV2.md) interface.   
+See the existing [plugins](https://github.com/RaidMax/IW4M-Admin/tree/release/pre/Plugins) for examples.
 ### JavaScript
 **IW4MAdmin** functionality can also be extended using JavaScript.
-The JavaScript parser supports [ECMA 5.1](https://ecma-international.org/ecma-262/5.1/) standards.
+The JavaScript parser supports these [ECMA Features](https://github.com/sebastienros/jint#supported-features).
+JavaScript plugins use C# classes behind the scenes and as such there is interop between the C# backing.
 ### Plugin Object Template
 In order to be properly parsed by the JavaScript engine, every plugin must conform to the following template.
+
 ```js
-var plugin = {
-    author: 'YourHandle',
-    version: 1.0,
-    name: 'Sample JavaScript Plugin',
+const init = (registerNotify, serviceResolver, config) => {
+    return plugin;
+};
 
-    onEventAsync: function (gameEvent, server) {
-    },
+const plugin = {
+    author: 'Author',
+    version: '1.0',
+    name: 'PluginName'
+}
 
-    onLoadAsync: function (manager) {
-    },
+const commands = [];
+```
 
-    onUnloadAsync: function () {
-    },
-
-    onTickAsync: function (server) {
-    }
+### Template Example/Breakdown
+```javascript
+const init = (registerNotify, serviceResolver, config) => {
+    registerNotify('IManagementEventSubscriptions.ClientStateInitialized', (clientEvent, _) => plugin.onClientEnteredMatch(clientEvent));
+    plugin.onLoad(serviceResolver, config);
+    return plugin;
 };
 ```
-### Required Properties
-- `author` &mdash; [string] Author of the plugin (usually your name or online name/alias)
-- `version` &mdash; [float] Version number of your plugin (useful if you release several different versions)
-- `name` &mdash; [string] Name of your plugin (be descriptive!)
-- `onEventAsync` &mdash; [function] Handler executed when an event occurs
-    - `gameEvent` &mdash; [parameter object] Object containing event type, origin, target, and other info (see the GameEvent class declaration)
-    - `server` &mdash; [parameter object] Object containing information and methods about the server the event occured on (see the Server class declaration)  
-- `onLoadAsync` &mdash; [function] Handler executed when the plugin is loaded by code
-    - `manager` &mdash; [parameter object] Object reference to the application manager (see the IManager interface definition) 
-- `onUnloadAsync` &mdash; [function] Handler executed when the plugin is unloaded by code (see live reloading)
-- `onTickAsync` &mdash; [function] Handler executed approximately once per second by code *(unimplemented as of version 2.\*)*
-    - `server` &mdash; [parameter object] Object containing information and methods about the server the event occured on (see the Server class declaration) 
+##### Arguments
+| Name | Description |
+| --- | --- |
+| registerNotify | Helper to subscribe to events  |
+| serviceResolver | [IScriptPluginServiceResolver](./CodeDocumentation/SharedLibraryCore/interfaces/IScriptPluginServiceResolver.md) |
+| config | [ScriptPluginConfigurationWrapper](./CodeDocumentation/iw4madmin/application/plugin/script/ScriptPluginConfigurationWrapper.md) |
+
+##### `registerNotify` event sources
+[IManagementEventSubscriptions](./CodeDocumentation/SharedLibraryCore/interfaces/events/IManagementEventSubscriptions.md)  
+[IGameServerEventSubscriptions](./CodeDocumentation/SharedLibraryCore/interfaces/events/IGameServerEventSubscriptions.md)  
+[IGameEventSubscriptions](./CodeDocumentation/SharedLibraryCore/interfaces/events/IGameEventSubscriptions.md)  
+
+---
+
+```javascript
+const plugin = {
+    author: 'Raidmax',
+    version: '1.0',
+    name: 'Example PLugin',
+    eventManager: null,
+    onLoad: function(serviceResolver, config) {
+        // use pseudo dependency injection to get IManager
+	    this.eventManager = serviceResolver.resolveService('IManager');
+    },
+    requestExecuteCommand: function(command, server) {
+	    const serverEvents = importNamespace('SharedLibraryCore.Events.Server');
+        const requestEvent = new serverEvents.ServerCommandExecuteRequested(command, server);
+        requestEvent.timeoutMs = 2000;
+        requestEvent.source = this.name;
+
+        // queue our request on the event manager
+	    this.eventManager.queueEvent(requestEvent);
+    }
+}
+```
+[IManager](./CodeDocumentation/SharedLibraryCore/interfaces/IManager.md.md)  
+[ServerCommandExecuteRequested](./CodeDocumentation/SharedLibraryCore/events/server/ServerCommandRequestExecuteEvent.md)  
+[IPluginV2](./CodeDocumentation/SharedLibraryCore/interfaces/IPluginV2.md)
+
+---
+```javascript
+const commands = [{
+    name: 'example',
+    description: 'executes example command',
+    alias: 'ex',
+    permission: 'User',
+    targetRequired: false,
+    arguments: [],
+    execute: (gameEvent) => {
+        plugin.requestExecuteCommand('example', gameEvent.owner);
+    }
+}];
+```
+[IManagerCommand](./CodeDocumentation/SharedLibraryCore/interfaces/IManagerCommand.md)  
+[Permission](./CodeDocumentation/data/models/client/efclient/Permission.md)  
+[GameEvent](./CodeDocumentation/SharedLibraryCore/GameEvent.md)
+
+---
+
 ### Live Reloading
 Thanks to JavaScript's flexibility and parsability, the plugin importer scans the plugins folder and reloads the JavaScript plugins on demand as they're modified. This allows faster development/testing/debugging.
+
+## [Additional Examples](https://github.com/RaidMax/IW4M-Admin/tree/release/pre/Plugins/ScriptPlugins)

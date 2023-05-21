@@ -33,6 +33,7 @@ represents an invokable middleware action
 
 ### Methods
 #### Invoke
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/Commands/HelpCommand.cs#L20)
 ```csharp
 public Task<T> Invoke(T original)
 ```

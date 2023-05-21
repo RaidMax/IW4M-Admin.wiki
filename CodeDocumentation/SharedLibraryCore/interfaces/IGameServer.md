@@ -36,12 +36,13 @@
 | Returns | Name |
 | --- | --- |
 | `Task`&lt;`string``[]`&gt; | [`ExecuteCommandAsync`](#executecommandasync)(`string` command, `CancellationToken` token)<br>Execute a server command |
-| `Task` | [`Kick`](#kick)(`string` reason, [`EFClient`](../database/models/EFClient.md) target, [`EFClient`](../database/models/EFClient.md) origin, `EFPenalty` previousPenalty)<br>kicks target on behalf of origin for given reason |
+| `Task` | [`Kick`](#kick)(`string` reason, [`EFClient`](../database/models/EFClient.md) target, [`EFClient`](../database/models/EFClient.md) origin, [`EFPenalty`](../../data/models/EFPenalty.md) previousPenalty)<br>kicks target on behalf of origin for given reason |
 | `Task` | [`SetDvarAsync`](#setdvarasync)(`string` name, `object` value, `CancellationToken` token)<br>Set value for server dvar |
 
 ## Details
 ### Methods
 #### Kick
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Data/Models/EFPenaltyIdentifier.cs#L10)
 ```csharp
 public Task Kick(string reason, EFClient target, EFClient origin, EFPenalty previousPenalty)
 ```
@@ -51,7 +52,7 @@ public Task Kick(string reason, EFClient target, EFClient origin, EFPenalty prev
 | `string` | reason | reason client is being kicked |
 | [`EFClient`](../database/models/EFClient.md) | target | client to kick |
 | [`EFClient`](../database/models/EFClient.md) | origin | source of kick action |
-| `EFPenalty` | previousPenalty | previous penalty the kick is occuring for (if applicable) |
+| [`EFPenalty`](../../data/models/EFPenalty.md) | previousPenalty | previous penalty the kick is occuring for (if applicable) |
 
 ##### Summary
 kicks target on behalf of origin for given reason
@@ -60,6 +61,7 @@ kicks target on behalf of origin for given reason
 
 
 #### ExecuteCommandAsync
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Data/Models/EFPenaltyIdentifier.cs#L12)
 ```csharp
 public Task<string> ExecuteCommandAsync(string command, CancellationToken token)
 ```
@@ -76,6 +78,7 @@ Execute a server command
 Collection of console command output lines
 
 #### SetDvarAsync
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Data/Models/EFPenaltyIdentifier.cs#L12)
 ```csharp
 public Task SetDvarAsync(string name, object value, CancellationToken token)
 ```

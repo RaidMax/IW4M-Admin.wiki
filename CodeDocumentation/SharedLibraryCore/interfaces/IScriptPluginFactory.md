@@ -21,6 +21,7 @@
 ## Details
 ### Methods
 #### CreateScriptPlugin
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/API/Master/ApiServer.cs#L27)
 ```csharp
 public object CreateScriptPlugin(Type type, string fileName)
 ```

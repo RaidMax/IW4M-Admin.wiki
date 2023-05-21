@@ -48,6 +48,7 @@ public RestartCommand(CommandConfiguration config, ITranslationLookup translatio
 
 ### Methods
 #### ExecuteAsync
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Data/Migrations/MySql/20180907020706_AddVision.Designer.cs#L16)
 ```csharp
 public override async Task ExecuteAsync(GameEvent gameEvent)
 ```

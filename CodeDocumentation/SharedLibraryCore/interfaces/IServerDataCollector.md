@@ -21,6 +21,7 @@
 ## Details
 ### Methods
 #### BeginCollectionAsync
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/API/Master/IMasterApi.cs#L27)
 ```csharp
 public Task BeginCollectionAsync(Nullable<TimeSpan> period, CancellationToken cancellationToken)
 ```

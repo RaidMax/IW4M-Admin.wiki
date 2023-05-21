@@ -22,11 +22,13 @@
 ## Details
 ### Methods
 #### Name
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Data/Models/EFAliasLink.cs#L9)
 ```csharp
 public string Name()
 ```
 
 #### Generate
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Data/Models/EFAliasLink.cs#L9)
 ```csharp
 public IBaseConfiguration Generate()
 ```

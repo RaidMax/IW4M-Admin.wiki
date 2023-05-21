@@ -49,6 +49,7 @@ public TempBanCommand(ApplicationConfiguration appConfig, CommandConfiguration c
 
 ### Methods
 #### ExecuteAsync
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Data/Migrations/MySql/20180911184224_AddEFAliasNameIndex.cs#L8)
 ```csharp
 public override async Task ExecuteAsync(GameEvent gameEvent)
 ```

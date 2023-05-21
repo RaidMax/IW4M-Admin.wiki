@@ -21,6 +21,7 @@ SharedLibraryCore.Events.Management.ClientStateEvent --> SharedLibraryCore.Event
 
 ### Constructors
 #### ClientStateInitializeEvent
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Data/Models/Client/Stats/EFClientStatistics.cs#L34)
 ```csharp
 public ClientStateInitializeEvent()
 ```

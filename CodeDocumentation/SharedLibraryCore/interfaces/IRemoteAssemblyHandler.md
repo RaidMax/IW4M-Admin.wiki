@@ -22,6 +22,7 @@
 ## Details
 ### Methods
 #### DecryptAssemblies
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/API/Master/ApiServer.cs#L21)
 ```csharp
 public IEnumerable<Assembly> DecryptAssemblies(string[] encryptedAssemblies)
 ```
@@ -31,6 +32,7 @@ public IEnumerable<Assembly> DecryptAssemblies(string[] encryptedAssemblies)
 | `string``[]` | encryptedAssemblies |   |
 
 #### DecryptScripts
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/API/Master/ApiServer.cs#L23)
 ```csharp
 public IEnumerable<string> DecryptScripts(string[] encryptedScripts)
 ```

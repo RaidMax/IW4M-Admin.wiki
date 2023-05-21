@@ -30,6 +30,7 @@ defines the capabilities of the configuration handler factory
 
 ### Methods
 #### GetConfigurationHandler
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/Misc/ParserMatchResult.cs#L19)
 ```csharp
 public IConfigurationHandler<T> GetConfigurationHandler<T>(string name)
 where T : IBaseConfiguration
@@ -40,6 +41,7 @@ where T : IBaseConfiguration
 | `string` | name |   |
 
 #### GetConfigurationHandlerAsync
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Data/Models/EFChangeHistory.cs#L26)
 ```csharp
 public Task<IConfigurationHandler<T>> GetConfigurationHandlerAsync<T>(string name)
 where T : IBaseConfiguration

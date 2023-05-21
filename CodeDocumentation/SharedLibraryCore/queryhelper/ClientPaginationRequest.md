@@ -29,6 +29,7 @@ SharedLibraryCore.Dtos.PaginationRequest --> SharedLibraryCore.QueryHelper.Clien
 
 ### Constructors
 #### ClientPaginationRequest
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/Plugin/Script/ScriptPluginWebRequest.cs#L6)
 ```csharp
 public ClientPaginationRequest()
 ```

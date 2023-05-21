@@ -27,6 +27,7 @@ defines the capabilities of the parser regex factory
 
 ### Methods
 #### CreateParserRegex
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Data/Models/Server/EFServer.cs#L20)
 ```csharp
 public ParserRegex CreateParserRegex()
 ```

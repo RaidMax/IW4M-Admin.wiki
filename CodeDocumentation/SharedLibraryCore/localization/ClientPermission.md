@@ -21,6 +21,7 @@
 ## Details
 ### Constructors
 #### ClientPermission
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Data/Models/DatedRecord.cs#L7)
 ```csharp
 public ClientPermission()
 ```

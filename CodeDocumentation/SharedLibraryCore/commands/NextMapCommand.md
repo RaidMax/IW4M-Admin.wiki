@@ -53,6 +53,7 @@ public NextMapCommand(CommandConfiguration config, ITranslationLookup translatio
 
 ### Methods
 #### GetNextMap
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Data/Migrations/MySql/20190222234742_AddIndexToEFMeta-KeyAndClientId.cs#L24)
 ```csharp
 public static async Task<string> GetNextMap(Server s, ITranslationLookup lookup)
 ```
@@ -63,6 +64,7 @@ public static async Task<string> GetNextMap(Server s, ITranslationLookup lookup)
 | [`ITranslationLookup`](../interfaces/ITranslationLookup.md) | lookup |   |
 
 #### ExecuteAsync
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Data/Migrations/MySql/20190222234742_AddIndexToEFMeta-KeyAndClientId.Designer.cs#L16)
 ```csharp
 public override async Task ExecuteAsync(GameEvent E)
 ```

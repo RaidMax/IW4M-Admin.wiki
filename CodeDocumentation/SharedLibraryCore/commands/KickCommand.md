@@ -49,6 +49,7 @@ public KickCommand(ApplicationConfiguration appConfig, CommandConfiguration conf
 
 ### Methods
 #### ExecuteAsync
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Data/Migrations/MySql/20180910221749_AddRatingIndexes.Designer.cs#L16)
 ```csharp
 public override async Task ExecuteAsync(GameEvent gameEvent)
 ```

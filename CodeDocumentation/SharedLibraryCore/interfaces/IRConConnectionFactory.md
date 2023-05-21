@@ -27,6 +27,7 @@ defines the capabilities of an RCon connection factory
 
 ### Methods
 #### CreateConnection
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/Commands/WhoAmICommand.cs#L25)
 ```csharp
 public IRConConnection CreateConnection(IPEndPoint ipEndpoint, string password, string rconEngine)
 ```

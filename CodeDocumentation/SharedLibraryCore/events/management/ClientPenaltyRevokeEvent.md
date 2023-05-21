@@ -20,6 +20,7 @@ SharedLibraryCore.Events.Management.ClientPenaltyEvent --> SharedLibraryCore.Eve
 
 ### Constructors
 #### ClientPenaltyRevokeEvent
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Data/Models/Client/Stats/EFClientStatistics.cs#L23)
 ```csharp
 public ClientPenaltyRevokeEvent()
 ```

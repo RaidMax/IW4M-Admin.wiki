@@ -48,6 +48,7 @@ public MaskCommand(CommandConfiguration config, ITranslationLookup translationLo
 
 ### Methods
 #### ExecuteAsync
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Data/Migrations/MySql/20181014171848_MakePenaltyExpirationNullable.cs#L96)
 ```csharp
 public override async Task ExecuteAsync(GameEvent E)
 ```

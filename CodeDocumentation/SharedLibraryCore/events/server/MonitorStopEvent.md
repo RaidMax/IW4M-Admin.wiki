@@ -21,6 +21,7 @@ SharedLibraryCore.Events.Server.GameServerEvent --> SharedLibraryCore.Events.Ser
 
 ### Constructors
 #### MonitorStopEvent
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/Main.cs#L384)
 ```csharp
 public MonitorStopEvent()
 ```

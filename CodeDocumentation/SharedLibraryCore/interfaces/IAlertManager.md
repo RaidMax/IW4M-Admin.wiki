@@ -32,6 +32,7 @@
 ## Details
 ### Methods
 #### Initialize
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Data/Models/EFAlias.cs#L17)
 ```csharp
 public Task Initialize()
 ```
@@ -42,6 +43,7 @@ Initializes the manager
 
 
 #### RetrieveAlerts
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Data/Models/EFAlias.cs#L17)
 ```csharp
 public IEnumerable<AlertState> RetrieveAlerts(EFClient client)
 ```
@@ -57,6 +59,7 @@ Get all the alerts for given client
 
 
 #### AddAlert
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/Misc/MetaService.cs#L263)
 ```csharp
 public void AddAlert(AlertState alert)
 ```
@@ -66,6 +69,7 @@ public void AddAlert(AlertState alert)
 | `AlertState` | alert |   |
 
 #### MarkAlertAsRead
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/Misc/MetaService.cs#L283)
 ```csharp
 public void MarkAlertAsRead(Guid alertId)
 ```
@@ -78,6 +82,7 @@ public void MarkAlertAsRead(Guid alertId)
 Marks an alert as read and removes it from the manager
 
 #### MarkAllAlertsAsRead
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/Misc/MetaServiceV2.cs#L24)
 ```csharp
 public void MarkAllAlertsAsRead(int recipientId)
 ```
@@ -90,6 +95,7 @@ public void MarkAllAlertsAsRead(int recipientId)
 Mark all alerts intended for the given recipientId as read
 
 #### RegisterStaticAlertSource
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Data/Models/EFAlias.cs#L21)
 ```csharp
 public void RegisterStaticAlertSource(Func<Task<IEnumerable<AlertState>>> alertSource)
 ```

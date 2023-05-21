@@ -27,6 +27,7 @@ interface used to dynamically resolve services by string name
 
 ### Methods
 #### ResolveService [1/2]
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/API/Master/ApiServer.cs#L29)
 ```csharp
 public object ResolveService(string serviceName)
 ```
@@ -42,6 +43,7 @@ resolves a service with the given name
 
 
 #### ResolveService [2/2]
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/API/Master/ApiServer.cs#L29)
 ```csharp
 public object ResolveService(string serviceName, string[] genericParameters)
 ```

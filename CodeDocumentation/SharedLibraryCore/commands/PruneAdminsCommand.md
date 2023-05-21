@@ -45,10 +45,11 @@ public PruneAdminsCommand(CommandConfiguration config, ITranslationLookup transl
 | --- | --- | --- |
 | [`CommandConfiguration`](../configuration/CommandConfiguration.md) | config |   |
 | [`ITranslationLookup`](../interfaces/ITranslationLookup.md) | translationLookup |   |
-| `IDatabaseContextFactory` | contextFactory |   |
+| [`IDatabaseContextFactory`](../../data/abstractions/IDatabaseContextFactory.md) | contextFactory |   |
 
 ### Methods
 #### ExecuteAsync
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Data/Migrations/MySql/20181127144417_AddEndpointToEFServerUpdateServerIdType.cs#L16)
 ```csharp
 public override async Task ExecuteAsync(GameEvent E)
 ```

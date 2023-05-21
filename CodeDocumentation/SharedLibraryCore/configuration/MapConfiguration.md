@@ -21,6 +21,7 @@
 ## Details
 ### Constructors
 #### MapConfiguration
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Data/Migrations/Postgresql/20220609135210_AddIndexToEFRankingHistoryCreatedDatetime.Designer.cs#L19)
 ```csharp
 public MapConfiguration()
 ```

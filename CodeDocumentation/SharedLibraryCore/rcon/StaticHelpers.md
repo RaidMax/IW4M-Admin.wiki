@@ -24,7 +24,7 @@
 
 ### Methods
 #### SocketTimeout
-[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/SharedLibraryCore/RCon/StaticHelpers.cs#L54)
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/Plugin/Script/ScriptPluginWebRequest.cs#L5)
 ```csharp
 public static TimeSpan SocketTimeout(int retryAttempt)
 ```

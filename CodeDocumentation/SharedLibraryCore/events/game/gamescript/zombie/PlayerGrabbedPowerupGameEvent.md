@@ -20,7 +20,7 @@ SharedLibraryCore.Events.Game.ClientGameEvent --> SharedLibraryCore.Events.Game.
 #### Public  properties
 | Type | Name | Methods |
 | --- | --- | --- |
-| `EFClient` | [`Grabber`](#grabber) | `get` |
+| [`EFClient`](../../../../../data/models/client/EFClient.md) | [`Grabber`](#grabber) | `get` |
 | `string` | [`PowerupName`](#powerupname) | `get, init` |
 
 ## Details
@@ -31,6 +31,7 @@ SharedLibraryCore.Events.Game.ClientGameEvent --> SharedLibraryCore.Events.Game.
 
 ### Constructors
 #### PlayerGrabbedPowerupGameEvent
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/Plugin/Script/ScriptPluginHelper.cs#L70)
 ```csharp
 public PlayerGrabbedPowerupGameEvent()
 ```

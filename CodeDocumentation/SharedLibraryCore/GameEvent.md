@@ -61,30 +61,32 @@ SharedLibraryCore.Events.CoreEvent --> SharedLibraryCore.GameEvent
 
 ### Constructors
 #### GameEvent
-[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/SharedLibraryCore/Events/GameEvent.cs#L260)
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/IW4MServer.cs#L1017)
 ```csharp
 public GameEvent()
 ```
 
 ### Methods
 #### Finalize
-[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/SharedLibraryCore/Events/GameEvent.cs#L277)
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/IW4MServer.cs#L1032)
 ```csharp
 protected override void Finalize()
 ```
 
 #### Complete
-[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/SharedLibraryCore/Events/GameEvent.cs#L313)
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/IW4MServer.cs#L1754)
 ```csharp
 public void Complete()
 ```
 
 #### WaitAsync [1/2]
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/IW4MServer.cs#L1755)
 ```csharp
 public async Task<GameEvent> WaitAsync()
 ```
 
 #### WaitAsync [2/2]
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/ApplicationManager.cs#L48)
 ```csharp
 public async Task<GameEvent> WaitAsync(TimeSpan timeSpan, CancellationToken token)
 ```

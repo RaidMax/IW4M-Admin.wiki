@@ -21,6 +21,7 @@
 ## Details
 ### Constructors
 #### ParseEnum
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/ApplicationManager.cs#L842)
 ```csharp
 public ParseEnum()
 ```

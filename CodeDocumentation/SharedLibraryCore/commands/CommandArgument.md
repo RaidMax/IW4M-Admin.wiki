@@ -27,6 +27,7 @@ Holds information about command args
 
 ### Constructors
 #### CommandArgument
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Data/Migrations/MySql/20180902035612_AddFractionAndIsKill.Designer.cs#L16)
 ```csharp
 public CommandArgument()
 ```

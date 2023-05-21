@@ -29,6 +29,7 @@ SharedLibraryCore.Events.Management.ClientStateEvent --> SharedLibraryCore.Event
 
 ### Constructors
 #### ClientPermissionChangeEvent
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/QueryHelpers/ClientResourceQueryHelper.cs#L170)
 ```csharp
 public ClientPermissionChangeEvent()
 ```

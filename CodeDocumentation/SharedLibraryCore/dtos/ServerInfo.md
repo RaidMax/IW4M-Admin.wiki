@@ -39,6 +39,7 @@
 ## Details
 ### Constructors
 #### ServerInfo
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Data/Migrations/Sqlite/20220102214442_RemoveUniqueAliasIndexConstraint.cs#L12)
 ```csharp
 public ServerInfo()
 ```

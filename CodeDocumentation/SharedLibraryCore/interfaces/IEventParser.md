@@ -32,6 +32,7 @@
 ## Details
 ### Methods
 #### GenerateGameEvent
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Data/Models/EFMeta.cs#L37)
 ```csharp
 public GameEvent GenerateGameEvent(string logLine)
 ```
@@ -47,6 +48,7 @@ Generates a game event based on log line input
 
 
 #### RegisterCustomEvent
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/Misc/ServerDataCollector.cs#L33)
 ```csharp
 public void RegisterCustomEvent(string eventSubtype, string eventTriggerValue, Func<string, IEventParserConfiguration, GameEvent, GameEvent> eventModifier)
 ```

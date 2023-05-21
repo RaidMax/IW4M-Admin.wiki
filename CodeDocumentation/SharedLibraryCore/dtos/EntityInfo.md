@@ -27,6 +27,7 @@ This class holds the basic info for api entities
 
 ### Constructors
 #### EntityInfo
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Data/Migrations/Sqlite/20180502195450_Update.Designer.cs#L19)
 ```csharp
 public EntityInfo()
 ```

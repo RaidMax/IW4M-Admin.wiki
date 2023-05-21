@@ -20,6 +20,7 @@ SharedLibraryCore.Dtos.Meta.Requests.BaseClientMetaRequest --> SharedLibraryCore
 
 ### Constructors
 #### ReceivedPenaltyRequest
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/IO/BaseConfigurationHandlerV2.cs#L16707566)
 ```csharp
 public ReceivedPenaltyRequest()
 ```

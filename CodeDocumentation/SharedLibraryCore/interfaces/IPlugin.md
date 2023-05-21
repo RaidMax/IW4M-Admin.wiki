@@ -33,6 +33,7 @@
 ## Details
 ### Methods
 #### OnLoadAsync
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/Commands/ReadMessageCommand.cs#L22)
 ```csharp
 public Task OnLoadAsync(IManager manager)
 ```
@@ -42,11 +43,13 @@ public Task OnLoadAsync(IManager manager)
 | [`IManager`](./IManager.md) | manager |   |
 
 #### OnUnloadAsync
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Data/Models/Server/EFServerSnapshot.cs#L21)
 ```csharp
 public Task OnUnloadAsync()
 ```
 
 #### OnEventAsync
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/Commands/ReportClientCommand.cs#L15)
 ```csharp
 public Task OnEventAsync(GameEvent gameEvent, Server server)
 ```
@@ -57,6 +60,7 @@ public Task OnEventAsync(GameEvent gameEvent, Server server)
 | [`Server`](../Server.md) | server |   |
 
 #### OnTickAsync
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Data/Models/Server/EFServerSnapshot.cs#L24)
 ```csharp
 public Task OnTickAsync(Server S)
 ```

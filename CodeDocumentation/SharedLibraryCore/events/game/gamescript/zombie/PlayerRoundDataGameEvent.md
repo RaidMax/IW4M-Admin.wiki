@@ -32,6 +32,7 @@ SharedLibraryCore.Events.Game.ClientGameEvent --> SharedLibraryCore.Events.Game.
 
 ### Constructors
 #### PlayerRoundDataGameEvent
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/Plugin/Script/ScriptPluginV2.cs#L52)
 ```csharp
 public PlayerRoundDataGameEvent()
 ```

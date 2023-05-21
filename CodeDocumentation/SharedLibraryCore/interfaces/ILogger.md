@@ -26,6 +26,7 @@
 ## Details
 ### Methods
 #### WriteVerbose
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/IO/NetworkLogState.cs#L16707566)
 ```csharp
 public void WriteVerbose(string msg)
 ```
@@ -35,6 +36,7 @@ public void WriteVerbose(string msg)
 | `string` | msg |   |
 
 #### WriteInfo
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Data/Models/Zombie/ZombieAggregateClientStat.cs#L23)
 ```csharp
 public void WriteInfo(string msg)
 ```
@@ -44,6 +46,7 @@ public void WriteInfo(string msg)
 | `string` | msg |   |
 
 #### WriteDebug
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/IO/NetworkLogState.cs#L129)
 ```csharp
 public void WriteDebug(string msg)
 ```
@@ -53,6 +56,7 @@ public void WriteDebug(string msg)
 | `string` | msg |   |
 
 #### WriteWarning
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/IO/NetworkLogState.cs#L129)
 ```csharp
 public void WriteWarning(string msg)
 ```
@@ -62,6 +66,7 @@ public void WriteWarning(string msg)
 | `string` | msg |   |
 
 #### WriteError
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/IO/NetworkLogState.cs#L130)
 ```csharp
 public void WriteError(string msg)
 ```
@@ -71,6 +76,7 @@ public void WriteError(string msg)
 | `string` | msg |   |
 
 #### WriteAssert
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/IO/NetworkLogState.cs#L131)
 ```csharp
 public void WriteAssert(bool condition, string msg)
 ```

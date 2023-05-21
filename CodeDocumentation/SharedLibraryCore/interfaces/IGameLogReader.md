@@ -34,6 +34,7 @@ represents the abstraction of game log reading
 
 ### Methods
 #### ReadEventsFromLog
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/Meta/MetaRegistration.cs#L34)
 ```csharp
 public Task<IEnumerable<GameEvent>> ReadEventsFromLog(long fileSizeDiff, long startPosition, Server server)
 ```

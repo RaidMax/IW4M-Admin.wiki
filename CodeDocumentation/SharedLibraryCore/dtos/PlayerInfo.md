@@ -15,7 +15,7 @@
 #### Public  properties
 | Type | Name | Methods |
 | --- | --- | --- |
-| `EFPenalty` | [`ActivePenalty`](#activepenalty) | `get, set` |
+| [`EFPenalty`](../../data/models/EFPenalty.md) | [`ActivePenalty`](#activepenalty) | `get, set` |
 | `string` | [`ActivePenaltyType`](#activepenaltytype) | `get, set` |
 | `List`&lt;(`string` Item1, `DateTime` Item2)&gt; | [`Aliases`](#aliases) | `get, set` |
 | `bool` | [`Authenticated`](#authenticated) | `get, set` |
@@ -46,6 +46,7 @@
 ## Details
 ### Constructors
 #### PlayerInfo
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Data/Migrations/Sqlite/20201118023106_AddSentIngameFlagToClientMessage.Designer.cs#L16)
 ```csharp
 public PlayerInfo()
 ```

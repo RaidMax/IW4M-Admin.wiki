@@ -27,6 +27,7 @@
 ## Details
 ### Methods
 #### Create
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Data/Models/EFMeta.cs#L19)
 ```csharp
 public Task<T> Create(T entity)
 ```
@@ -36,6 +37,7 @@ public Task<T> Create(T entity)
 | `T` | entity |   |
 
 #### Delete
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/Misc/SerializationHelpers.cs#L16)
 ```csharp
 public Task<T> Delete(T entity)
 ```
@@ -45,6 +47,7 @@ public Task<T> Delete(T entity)
 | `T` | entity |   |
 
 #### Update
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/Misc/SerializationHelpers.cs#L21)
 ```csharp
 public Task<T> Update(T entity)
 ```
@@ -54,6 +57,7 @@ public Task<T> Update(T entity)
 | `T` | entity |   |
 
 #### Get
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/Misc/SerializationHelpers.cs#L26)
 ```csharp
 public Task<T> Get(int entityID)
 ```
@@ -63,6 +67,7 @@ public Task<T> Get(int entityID)
 | `int` | entityID |   |
 
 #### GetUnique
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Data/Models/EFMeta.cs#L22)
 ```csharp
 public Task<T> GetUnique(long entityProperty, object altKey)
 ```
@@ -73,6 +78,7 @@ public Task<T> GetUnique(long entityProperty, object altKey)
 | `object` | altKey |   |
 
 #### Find
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/Misc/SerializationHelpers.cs#L34)
 ```csharp
 public Task<IList<T>> Find(Func<T, bool> expression)
 ```

@@ -22,7 +22,7 @@
 ## Details
 ### Constructors
 #### Layout
-[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/SharedLibraryCore/Localization/Layout.cs#L11)
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/Misc/LogPathGeneratorInfo.cs#L44)
 ```csharp
 public Layout(Dictionary<string, string> set)
 ```

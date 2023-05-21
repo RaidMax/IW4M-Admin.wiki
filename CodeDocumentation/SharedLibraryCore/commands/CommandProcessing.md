@@ -20,12 +20,14 @@
 ## Details
 ### Constructors
 #### CommandProcessing
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Data/Migrations/MySql/20180904154622_AddVisibilityPercentage.Designer.cs#L16)
 ```csharp
 public CommandProcessing()
 ```
 
 ### Methods
 #### ValidateCommand
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Data/Migrations/MySql/20180904154622_AddVisibilityPercentage.cs#L17)
 ```csharp
 public static async Task<Command> ValidateCommand(GameEvent gameEvent, ApplicationConfiguration appConfig, CommandConfiguration commandConfig)
 ```

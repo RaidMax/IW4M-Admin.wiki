@@ -20,6 +20,7 @@
 ## Details
 ### Constructors
 #### Hashing
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/IW4MServer.cs#L16707566)
 ```csharp
 public Hashing()
 ```

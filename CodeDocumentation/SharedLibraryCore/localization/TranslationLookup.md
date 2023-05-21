@@ -31,6 +31,7 @@ SharedLibraryCore.Interfaces.ITranslationLookup --> SharedLibraryCore.Localizati
 
 ### Constructors
 #### TranslationLookup
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/Misc/MasterCommunication.cs#L30)
 ```csharp
 public TranslationLookup()
 ```

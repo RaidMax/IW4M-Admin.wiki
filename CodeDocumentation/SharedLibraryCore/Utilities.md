@@ -27,7 +27,7 @@
 | Returns | Name |
 | --- | --- |
 | `IServiceCollection` | [`AddConfiguration`](#addconfiguration)(`IServiceCollection` serviceCollection, `string` fileName, `TConfigurationType` defaultConfig) |
-| `double``[]` | [`AngleStuff`](#anglestuff)(`Vector3` a, `Vector3` b) |
+| `double``[]` | [`AngleStuff`](#anglestuff)([`Vector3`](../data/models/Vector3.md) a, [`Vector3`](../data/models/Vector3.md) b) |
 | [`EFClient`](database/models/EFClient.md) | [`AsConsoleClient`](#asconsoleclient)([`IGameServer`](interfaces/IGameServer.md) server) |
 | `string` | [`CapClientName`](#capclientname)(`string` name, `int` maxLength)<br>caps client name to the specified character length - 3<br>                and adds ellipses to the end of the remaining client name |
 | `long` | [`ConvertGuidToLong`](#convertguidtolong-12)(`...`) |
@@ -39,7 +39,7 @@
 | `Task`&lt;`string``[]`&gt; | [`ExecuteCommandAsync`](#executecommandasync-12)(`...`) |
 | `string` | [`FindRuleForReason`](#findruleforreason)(`string` reason, [`ApplicationConfiguration`](configuration/ApplicationConfiguration.md) appConfig, [`Server`](./Server.md) server) |
 | `string` | [`FixDirectoryCharacters`](#fixdirectorycharacters)(`string` path)<br>replaces any directory separator chars with the platform specific character |
-| `Vector3` | [`FixIW4Angles`](#fixiw4angles)(`Vector3` vector) |
+| [`Vector3`](../data/models/Vector3.md) | [`FixIW4Angles`](#fixiw4angles)([`Vector3`](../data/models/Vector3.md) vector) |
 | `string` | [`FixIW4ForwardSlash`](#fixiw4forwardslash)(`string` str)<br>returns a "fixed" string that prevents message truncation in IW4 (and probably other Q3 clients) |
 | `string` | [`FormatExt`](#formatext)(`string` input, `object``[]` values) |
 | `string` | [`FormatMessageForEngine`](#formatmessageforengine)(`string` str, [`IRConParserConfiguration`](interfaces/IRConParserConfiguration.md) config) |
@@ -86,12 +86,12 @@
 | `float` | [`ToDegrees`](#todegrees)(`float` value) |
 | `string` | [`ToLocalizedLevelName`](#tolocalizedlevelname)(`Permission` permission) |
 | `string` | [`ToNumericalString`](#tonumericalstring-14)(`...`) |
-| [`EFClient`](database/models/EFClient.md) | [`ToPartialClient`](#topartialclient)(`EFClient` client) |
+| [`EFClient`](database/models/EFClient.md) | [`ToPartialClient`](#topartialclient)([`EFClient`](../data/models/client/EFClient.md) client) |
 | `float` | [`ToRadians`](#toradians)(`float` value) |
 | `string` | [`ToStandardFormat`](#tostandardformat-12)(`...`) |
 | `string` | [`ToTranslatedName`](#totranslatedname)([`MetaType`](interfaces/MetaType.md) metaType) |
 | `string` | [`TrimNewLine`](#trimnewline)(`string` str)<br>trims new line and whitespace from string |
-| `Task`&lt;`bool`&gt; | [`TryCreatePenalty`](#trycreatepenalty)(`EFPenalty` penalty, [`IEntityService`](interfaces/IEntityServiceT.md)&lt;`EFPenalty`&gt; penaltyService, `ILogger` logger) |
+| `Task`&lt;`bool`&gt; | [`TryCreatePenalty`](#trycreatepenalty)([`EFPenalty`](../data/models/EFPenalty.md) penalty, [`IEntityService`](interfaces/IEntityServiceT.md)&lt;[`EFPenalty`](../data/models/EFPenalty.md)&gt; penaltyService, `ILogger` logger) |
 | `Task`&lt;`T`&gt; | [`WithTimeout`](#withtimeout-12)(`...`) |
 | `Task` | [`WithWaitCancellation`](#withwaitcancellation-12)(`...`)<br>https://www.planetgeek.ch/2016/12/08/async-method-without-cancellation-support-do-it-my-way/ |
 
@@ -104,7 +104,7 @@
 ## Details
 ### Methods
 #### ToStandardFormat [1/2]
-[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/SharedLibraryCore/Utilities.cs#L53)
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/RConParsers/DynamicRConParserConfiguration.cs#L20)
 ```csharp
 public static string ToStandardFormat(Nullable<DateTime> time)
 ```
@@ -114,7 +114,7 @@ public static string ToStandardFormat(Nullable<DateTime> time)
 | `Nullable`&lt;`DateTime`&gt; | time |   |
 
 #### ToStandardFormat [2/2]
-[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/SharedLibraryCore/Utilities.cs#L54)
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/RConParsers/DynamicRConParserConfiguration.cs#L21)
 ```csharp
 public static string ToStandardFormat(DateTime time)
 ```
@@ -124,7 +124,7 @@ public static string ToStandardFormat(DateTime time)
 | `DateTime` | time |   |
 
 #### IW4MAdminClient
-[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/SharedLibraryCore/Utilities.cs#L57)
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/RConParsers/DynamicRConParserConfiguration.cs#L21)
 ```csharp
 public static EFClient IW4MAdminClient(Server server)
 ```
@@ -134,7 +134,7 @@ public static EFClient IW4MAdminClient(Server server)
 | [`Server`](./Server.md) | server |   |
 
 #### AsConsoleClient
-[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/SharedLibraryCore/Utilities.cs#L73)
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/RConParsers/DynamicRConParserConfiguration.cs#L22)
 ```csharp
 public static EFClient AsConsoleClient(IGameServer server)
 ```
@@ -144,7 +144,7 @@ public static EFClient AsConsoleClient(IGameServer server)
 | [`IGameServer`](interfaces/IGameServer.md) | server |   |
 
 #### RemoveWords
-[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/SharedLibraryCore/Utilities.cs#L97)
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/RConParsers/DynamicRConParserConfiguration.cs#L23)
 ```csharp
 public static string RemoveWords(string str, int num)
 ```
@@ -155,7 +155,7 @@ public static string RemoveWords(string str, int num)
 | `int` | num |   |
 
 #### CapClientName
-[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/SharedLibraryCore/Utilities.cs#L123)
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/RConParsers/DynamicRConParserConfiguration.cs#L23)
 ```csharp
 public static string CapClientName(string name, int maxLength)
 ```
@@ -173,7 +173,7 @@ caps client name to the specified character length - 3
 
 
 #### MatchPermission
-[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/SharedLibraryCore/Utilities.cs#L133)
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/RConParsers/DynamicRConParserConfiguration.cs#L24)
 ```csharp
 public static Permission MatchPermission(string str)
 ```
@@ -183,7 +183,7 @@ public static Permission MatchPermission(string str)
 | `string` | str |   |
 
 #### StripColors
-[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/SharedLibraryCore/Utilities.cs#L153)
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/RConParsers/DynamicRConParserConfiguration.cs#L24)
 ```csharp
 public static string StripColors(string str)
 ```
@@ -199,7 +199,7 @@ Remove all IW Engine color codes
 
 
 #### FixIW4ForwardSlash
-[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/SharedLibraryCore/Utilities.cs#L170)
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/RConParsers/DynamicRConParserConfiguration.cs#L25)
 ```csharp
 public static string FixIW4ForwardSlash(string str)
 ```
@@ -215,7 +215,7 @@ returns a "fixed" string that prevents message truncation in IW4 (and probably o
 
 
 #### RemoveDiacritics
-[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/SharedLibraryCore/Utilities.cs#L175)
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/RConParsers/DynamicRConParserConfiguration.cs#L25)
 ```csharp
 public static string RemoveDiacritics(string text)
 ```
@@ -225,7 +225,7 @@ public static string RemoveDiacritics(string text)
 | `string` | text |   |
 
 #### FormatMessageForEngine
-[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/SharedLibraryCore/Utilities.cs#L191)
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/RConParsers/DynamicRConParserConfiguration.cs#L26)
 ```csharp
 public static string FormatMessageForEngine(string str, IRConParserConfiguration config)
 ```
@@ -236,7 +236,7 @@ public static string FormatMessageForEngine(string str, IRConParserConfiguration
 | [`IRConParserConfiguration`](interfaces/IRConParserConfiguration.md) | config |   |
 
 #### IsZombieServer
-[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/SharedLibraryCore/Utilities.cs#L223)
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/RConParsers/DynamicRConParserConfiguration.cs#L26)
 ```csharp
 public static bool IsZombieServer(Server server)
 ```
@@ -252,7 +252,7 @@ indicates if the given server is running a zombie game mode
 
 
 #### IsCodGame
-[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/SharedLibraryCore/Utilities.cs#L229)
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/RConParsers/DynamicRConParserConfiguration.cs#L27)
 ```csharp
 public static bool IsCodGame(Server server)
 ```
@@ -262,7 +262,7 @@ public static bool IsCodGame(Server server)
 | [`Server`](./Server.md) | server |   |
 
 #### ConvertLevelToColor
-[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/SharedLibraryCore/Utilities.cs#L240)
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/RConParsers/DynamicRConParserConfiguration.cs#L27)
 ```csharp
 public static string ConvertLevelToColor(Permission level, string localizedLevel)
 ```
@@ -273,7 +273,7 @@ public static string ConvertLevelToColor(Permission level, string localizedLevel
 | `string` | localizedLevel |   |
 
 #### ToLocalizedLevelName
-[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/SharedLibraryCore/Utilities.cs#L256)
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/RConParsers/DynamicRConParserConfiguration.cs#L28)
 ```csharp
 public static string ToLocalizedLevelName(Permission permission)
 ```
@@ -283,6 +283,7 @@ public static string ToLocalizedLevelName(Permission permission)
 | `Permission` | permission |   |
 
 #### ProcessMessageToken
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/RConParsers/DynamicRConParserConfiguration.cs#L28)
 ```csharp
 public static async Task<string> ProcessMessageToken(Server server, IList<MessageToken> tokens, string str)
 ```
@@ -294,7 +295,7 @@ public static async Task<string> ProcessMessageToken(Server server, IList<Messag
 | `string` | str |   |
 
 #### IsBroadcastCommand
-[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/SharedLibraryCore/Utilities.cs#L284)
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/RConParsers/DynamicRConParserConfiguration.cs#L29)
 ```csharp
 public static bool IsBroadcastCommand(string str, string broadcastCommandPrefix)
 ```
@@ -305,7 +306,7 @@ public static bool IsBroadcastCommand(string str, string broadcastCommandPrefix)
 | `string` | broadcastCommandPrefix |   |
 
 #### GetLocalizedGametype
-[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/SharedLibraryCore/Utilities.cs#L294)
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/RConParsers/DynamicRConParserConfiguration.cs#L29)
 ```csharp
 public static string GetLocalizedGametype(string input)
 ```
@@ -321,7 +322,7 @@ Get the full gametype name
 
 
 #### ConvertGuidToLong [1/2]
-[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/SharedLibraryCore/Utilities.cs#L345)
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/RConParsers/DynamicRConParserConfiguration.cs#L30)
 ```csharp
 public static long ConvertGuidToLong(string str, NumberStyles numberStyle, Nullable<long> fallback)
 ```
@@ -333,7 +334,7 @@ public static long ConvertGuidToLong(string str, NumberStyles numberStyle, Nulla
 | `Nullable`&lt;`long`&gt; | fallback |   |
 
 #### ConvertGuidToLong [2/2]
-[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/SharedLibraryCore/Utilities.cs#L358)
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/RConParsers/DynamicRConParserConfiguration.cs#L30)
 ```csharp
 public static long ConvertGuidToLong(string str, NumberStyles numberStyle, bool convertSigned, Nullable<long> fallback)
 ```
@@ -346,7 +347,7 @@ public static long ConvertGuidToLong(string str, NumberStyles numberStyle, bool 
 | `Nullable`&lt;`long`&gt; | fallback |   |
 
 #### IsBotGuid
-[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/SharedLibraryCore/Utilities.cs#L419)
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/RConParsers/DynamicRConParserConfiguration.cs#L31)
 ```csharp
 public static bool IsBotGuid(string guid)
 ```
@@ -363,7 +364,7 @@ determines if the guid provided appears to be a bot guid
 true if is bot guid, otherwise false
 
 #### GenerateGuidFromString
-[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/SharedLibraryCore/Utilities.cs#L429)
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/RConParsers/DynamicRConParserConfiguration.cs#L31)
 ```csharp
 public static long GenerateGuidFromString(string value)
 ```
@@ -379,7 +380,7 @@ generates a numerical hashcode from a string value
 
 
 #### GetStableHashCode
-[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/SharedLibraryCore/Utilities.cs#L435)
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/RConParsers/DynamicRConParserConfiguration.cs#L32)
 ```csharp
 public static int GetStableHashCode(string str)
 ```
@@ -389,7 +390,7 @@ public static int GetStableHashCode(string str)
 | `string` | str |   |
 
 #### ConvertToIP
-[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/SharedLibraryCore/Utilities.cs#L457)
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/RConParsers/DynamicRConParserConfiguration.cs#L32)
 ```csharp
 public static Nullable<int> ConvertToIP(string str)
 ```
@@ -399,7 +400,7 @@ public static Nullable<int> ConvertToIP(string str)
 | `string` | str |   |
 
 #### ConvertIPtoString
-[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/SharedLibraryCore/Utilities.cs#L465)
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/RConParsers/DynamicRConParserConfiguration.cs#L33)
 ```csharp
 public static string ConvertIPtoString(Nullable<int> ip)
 ```
@@ -409,7 +410,7 @@ public static string ConvertIPtoString(Nullable<int> ip)
 | `Nullable`&lt;`int`&gt; | ip |   |
 
 #### GetGame
-[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/SharedLibraryCore/Utilities.cs#L470)
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/RConParsers/DynamicRConParserConfiguration.cs#L33)
 ```csharp
 public static Game GetGame(string gameName)
 ```
@@ -419,7 +420,7 @@ public static Game GetGame(string gameName)
 | `string` | gameName |   |
 
 #### ParseTimespan
-[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/SharedLibraryCore/Utilities.cs#L510)
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/RConParsers/DynamicRConParserConfiguration.cs#L34)
 ```csharp
 public static TimeSpan ParseTimespan(string input)
 ```
@@ -429,7 +430,7 @@ public static TimeSpan ParseTimespan(string input)
 | `string` | input |   |
 
 #### HasPermission [1/2]
-[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/SharedLibraryCore/Utilities.cs#L16707566)
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/RConParsers/DynamicRConParserConfiguration.cs#L34)
 ```csharp
 public static bool HasPermission<TEntity, TPermission>(IEnumerable<string> permissionsSet, TEntity entity, TPermission permission)
 where TEntity : Enum
@@ -443,7 +444,7 @@ where TPermission : Enum
 | `TPermission` | permission |   |
 
 #### HasPermission [2/2]
-[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/SharedLibraryCore/Utilities.cs#L589)
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/RConParsers/DynamicRConParserConfiguration.cs#L35)
 ```csharp
 public static bool HasPermission<TEntity, TPermission>(ApplicationConfiguration appConfig, Permission permissionLevel, TEntity entity, TPermission permission)
 where TEntity : Enum
@@ -458,7 +459,7 @@ where TPermission : Enum
 | `TPermission` | permission |   |
 
 #### LinkedPenaltyTypes
-[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/SharedLibraryCore/Utilities.cs#L599)
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/RConParsers/DynamicRConParserConfiguration.cs#L35)
 ```csharp
 public static PenaltyType LinkedPenaltyTypes()
 ```
@@ -469,7 +470,7 @@ returns a list of penalty types that should be shown across all profiles
 
 
 #### IsPrivileged
-[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/SharedLibraryCore/Utilities.cs#L616)
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/RConParsers/DynamicRConParserConfiguration.cs#L36)
 ```csharp
 public static bool IsPrivileged(EFClient p)
 ```
@@ -485,7 +486,7 @@ Helper extension that determines if a user is a privileged client
 
 
 #### PromptBool
-[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/SharedLibraryCore/Utilities.cs#L628)
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/RConParsers/DynamicRConParserConfiguration.cs#L36)
 ```csharp
 public static bool PromptBool(string question, string description, bool defaultValue)
 ```
@@ -503,7 +504,7 @@ prompt user to answer a yes/no question
 
 
 #### PromptSelection
-[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/SharedLibraryCore/Utilities.cs#L645)
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/RConParsers/DynamicRConParserConfiguration.cs#L38)
 ```csharp
 public static Tuple<int,T> PromptSelection<T>(string question, T defaultValue, string description, T[] selections)
 where T : 
@@ -517,7 +518,7 @@ where T :
 | `T``[]` | selections |   |
 
 #### PromptInt
-[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/SharedLibraryCore/Utilities.cs#L16707566)
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/RConParsers/DynamicRConParserConfiguration.cs#L38)
 ```csharp
 public static int PromptInt(string question, string description, int minValue, int maxValue, Nullable<int> defaultValue)
 ```
@@ -531,7 +532,7 @@ public static int PromptInt(string question, string description, int minValue, i
 | `Nullable`&lt;`int`&gt; | defaultValue |   |
 
 #### PromptString
-[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/SharedLibraryCore/Utilities.cs#L16707566)
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/RConParsers/DynamicRConParserConfiguration.cs#L25)
 ```csharp
 public static string PromptString(string question, string description, string defaultValue)
 ```
@@ -549,7 +550,7 @@ prompt use to enter a string response
 
 
 #### DictionaryFromKeyValue
-[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/SharedLibraryCore/Utilities.cs#L738)
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/RConParsers/StatusResponse.cs#L9)
 ```csharp
 public static Dictionary<string, string> DictionaryFromKeyValue(string eventLine)
 ```
@@ -559,7 +560,7 @@ public static Dictionary<string, string> DictionaryFromKeyValue(string eventLine
 | `string` | eventLine |   |
 
 #### GetCommandLine
-[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/SharedLibraryCore/Utilities.cs#L761)
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/RConParsers/StatusResponse.cs#L9)
 ```csharp
 public static string GetCommandLine(int pId)
 ```
@@ -569,7 +570,7 @@ public static string GetCommandLine(int pId)
 | `int` | pId |   |
 
 #### IsRemoteLog
-[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/SharedLibraryCore/Utilities.cs#L789)
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/RConParsers/StatusResponse.cs#L10)
 ```csharp
 public static bool IsRemoteLog(string log)
 ```
@@ -585,7 +586,7 @@ indicates if the given log path is a remote (http) uri
 
 
 #### ToBase64UrlSafeString
-[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/SharedLibraryCore/Utilities.cs#L794)
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/RConParsers/StatusResponse.cs#L10)
 ```csharp
 public static string ToBase64UrlSafeString(string src)
 ```
@@ -595,6 +596,7 @@ public static string ToBase64UrlSafeString(string src)
 | `string` | src |   |
 
 #### GetDvarAsync [1/2]
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/RConParsers/StatusResponse.cs#L11)
 ```csharp
 public static async Task<Dvar<T>> GetDvarAsync<T>(Server server, string dvarName, T fallbackValue, CancellationToken token)
 where T : 
@@ -608,6 +610,7 @@ where T :
 | `CancellationToken` | token |   |
 
 #### GetDvarAsync [2/2]
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/RConParsers/StatusResponse.cs#L11)
 ```csharp
 public static async Task<Dvar<T>> GetDvarAsync<T>(Server server, string dvarName, T fallbackValue)
 where T : 
@@ -620,6 +623,7 @@ where T :
 | `T` | fallbackValue |   |
 
 #### GetMappedDvarValueOrDefaultAsync
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/RConParsers/StatusResponse.cs#L12)
 ```csharp
 public static async Task<Dvar<T>> GetMappedDvarValueOrDefaultAsync<T>(Server server, string dvarName, string infoResponseName, IDictionary<string, string> infoResponse, T overrideDefault, CancellationToken token)
 where T : 
@@ -635,6 +639,7 @@ where T :
 | `CancellationToken` | token |   |
 
 #### SetDvarAsync [1/2]
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/RConParsers/StatusResponse.cs#L12)
 ```csharp
 public static async Task SetDvarAsync(Server server, string dvarName, object dvarValue, CancellationToken token)
 ```
@@ -647,6 +652,7 @@ public static async Task SetDvarAsync(Server server, string dvarName, object dva
 | `CancellationToken` | token |   |
 
 #### SetDvarAsync [2/2]
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/RConParsers/StatusResponse.cs#L13)
 ```csharp
 public static async Task SetDvarAsync(Server server, string dvarName, object dvarValue)
 ```
@@ -658,6 +664,7 @@ public static async Task SetDvarAsync(Server server, string dvarName, object dva
 | `object` | dvarValue |   |
 
 #### ExecuteCommandAsync [1/2]
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/RConParsers/StatusResponse.cs#L13)
 ```csharp
 public static async Task<string> ExecuteCommandAsync(Server server, string commandName, CancellationToken token)
 ```
@@ -679,6 +686,7 @@ public static async Task<string> ExecuteCommandAsync(Server server, string comma
 | `string` | commandName |   |
 
 #### GetStatusAsync
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/QueryHelpers/ClientResourceQueryHelper.cs#L30)
 ```csharp
 public static async Task<IStatusResponse> GetStatusAsync(Server server, CancellationToken token)
 ```
@@ -711,7 +719,7 @@ public static string GetVersionAsString()
 ```
 
 #### FormatExt
-[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/SharedLibraryCore/Utilities.cs#L913)
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/QueryHelpers/ClientResourceQueryHelper.cs#L16707566)
 ```csharp
 public static string FormatExt(string input, object[] values)
 ```
@@ -722,7 +730,7 @@ public static string FormatExt(string input, object[] values)
 | `object``[]` | values |   |
 
 #### IsInternal
-[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/SharedLibraryCore/Utilities.cs#L940)
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/QueryHelpers/ClientResourceQueryHelper.cs#L16707566)
 ```csharp
 public static bool IsInternal(IPAddress toTest)
 ```
@@ -739,6 +747,7 @@ https://stackoverflow.com/questions/8113546/how-to-determine-whether-an-ip-addre
 Returns true if the IP is internal, false if it is external
 
 #### GetExternalIP
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/QueryHelpers/ClientResourceQueryHelper.cs#L16707566)
 ```csharp
 public static async Task<string> GetExternalIP()
 ```
@@ -749,7 +758,7 @@ retrieves the external IP address of the current running machine
 
 
 #### IsQuickMessage
-[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/SharedLibraryCore/Utilities.cs#L986)
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/QueryHelpers/ClientResourceQueryHelper.cs#L180)
 ```csharp
 public static bool IsQuickMessage(string message)
 ```
@@ -765,7 +774,7 @@ Determines if the given message is a quick message
 true if the
 
 #### TrimNewLine
-[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/SharedLibraryCore/Utilities.cs#L996)
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/QueryHelpers/ClientResourceQueryHelper.cs#L16707566)
 ```csharp
 public static string TrimNewLine(string str)
 ```
@@ -781,17 +790,17 @@ trims new line and whitespace from string
 
 
 #### FixIW4Angles
-[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/SharedLibraryCore/Utilities.cs#L1001)
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/QueryHelpers/ClientResourceQueryHelper.cs#L16707566)
 ```csharp
 public static Vector3 FixIW4Angles(Vector3 vector)
 ```
 ##### Arguments
 | Type | Name | Description |
 | --- | --- | --- |
-| `Vector3` | vector |   |
+| [`Vector3`](../data/models/Vector3.md) | vector |   |
 
 #### ToRadians
-[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/SharedLibraryCore/Utilities.cs#L1010)
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/QueryHelpers/ClientResourceQueryHelper.cs#L16707566)
 ```csharp
 public static float ToRadians(float value)
 ```
@@ -801,7 +810,7 @@ public static float ToRadians(float value)
 | `float` | value |   |
 
 #### ToDegrees
-[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/SharedLibraryCore/Utilities.cs#L1015)
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/QueryHelpers/ClientResourceQueryHelper.cs#L16707566)
 ```csharp
 public static float ToDegrees(float value)
 ```
@@ -811,28 +820,30 @@ public static float ToDegrees(float value)
 | `float` | value |   |
 
 #### AngleStuff
-[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/SharedLibraryCore/Utilities.cs#L1020)
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/QueryHelpers/ClientResourceQueryHelper.cs#L16707566)
 ```csharp
 public static double AngleStuff(Vector3 a, Vector3 b)
 ```
 ##### Arguments
 | Type | Name | Description |
 | --- | --- | --- |
-| `Vector3` | a |   |
-| `Vector3` | b |   |
+| [`Vector3`](../data/models/Vector3.md) | a |   |
+| [`Vector3`](../data/models/Vector3.md) | b |   |
 
 #### TryCreatePenalty
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/QueryHelpers/ClientResourceQueryHelper.cs#L16707566)
 ```csharp
 public static async Task<bool> TryCreatePenalty(EFPenalty penalty, IEntityService<EFPenalty> penaltyService, ILogger logger)
 ```
 ##### Arguments
 | Type | Name | Description |
 | --- | --- | --- |
-| `EFPenalty` | penalty |   |
-| [`IEntityService`](interfaces/IEntityServiceT.md)&lt;`EFPenalty`&gt; | penaltyService |   |
+| [`EFPenalty`](../data/models/EFPenalty.md) | penalty |   |
+| [`IEntityService`](interfaces/IEntityServiceT.md)&lt;[`EFPenalty`](../data/models/EFPenalty.md)&gt; | penaltyService |   |
 | `ILogger` | logger |   |
 
 #### WithWaitCancellation [1/2]
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/QueryHelpers/ClientResourceQueryHelper.cs#L16707566)
 ```csharp
 public static async Task WithWaitCancellation(Task task, CancellationToken cancellationToken)
 ```
@@ -846,6 +857,7 @@ public static async Task WithWaitCancellation(Task task, CancellationToken cance
 https://www.planetgeek.ch/2016/12/08/async-method-without-cancellation-support-do-it-my-way/
 
 #### WithWaitCancellation [2/2]
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/Plugin/PluginImporter.cs#L30)
 ```csharp
 public static async Task<T> WithWaitCancellation<T>(Task<T> task, CancellationToken cancellationToken)
 where T : 
@@ -857,6 +869,7 @@ where T :
 | `CancellationToken` | cancellationToken |   |
 
 #### WithTimeout [1/2]
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/Plugin/PluginImporter.cs#L44)
 ```csharp
 public static async Task<T> WithTimeout<T>(Task<T> task, TimeSpan timeout)
 where T : 
@@ -868,6 +881,7 @@ where T :
 | `TimeSpan` | timeout |   |
 
 #### WithTimeout [2/2]
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/Plugin/PluginImporter.cs#L78)
 ```csharp
 public static async Task WithTimeout(Task task, TimeSpan timeout)
 ```
@@ -878,7 +892,7 @@ public static async Task WithTimeout(Task task, TimeSpan timeout)
 | `TimeSpan` | timeout |   |
 
 #### ShouldHideLevel
-[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/SharedLibraryCore/Utilities.cs#L1094)
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/Plugin/PluginImporter.cs#L152)
 ```csharp
 public static bool ShouldHideLevel(Permission perm)
 ```
@@ -888,7 +902,7 @@ public static bool ShouldHideLevel(Permission perm)
 | `Permission` | perm |   |
 
 #### SplitTranslationTokens
-[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/SharedLibraryCore/Utilities.cs#L1104)
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/Plugin/PluginImporter.cs#L169)
 ```csharp
 public static WebfrontTranslationHelper SplitTranslationTokens(string translationKey)
 ```
@@ -904,7 +918,7 @@ parses translation string into tokens that are able to be formatted by the webfr
 
 
 #### FixDirectoryCharacters
-[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/SharedLibraryCore/Utilities.cs#L1156)
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/Plugin/PluginImporter.cs#L56)
 ```csharp
 public static string FixDirectoryCharacters(string path)
 ```
@@ -920,7 +934,7 @@ replaces any directory separator chars with the platform specific character
 
 
 #### HumanizeForCurrentCulture [1/2]
-[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/SharedLibraryCore/Utilities.cs#L1169)
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/Plugin/Script/ScriptCommand.cs#L28)
 ```csharp
 public static string HumanizeForCurrentCulture(TimeSpan timeSpan, int precision, TimeUnit maxUnit, TimeUnit minUnit, string collectionSeparator, bool toWords)
 ```
@@ -951,7 +965,7 @@ public static string HumanizeForCurrentCulture(DateTime input, bool utcDate, Nul
 | `CultureInfo` | culture |   |
 
 #### ToTranslatedName
-[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/SharedLibraryCore/Utilities.cs#L1184)
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/Plugin/Script/ScriptPlugin.cs#L35)
 ```csharp
 public static string ToTranslatedName(MetaType metaType)
 ```
@@ -961,17 +975,17 @@ public static string ToTranslatedName(MetaType metaType)
 | [`MetaType`](interfaces/MetaType.md) | metaType |   |
 
 #### ToPartialClient
-[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/SharedLibraryCore/Utilities.cs#L1189)
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/Plugin/Script/ScriptPlugin.cs#L35)
 ```csharp
 public static EFClient ToPartialClient(EFClient client)
 ```
 ##### Arguments
 | Type | Name | Description |
 | --- | --- | --- |
-| `EFClient` | client |   |
+| [`EFClient`](../data/models/client/EFClient.md) | client |   |
 
 #### ToNumericalString [1/4]
-[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/SharedLibraryCore/Utilities.cs#L1215)
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/Plugin/Script/ScriptPlugin.cs#L37)
 ```csharp
 public static string ToNumericalString(Nullable<int> value)
 ```
@@ -981,7 +995,7 @@ public static string ToNumericalString(Nullable<int> value)
 | `Nullable`&lt;`int`&gt; | value |   |
 
 #### ToNumericalString [2/4]
-[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/SharedLibraryCore/Utilities.cs#L1220)
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/Plugin/Script/ScriptPlugin.cs#L37)
 ```csharp
 public static string ToNumericalString(int value)
 ```
@@ -991,7 +1005,7 @@ public static string ToNumericalString(int value)
 | `int` | value |   |
 
 #### ToNumericalString [3/4]
-[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/SharedLibraryCore/Utilities.cs#L1225)
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/Plugin/Script/ScriptPlugin.cs#L39)
 ```csharp
 public static string ToNumericalString(double value, int precision)
 ```
@@ -1002,7 +1016,7 @@ public static string ToNumericalString(double value, int precision)
 | `int` | precision |   |
 
 #### ToNumericalString [4/4]
-[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/SharedLibraryCore/Utilities.cs#L1232)
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/Plugin/Script/ScriptPlugin.cs#L39)
 ```csharp
 public static string ToNumericalString(Nullable<double> value, int precision)
 ```
@@ -1013,7 +1027,7 @@ public static string ToNumericalString(Nullable<double> value, int precision)
 | `int` | precision |   |
 
 #### FragmentMessageForDisplay
-[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/SharedLibraryCore/Utilities.cs#L1237)
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/Plugin/Script/ScriptPlugin.cs#L44)
 ```csharp
 public static string FragmentMessageForDisplay(string message)
 ```
@@ -1023,7 +1037,7 @@ public static string FragmentMessageForDisplay(string message)
 | `string` | message |   |
 
 #### FindRuleForReason
-[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/SharedLibraryCore/Utilities.cs#L16707566)
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/Plugin/Script/ScriptPlugin.cs#L44)
 ```csharp
 public static string FindRuleForReason(string reason, ApplicationConfiguration appConfig, Server server)
 ```
@@ -1035,7 +1049,7 @@ public static string FindRuleForReason(string reason, ApplicationConfiguration a
 | [`Server`](./Server.md) | server |   |
 
 #### MakeAbbreviation
-[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/SharedLibraryCore/Utilities.cs#L1294)
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/Plugin/Script/ScriptPlugin.cs#L46)
 ```csharp
 public static string MakeAbbreviation(string gameName)
 ```
@@ -1045,7 +1059,7 @@ public static string MakeAbbreviation(string gameName)
 | `string` | gameName |   |
 
 #### AddConfiguration
-[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/SharedLibraryCore/Utilities.cs#L16707566)
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/Plugin/Script/ScriptPlugin.cs#L50)
 ```csharp
 public static IServiceCollection AddConfiguration<TConfigurationType>(IServiceCollection serviceCollection, string fileName, TConfigurationType defaultConfig)
 where TConfigurationType : 
@@ -1058,7 +1072,7 @@ where TConfigurationType :
 | `TConfigurationType` | defaultConfig |   |
 
 #### ExecuteAfterDelay [1/3]
-[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/SharedLibraryCore/Utilities.cs#L1337)
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/Plugin/Script/ScriptPlugin.cs#L71)
 ```csharp
 public static void ExecuteAfterDelay(TimeSpan duration, Func<CancellationToken, Task> action, CancellationToken token)
 ```
@@ -1094,7 +1108,7 @@ public static void ExecuteAfterDelay(Func<CancellationToken, Task> action, int d
 | `CancellationToken` | token |   |
 
 #### <PromptInt>g__InputOrDefault|55_0
-[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/SharedLibraryCore/Utilities.cs#L690)
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/Plugin/Script/ScriptPlugin.cs#L297)
 ```csharp
 internal static string <PromptInt>g__InputOrDefault|55_0()
 ```

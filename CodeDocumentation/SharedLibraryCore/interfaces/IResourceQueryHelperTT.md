@@ -34,6 +34,7 @@ defines the capabilities of a resource queryier
 
 ### Methods
 #### QueryResource
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/API/Master/ApiServer.cs#L25)
 ```csharp
 public Task<ResourceQueryHelperResult<ResultType>> QueryResource(QueryType query)
 ```

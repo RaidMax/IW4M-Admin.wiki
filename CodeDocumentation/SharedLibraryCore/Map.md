@@ -27,13 +27,14 @@
 ## Details
 ### Constructors
 #### Map
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/ApplicationManager.cs#L57)
 ```csharp
 public Map()
 ```
 
 ### Methods
 #### ToString
-[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/SharedLibraryCore/Game/Map.cs#L9)
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/ApplicationManager.cs#L56)
 ```csharp
 public override string ToString()
 ```

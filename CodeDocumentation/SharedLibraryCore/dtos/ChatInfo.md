@@ -27,6 +27,7 @@
 ## Details
 ### Constructors
 #### ChatInfo
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Data/Models/Client/Stats/Reference/EFWeapon.cs#L10)
 ```csharp
 public ChatInfo()
 ```

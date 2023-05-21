@@ -20,8 +20,8 @@ SharedLibraryCore.Events.Game.ClientGameEvent --> SharedLibraryCore.Events.Game.
 #### Public  properties
 | Type | Name | Methods |
 | --- | --- | --- |
-| `EFClient` | [`Revived`](#revived) | `get` |
-| `EFClient` | [`Reviver`](#reviver) | `get` |
+| [`EFClient`](../../../../../data/models/client/EFClient.md) | [`Revived`](#revived) | `get` |
+| [`EFClient`](../../../../../data/models/client/EFClient.md) | [`Reviver`](#reviver) | `get` |
 
 ## Details
 ### Inheritance
@@ -31,6 +31,7 @@ SharedLibraryCore.Events.Game.ClientGameEvent --> SharedLibraryCore.Events.Game.
 
 ### Constructors
 #### PlayerRevivedGameEvent
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Data/Models/Client/Stats/EFRating.cs#L12)
 ```csharp
 public PlayerRevivedGameEvent()
 ```

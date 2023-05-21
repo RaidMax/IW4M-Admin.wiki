@@ -21,6 +21,7 @@
 ## Details
 ### Methods
 #### Locate
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/IO/GameLogEventDetection.cs#L20)
 ```csharp
 public Task<IGeoLocationResult> Locate(string address)
 ```

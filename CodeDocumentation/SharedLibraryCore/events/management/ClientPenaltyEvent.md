@@ -17,8 +17,8 @@ SharedLibraryCore.Events.Management.ManagementEvent --> SharedLibraryCore.Events
 #### Public  properties
 | Type | Name | Methods |
 | --- | --- | --- |
-| `EFClient` | [`Client`](#client) | `get, init` |
-| `EFPenalty` | [`Penalty`](#penalty) | `get, init` |
+| [`EFClient`](../../../data/models/client/EFClient.md) | [`Client`](#client) | `get, init` |
+| [`EFPenalty`](../../../data/models/EFPenalty.md) | [`Penalty`](#penalty) | `get, init` |
 
 ## Details
 ### Inheritance
@@ -28,6 +28,7 @@ SharedLibraryCore.Events.Management.ManagementEvent --> SharedLibraryCore.Events
 
 ### Constructors
 #### ClientPenaltyEvent
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Data/Models/Client/Stats/EFClientStatistics.cs#L23)
 ```csharp
 public ClientPenaltyEvent()
 ```

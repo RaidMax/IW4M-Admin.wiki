@@ -41,6 +41,7 @@ Defines the basic properties of a command
 
 ### Methods
 #### ExecuteAsync
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/EventParsers/DynamicEventParserConfiguration.cs#L16)
 ```csharp
 public Task ExecuteAsync(GameEvent gameEvent)
 ```

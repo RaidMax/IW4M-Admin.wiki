@@ -16,11 +16,12 @@
 #### Public  methods
 | Returns | Name |
 | --- | --- |
-| `string` | [`BuildFormattedMessage`](#buildformattedmessage)([`IRConParserConfiguration`](./IRConParserConfiguration.md) config, `EFPenalty` currentPenalty, `EFPenalty` originalPenalty)<br>builds a game formatted notice message |
+| `string` | [`BuildFormattedMessage`](#buildformattedmessage)([`IRConParserConfiguration`](./IRConParserConfiguration.md) config, [`EFPenalty`](../../data/models/EFPenalty.md) currentPenalty, [`EFPenalty`](../../data/models/EFPenalty.md) originalPenalty)<br>builds a game formatted notice message |
 
 ## Details
 ### Methods
 #### BuildFormattedMessage
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/Misc/MiddlewareActionHandler.cs#L15)
 ```csharp
 public string BuildFormattedMessage(IRConParserConfiguration config, EFPenalty currentPenalty, EFPenalty originalPenalty)
 ```
@@ -28,8 +29,8 @@ public string BuildFormattedMessage(IRConParserConfiguration config, EFPenalty c
 | Type | Name | Description |
 | --- | --- | --- |
 | [`IRConParserConfiguration`](./IRConParserConfiguration.md) | config | RCon parser config |
-| `EFPenalty` | currentPenalty | current penalty the message is for |
-| `EFPenalty` | originalPenalty | previous penalty the current penalty relates to |
+| [`EFPenalty`](../../data/models/EFPenalty.md) | currentPenalty | current penalty the message is for |
+| [`EFPenalty`](../../data/models/EFPenalty.md) | originalPenalty | previous penalty the current penalty relates to |
 
 ##### Summary
 builds a game formatted notice message

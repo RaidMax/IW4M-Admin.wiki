@@ -40,6 +40,7 @@ public void Start(int delay, int interval)
 | `int` | interval |   |
 
 #### Start [2/3]
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/API/Master/IMasterApi.cs#L14)
 ```csharp
 public void Start(int interval)
 ```
@@ -49,16 +50,19 @@ public void Start(int interval)
 | `int` | interval |   |
 
 #### Start [3/3]
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/API/Master/IMasterApi.cs#L14)
 ```csharp
 public void Start()
 ```
 
 #### Stop
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Data/Models/Client/EFClient.cs#L57)
 ```csharp
 public void Stop()
 ```
 
 #### OnTick
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/API/Master/IMasterApi.cs#L20)
 ```csharp
 public void OnTick(Delegate action, string actionName)
 ```
@@ -69,6 +73,7 @@ public void OnTick(Delegate action, string actionName)
 | `string` | actionName |   |
 
 #### SetDependency
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Data/Models/Client/EFClient.cs#L59)
 ```csharp
 public void SetDependency(SemaphoreSlim dependentSemaphore)
 ```

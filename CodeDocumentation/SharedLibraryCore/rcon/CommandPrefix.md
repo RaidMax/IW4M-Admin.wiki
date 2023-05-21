@@ -33,6 +33,7 @@
 ## Details
 ### Constructors
 #### CommandPrefix
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/Plugin/Script/ScriptPluginWebRequest.cs#L5)
 ```csharp
 public CommandPrefix()
 ```

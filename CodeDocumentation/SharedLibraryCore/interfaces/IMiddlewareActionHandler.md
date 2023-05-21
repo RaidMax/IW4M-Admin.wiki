@@ -28,6 +28,7 @@ used to handle middleware actions registered from arbitrary assemblies
 
 ### Methods
 #### Register
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Data/Models/Server/EFServer.cs#L13)
 ```csharp
 public void Register<T>(T actionType, IMiddlewareAction<T> action, string name)
 where T : 
@@ -40,6 +41,7 @@ where T :
 | `string` | name |   |
 
 #### Execute
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/Commands/ListAdminsCommand.cs#L16)
 ```csharp
 public Task<T> Execute<T>(T value, string name)
 where T : 

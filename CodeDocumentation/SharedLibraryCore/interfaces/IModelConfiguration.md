@@ -21,6 +21,7 @@
 ## Details
 ### Methods
 #### Configure
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/Commands/ListAdminsCommand.cs#L27)
 ```csharp
 public void Configure(ModelBuilder builder)
 ```

@@ -25,6 +25,7 @@
 ## Details
 ### Constructors
 #### Dvar
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/IW4MServer.cs#L985)
 ```csharp
 public Dvar()
 ```

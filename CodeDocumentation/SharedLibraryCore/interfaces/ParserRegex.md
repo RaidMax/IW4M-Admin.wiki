@@ -43,7 +43,7 @@ public ParserRegex(IParserPatternMatcher pattern)
 
 ### Methods
 #### AddMapping
-[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/SharedLibraryCore/Helpers/ParserRegex.cs#L82)
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/Misc/MetaService.cs#L220)
 ```csharp
 public void AddMapping(object mapKey, object mapValue)
 ```

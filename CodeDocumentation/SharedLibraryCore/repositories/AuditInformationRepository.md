@@ -36,17 +36,18 @@ implementation if IAuditInformationRepository
 
 ### Constructors
 #### AuditInformationRepository
-[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/SharedLibraryCore/Repositories/AuditInformationRepository.cs#L19)
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/Plugin/Script/ScriptPluginTimerHelper.cs#L63)
 ```csharp
 public AuditInformationRepository(IDatabaseContextFactory contextFactory)
 ```
 ##### Arguments
 | Type | Name | Description |
 | --- | --- | --- |
-| `IDatabaseContextFactory` | contextFactory |   |
+| [`IDatabaseContextFactory`](../../data/abstractions/IDatabaseContextFactory.md) | contextFactory |   |
 
 ### Methods
 #### ListAuditInformation
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/Plugin/Script/ScriptPluginV2.cs#L34)
 ```csharp
 public virtual async Task<IList<AuditInfo>> ListAuditInformation(PaginationRequest paginationInfo)
 ```

@@ -22,6 +22,7 @@
 ## Details
 ### Methods
 #### Execute
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/API/Master/ApiServer.cs#L23)
 ```csharp
 public Task<IEnumerable<CommandResponseInfo>> Execute(int originId, Nullable<int> targetId, string command, IEnumerable<string> arguments, Server server)
 ```
@@ -35,6 +36,7 @@ public Task<IEnumerable<CommandResponseInfo>> Execute(int originId, Nullable<int
 | [`Server`](../Server.md) | server |   |
 
 #### ExecuteWithResult
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/API/Master/ApiServer.cs#L25)
 ```csharp
 public Task<(bool Item1, IEnumerable<CommandResponseInfo> Item2)> ExecuteWithResult(int originId, Nullable<int> targetId, string command, IEnumerable<string> arguments, Server server)
 ```

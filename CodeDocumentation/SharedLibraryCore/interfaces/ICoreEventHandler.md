@@ -28,6 +28,7 @@ Handles games events (from log, manual events, etc)
 
 ### Methods
 #### QueueEvent
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/Misc/RemoteCommandService.cs#L21)
 ```csharp
 public void QueueEvent(IManager manager, CoreEvent coreEvent)
 ```
@@ -41,6 +42,7 @@ public void QueueEvent(IManager manager, CoreEvent coreEvent)
 Add a core event event to the queue to be processed
 
 #### StartProcessing
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Data/Models/EFMeta.cs#L17)
 ```csharp
 public void StartProcessing(CancellationToken token)
 ```

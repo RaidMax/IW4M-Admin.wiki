@@ -19,7 +19,7 @@
 | `Task` | [`AddPersistentMeta`](#addpersistentmeta-12)(`...`)<br>adds or updates meta key and value to the database |
 | `void` | [`AddRuntimeMeta`](#addruntimemeta)([`MetaType`](./MetaType.md) metaKey, `Func`&lt;`T`, `Task`&lt;`IEnumerable`&lt;`V`&gt;&gt;&gt; metaAction) |
 | `Task` | [`DecrementPersistentMeta`](#decrementpersistentmeta)(`string` metaKey, `int` decrementAmount, `int` clientId)<br>decrements meta value and persists to the database if the meta value does not already exist it will be set to the decrement amount |
-| `Task`&lt;`EFMeta`&gt; | [`GetPersistentMeta`](#getpersistentmeta-12)(`...`)<br>retrieves meta data for given client and key |
+| `Task`&lt;[`EFMeta`](../../data/models/EFMeta.md)&gt; | [`GetPersistentMeta`](#getpersistentmeta-12)(`...`)<br>retrieves meta data for given client and key |
 | `Task`&lt;`IEnumerable`&lt;[`IClientMeta`](./IClientMeta.md)&gt;&gt; | [`GetRuntimeMeta`](#getruntimemeta-12)(`...`)<br>retrieves all the runtime meta information for given client idea |
 | `Task` | [`IncrementPersistentMeta`](#incrementpersistentmeta)(`string` metaKey, `int` incrementAmount, `int` clientId)<br>increments meta value and persists to the database if the meta value does not already exist it will be set to the increment amount |
 | `Task` | [`RemovePersistentMeta`](#removepersistentmeta-12)(`...`)<br>removes meta key with given value |
@@ -28,6 +28,7 @@
 ## Details
 ### Methods
 #### AddPersistentMeta [1/2]
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/EventParsers/DynamicEventParserConfiguration.cs#L20)
 ```csharp
 public Task AddPersistentMeta(string metaKey, string metaValue, EFClient client, EFMeta linkedMeta)
 ```
@@ -37,7 +38,7 @@ public Task AddPersistentMeta(string metaKey, string metaValue, EFClient client,
 | `string` | metaKey | key of meta data |
 | `string` | metaValue | value of the meta data |
 | [`EFClient`](../database/models/EFClient.md) | client | client to save the meta for |
-| `EFMeta` | linkedMeta |  |
+| [`EFMeta`](../../data/models/EFMeta.md) | linkedMeta |  |
 
 ##### Summary
 adds or updates meta key and value to the database
@@ -46,6 +47,7 @@ adds or updates meta key and value to the database
 
 
 #### SetPersistentMeta
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/EventParsers/DynamicEventParserConfiguration.cs#L20)
 ```csharp
 public Task SetPersistentMeta(string metaKey, string metaValue, int clientId)
 ```
@@ -63,6 +65,7 @@ adds or updates meta key and value to the database
 
 
 #### IncrementPersistentMeta
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/EventParsers/DynamicEventParserConfiguration.cs#L21)
 ```csharp
 public Task IncrementPersistentMeta(string metaKey, int incrementAmount, int clientId)
 ```
@@ -80,6 +83,7 @@ increments meta value and persists to the database if the meta value does not al
 
 
 #### DecrementPersistentMeta
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/EventParsers/DynamicEventParserConfiguration.cs#L21)
 ```csharp
 public Task DecrementPersistentMeta(string metaKey, int decrementAmount, int clientId)
 ```
@@ -97,6 +101,7 @@ decrements meta value and persists to the database if the meta value does not al
 
 
 #### AddPersistentMeta [2/2]
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/EventParsers/DynamicEventParserConfiguration.cs#L22)
 ```csharp
 public Task AddPersistentMeta(string metaKey, string metaValue)
 ```
@@ -113,6 +118,7 @@ adds or updates meta key and value to the database
 
 
 #### RemovePersistentMeta [1/2]
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/EventParsers/DynamicEventParserConfiguration.cs#L22)
 ```csharp
 public Task RemovePersistentMeta(string metaKey, EFClient client)
 ```
@@ -129,6 +135,7 @@ removes meta key with given value
 
 
 #### RemovePersistentMeta [2/2]
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/EventParsers/DynamicEventParserConfiguration.cs#L23)
 ```csharp
 public Task RemovePersistentMeta(string metaKey, string metaValue)
 ```
@@ -145,6 +152,7 @@ removes meta key with given value
 
 
 #### GetPersistentMeta [1/2]
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/EventParsers/DynamicEventParserConfiguration.cs#L23)
 ```csharp
 public Task<EFMeta> GetPersistentMeta(string metaKey, EFClient client)
 ```
@@ -161,6 +169,7 @@ retrieves meta data for given client and key
 
 
 #### GetPersistentMeta [2/2]
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/EventParsers/DynamicEventParserConfiguration.cs#L24)
 ```csharp
 public Task<IEnumerable<EFMeta>> GetPersistentMeta(string metaKey)
 ```
@@ -176,6 +185,7 @@ retrieves collection of meta for given key
 
 
 #### AddRuntimeMeta
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/EventParsers/DynamicEventParserConfiguration.cs#L24)
 ```csharp
 public void AddRuntimeMeta<T, V>(MetaType metaKey, Func<T, Task<IEnumerable<V>>> metaAction)
 where T : PaginationRequest
@@ -188,6 +198,7 @@ where V : IClientMeta
 | `Func`&lt;`T`, `Task`&lt;`IEnumerable`&lt;`V`&gt;&gt;&gt; | metaAction |   |
 
 #### GetRuntimeMeta [1/2]
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/EventParsers/DynamicEventParserConfiguration.cs#L25)
 ```csharp
 public Task<IEnumerable<IClientMeta>> GetRuntimeMeta(ClientPaginationRequest request)
 ```
@@ -203,6 +214,7 @@ retrieves all the runtime meta information for given client idea
 
 
 #### GetRuntimeMeta [2/2]
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/EventParsers/DynamicEventParserConfiguration.cs#L25)
 ```csharp
 public Task<IEnumerable<T>> GetRuntimeMeta<T>(ClientPaginationRequest request, MetaType metaType)
 where T : IClientMeta

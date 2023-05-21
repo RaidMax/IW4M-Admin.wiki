@@ -28,6 +28,7 @@ defines the capabilities of a parser pattern
 
 ### Methods
 #### Match
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/Commands/ListReportsCommand.cs#L36)
 ```csharp
 public IMatchResult Match(string input)
 ```
@@ -43,6 +44,7 @@ converts input string into pattern groups
 group matches
 
 #### Compile
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/Commands/MapAndGameTypeCommand.cs#L22)
 ```csharp
 public void Compile(string pattern)
 ```

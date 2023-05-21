@@ -27,6 +27,7 @@ factory interface to create game log readers based on the log file uri
 
 ### Methods
 #### CreateGameLogReader
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/Meta/MetaRegistration.cs#L54)
 ```csharp
 public IGameLogReader CreateGameLogReader(Uri[] logUris, IEventParser eventParser)
 ```

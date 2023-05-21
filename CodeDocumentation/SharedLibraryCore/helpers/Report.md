@@ -23,6 +23,7 @@
 ## Details
 ### Constructors
 #### Report
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Data/Models/Client/Stats/EFACSnapshot.cs#L36)
 ```csharp
 public Report()
 ```

@@ -21,6 +21,7 @@
 ## Details
 ### Constructors
 #### GametypeConfiguration
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/QueryHelpers/ClientResourceQueryHelper.cs#L16707566)
 ```csharp
 public GametypeConfiguration()
 ```

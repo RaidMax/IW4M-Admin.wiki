@@ -21,6 +21,7 @@
 ## Details
 ### Constructors
 #### Gametype
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/ApplicationManager.cs#L51)
 ```csharp
 public Gametype()
 ```

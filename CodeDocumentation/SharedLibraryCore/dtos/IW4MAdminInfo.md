@@ -27,6 +27,7 @@
 ## Details
 ### Constructors
 #### IW4MAdminInfo
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/Misc/MasterCommunication.cs#L140)
 ```csharp
 public IW4MAdminInfo()
 ```

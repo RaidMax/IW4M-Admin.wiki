@@ -27,6 +27,7 @@ defines capabilities of script command factory
 
 ### Methods
 #### CreateScriptCommand
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/API/Master/ApiServer.cs#L27)
 ```csharp
 public IManagerCommand CreateScriptCommand(string name, string alias, string description, string permission, bool isTargetRequired, IEnumerable<CommandArgument> args, Func<GameEvent, Task> executeAction, IEnumerable<Game> supportedGames)
 ```

@@ -22,6 +22,7 @@
 ## Details
 ### Constructors
 #### FindClientResult
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Data/Migrations/Sqlite/20180904154622_AddVisibilityPercentage.cs#L8)
 ```csharp
 public FindClientResult()
 ```

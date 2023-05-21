@@ -28,6 +28,7 @@ defines the capabilities of the plugin importer
 
 ### Methods
 #### DiscoverAssemblyPluginImplementations
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/Commands/SayAllCommand.cs#L15)
 ```csharp
 public (IEnumerable<Type> Item1, IEnumerable<Type> Item2, IEnumerable<Type> Item3) DiscoverAssemblyPluginImplementations()
 ```
@@ -38,6 +39,7 @@ discovers C# assembly plugin and command types
 tuple of IPlugin implementation type definitions, and IManagerCommand type definitions
 
 #### DiscoverScriptPlugins
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/Commands/SayAllCommand.cs#L34)
 ```csharp
 public IEnumerable<(Type Item1, string Item2)> DiscoverScriptPlugins()
 ```

@@ -25,6 +25,7 @@
 ## Details
 ### Constructors
 #### ClientCountSnapshot
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Data/Models/Client/Stats/Reference/EFWeaponAttachmentCombo.cs#L11)
 ```csharp
 public ClientCountSnapshot()
 ```

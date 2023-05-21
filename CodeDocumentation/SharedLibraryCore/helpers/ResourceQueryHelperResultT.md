@@ -34,6 +34,7 @@ generic class for passing information about a resource query
 
 ### Constructors
 #### ResourceQueryHelperResult
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/ApplicationManager.cs#L245)
 ```csharp
 public ResourceQueryHelperResult()
 ```

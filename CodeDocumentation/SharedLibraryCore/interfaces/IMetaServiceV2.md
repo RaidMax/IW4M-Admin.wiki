@@ -18,8 +18,8 @@
 | --- | --- |
 | `void` | [`AddRuntimeMeta`](#addruntimemeta)([`MetaType`](./MetaType.md) metaKey, `Func`&lt;`T`, `CancellationToken`, `Task`&lt;`IEnumerable`&lt;`TReturn`&gt;&gt;&gt; metaAction) |
 | `Task` | [`DecrementPersistentMeta`](#decrementpersistentmeta)(`string` metaKey, `int` decrementAmount, `int` clientId, `CancellationToken` token)<br>decrements meta value and persists to the database if the meta value does not already exist it will be set to the decrement amount the assumption is made that the existing value is Int32 |
-| `Task`&lt;`EFMeta`&gt; | [`GetPersistentMeta`](#getpersistentmeta-12)(`...`)<br>retrieves meta entry |
-| `Task`&lt;`EFMeta`&gt; | [`GetPersistentMetaByLookup`](#getpersistentmetabylookup)(`string` metaKey, `string` lookupKey, `int` clientId, `CancellationToken` token)<br>retrieves meta entry by with associated lookup value as string |
+| `Task`&lt;[`EFMeta`](../../data/models/EFMeta.md)&gt; | [`GetPersistentMeta`](#getpersistentmeta-12)(`...`)<br>retrieves meta entry |
+| `Task`&lt;[`EFMeta`](../../data/models/EFMeta.md)&gt; | [`GetPersistentMetaByLookup`](#getpersistentmetabylookup)(`string` metaKey, `string` lookupKey, `int` clientId, `CancellationToken` token)<br>retrieves meta entry by with associated lookup value as string |
 | `Task`&lt;`T`&gt; | [`GetPersistentMetaValue`](#getpersistentmetavalue-12)(`...`) |
 | `Task`&lt;`IEnumerable`&lt;[`IClientMeta`](./IClientMeta.md)&gt;&gt; | [`GetRuntimeMeta`](#getruntimemeta-12)(`...`)<br>retrieves all the runtime meta information for given client idea |
 | `Task` | [`IncrementPersistentMeta`](#incrementpersistentmeta)(`string` metaKey, `int` incrementAmount, `int` clientId, `CancellationToken` token)<br>increments meta value and persists to the database if the meta value does not already exist it will be set to the increment amount the assumption is made that the existing value is Int32 |
@@ -31,6 +31,7 @@
 ## Details
 ### Methods
 #### SetPersistentMeta [1/2]
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/EventParsers/DynamicEventParserConfiguration.cs#L26)
 ```csharp
 public Task SetPersistentMeta(string metaKey, string metaValue, int clientId, CancellationToken token)
 ```
@@ -49,6 +50,7 @@ adds or updates meta key and value to the database as simple string
 
 
 #### SetPersistentMetaValue [1/2]
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/EventParsers/DynamicEventParserConfiguration.cs#L26)
 ```csharp
 public Task SetPersistentMetaValue<T>(string metaKey, T metaValue, int clientId, CancellationToken token)
 where T : 
@@ -62,6 +64,7 @@ where T :
 | `CancellationToken` | token |   |
 
 #### SetPersistentMetaForLookupKey
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/EventParsers/DynamicEventParserConfiguration.cs#L27)
 ```csharp
 public Task SetPersistentMetaForLookupKey(string metaKey, string lookupKey, int lookupId, int clientId, CancellationToken token)
 ```
@@ -81,6 +84,7 @@ Sets meta key to a linked lookup key and id
 
 
 #### IncrementPersistentMeta
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/EventParsers/DynamicEventParserConfiguration.cs#L27)
 ```csharp
 public Task IncrementPersistentMeta(string metaKey, int incrementAmount, int clientId, CancellationToken token)
 ```
@@ -99,6 +103,7 @@ increments meta value and persists to the database if the meta value does not al
 
 
 #### DecrementPersistentMeta
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/EventParsers/DynamicEventParserConfiguration.cs#L29)
 ```csharp
 public Task DecrementPersistentMeta(string metaKey, int decrementAmount, int clientId, CancellationToken token)
 ```
@@ -117,6 +122,7 @@ decrements meta value and persists to the database if the meta value does not al
 
 
 #### GetPersistentMeta [1/2]
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/EventParsers/DynamicEventParserConfiguration.cs#L29)
 ```csharp
 public Task<EFMeta> GetPersistentMeta(string metaKey, int clientId, CancellationToken token)
 ```
@@ -134,6 +140,7 @@ retrieves meta entry
 
 
 #### GetPersistentMetaValue [1/2]
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/EventParsers/DynamicEventParserConfiguration.cs#L27)
 ```csharp
 public Task<T> GetPersistentMetaValue<T>(string metaKey, int clientId, CancellationToken token)
 where T : 
@@ -146,6 +153,7 @@ where T :
 | `CancellationToken` | token |   |
 
 #### GetPersistentMetaByLookup
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/EventParsers/ParserPatternMatcher.cs#L18)
 ```csharp
 public Task<EFMeta> GetPersistentMetaByLookup(string metaKey, string lookupKey, int clientId, CancellationToken token)
 ```
@@ -164,6 +172,7 @@ retrieves meta entry by with associated lookup value as string
 
 
 #### RemovePersistentMeta [1/2]
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/EventParsers/ParserPatternMatcher.cs#L24)
 ```csharp
 public Task RemovePersistentMeta(string metaKey, int clientId, CancellationToken token)
 ```
@@ -181,6 +190,7 @@ removes meta key with given value
 
 
 #### SetPersistentMeta [2/2]
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Data/Models/Zombie/ZombieRoundClientStat.cs#L10)
 ```csharp
 public Task SetPersistentMeta(string metaKey, string metaValue, CancellationToken token)
 ```
@@ -198,6 +208,7 @@ adds or updates meta key and value to the database
 
 
 #### SetPersistentMetaValue [2/2]
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/Configuration/ScriptPluginConfiguration.cs#L8)
 ```csharp
 public Task SetPersistentMetaValue<T>(string metaKey, T metaValue, CancellationToken token)
 where T : 
@@ -210,6 +221,7 @@ where T :
 | `CancellationToken` | token |   |
 
 #### RemovePersistentMeta [2/2]
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/Configuration/ScriptPluginConfiguration.cs#L11)
 ```csharp
 public Task RemovePersistentMeta(string metaKey, CancellationToken token)
 ```
@@ -226,6 +238,7 @@ removes meta key with given value
 
 
 #### GetPersistentMeta [2/2]
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Data/Models/Zombie/ZombieRoundClientStat.cs#L11)
 ```csharp
 public Task<EFMeta> GetPersistentMeta(string metaKey, CancellationToken token)
 ```
@@ -242,6 +255,7 @@ retrieves collection of meta for given key
 
 
 #### GetPersistentMetaValue [2/2]
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/Commands/AddClientNoteCommand.cs#L17)
 ```csharp
 public Task<T> GetPersistentMetaValue<T>(string metaKey, CancellationToken token)
 where T : 
@@ -253,6 +267,7 @@ where T :
 | `CancellationToken` | token |   |
 
 #### AddRuntimeMeta
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Data/Models/Zombie/ZombieRoundClientStat.cs#L12)
 ```csharp
 public void AddRuntimeMeta<T, TReturn>(MetaType metaKey, Func<T, CancellationToken, Task<IEnumerable<TReturn>>> metaAction)
 where T : PaginationRequest
@@ -265,6 +280,7 @@ where TReturn : IClientMeta
 | `Func`&lt;`T`, `CancellationToken`, `Task`&lt;`IEnumerable`&lt;`TReturn`&gt;&gt;&gt; | metaAction |   |
 
 #### GetRuntimeMeta [1/2]
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/Commands/FindPlayerCommand.cs#L17)
 ```csharp
 public Task<IEnumerable<IClientMeta>> GetRuntimeMeta(ClientPaginationRequest request, CancellationToken token)
 ```
@@ -281,6 +297,7 @@ retrieves all the runtime meta information for given client idea
 
 
 #### GetRuntimeMeta [2/2]
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Data/Models/Server/EFServer.cs#L11)
 ```csharp
 public Task<IEnumerable<T>> GetRuntimeMeta<T>(ClientPaginationRequest request, MetaType metaType, CancellationToken token)
 where T : IClientMeta

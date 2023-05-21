@@ -22,6 +22,7 @@
 ## Details
 ### Methods
 #### GenerateNextToken
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/API/Master/IMasterApi.cs#L43)
 ```csharp
 public TokenState GenerateNextToken(ITokenIdentifier authInfo)
 ```
@@ -37,6 +38,7 @@ generates and returns a token for the given network id
 4 character string token
 
 #### AuthorizeToken
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/API/Master/IMasterApi.cs#L43)
 ```csharp
 public bool AuthorizeToken(ITokenIdentifier authInfo)
 ```

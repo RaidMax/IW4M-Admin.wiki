@@ -20,6 +20,7 @@ System.Collections.Generic.Dictionary_2 --> SharedLibraryCore.Formatting.ColorCo
 
 ### Constructors
 #### ColorCodeMapping
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/Application/ApplicationManager.cs#L16707566)
 ```csharp
 public ColorCodeMapping()
 ```
