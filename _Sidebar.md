@@ -10,7 +10,7 @@
 	* [Searching](https://github.com/RaidMax/IW4M-Admin/wiki/Searching)
   * [Plugin Development](https://github.com/RaidMax/IW4M-Admin/wiki/Plugin-Development)
 	* [Examples](https://github.com/RaidMax/IW4M-Admin/wiki/Plugin-Examples)
-        * [Documentation](https://github.com/RaidMax/IW4M-Admin/wiki/CodeDocumentation/SharedLibraryCore_
+        * [Documentation](https://github.com/RaidMax/IW4M-Admin/wiki/CodeDocumentation/SharedLibraryCore)
   * [Configuration](https://github.com/RaidMax/IW4M-Admin/wiki/Configuration)
   * [Game Log Server](https://github.com/RaidMax/IW4M-Admin/wiki/Game-Log-Server)
   * [Webfront](https://github.com/RaidMax/IW4M-Admin/wiki/Webfront)
