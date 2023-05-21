@@ -5,7 +5,7 @@ The NuGet package for **IW4MAdmin's** "Shared Library" can be obtained from the 
 Referencing this package will give you the ability to write plugins against **IW4MAdmin's** core library.
 ### Code
 **IW4MAdmin's** functionality can be extended by writing additional plugins in C#.  
-Each class library must implement the [IPluginV2](./CodeDocumentation/SharedLibraryCore/interfaces/IPluginV2.md) interface.   
+Each class library must implement the [IPluginV2](sharedlibrarycoreinterfaces-IPluginV2.md) interface.   
 See the existing [plugins](https://github.com/RaidMax/IW4M-Admin/tree/release/pre/Plugins) for examples.
 ### JavaScript
 **IW4MAdmin** functionality can also be extended using JavaScript.
@@ -40,13 +40,13 @@ const init = (registerNotify, serviceResolver, config) => {
 | Name | Description |
 | --- | --- |
 | registerNotify | Helper to subscribe to events  |
-| serviceResolver | [IScriptPluginServiceResolver](./CodeDocumentation/sharedlibrarycoreinterfaces-IScriptPluginServiceResolver.md) |
-| config | [ScriptPluginConfigurationWrapper](./CodeDocumentation/iw4madminapplicationpluginscript-ScriptPluginConfigurationWrapper.md) |
+| serviceResolver | [IScriptPluginServiceResolver](sharedlibrarycoreinterfaces-IScriptPluginServiceResolver.md) |
+| config | [ScriptPluginConfigurationWrapper](iw4madminapplicationpluginscript-ScriptPluginConfigurationWrapper.md) |
 
 ##### `registerNotify` event sources
-[IManagementEventSubscriptions](./CodeDocumentation/sharedlibrarycoreinterfacesevents-IManagementEventSubscriptions.md)  
-[IGameServerEventSubscriptions](./CodeDocumentation/sharedlibrarycoreinterfacesevents-IGameServerEventSubscriptions.md)  
-[IGameEventSubscriptions](./CodeDocumentation/sharedlibrarycoreinterfacesevents-IGameEventSubscriptions.md)  
+[IManagementEventSubscriptions](sharedlibrarycoreinterfacesevents-IManagementEventSubscriptions.md)  
+[IGameServerEventSubscriptions](sharedlibrarycoreinterfacesevents-IGameServerEventSubscriptions.md)  
+[IGameEventSubscriptions](sharedlibrarycoreinterfacesevents-IGameEventSubscriptions.md)  
 
 ---
 
@@ -71,9 +71,9 @@ const plugin = {
     }
 }
 ```
-[IManager](./CodeDocumentation/sharedlibrarycoreinterfaces-IManager.md)  
-[ServerCommandExecuteRequested](./CodeDocumentation/sharedlibrarycoreeventsserver-ServerCommandRequestExecuteEvent.md)  
-[IPluginV2](./CodeDocumentation/sharedlibrarycoreinterfaces-IPluginV2.md)
+[IManager](sharedlibrarycoreinterfaces-IManager.md)  
+[ServerCommandExecuteRequested](sharedlibrarycoreeventsserver-ServerCommandRequestExecuteEvent.md)  
+[IPluginV2](sharedlibrarycoreinterfaces-IPluginV2.md)
 
 ---
 ```javascript
@@ -89,9 +89,9 @@ const commands = [{
     }
 }];
 ```
-[IManagerCommand](./CodeDocumentation/sharedlibrarycoreinterfaces-IManagerCommand.md)  
-[Permission](./CodeDocumentation/datamodelsclientefclient-Permission.md)  
-[GameEvent](./CodeDocumentation/sharedlibrarycore-GameEvent.md)
+[IManagerCommand](sharedlibrarycoreinterfaces-IManagerCommand.md)  
+[Permission](datamodelsclientefclient-Permission.md)  
+[GameEvent](sharedlibrarycore-GameEvent.md)
 
 ---
 
