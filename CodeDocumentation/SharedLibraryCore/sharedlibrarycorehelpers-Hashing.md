@@ -1,0 +1,44 @@
+# Hashing `Public class`
+
+## Diagram
+```mermaid
+  flowchart LR
+  classDef interfaceStyle stroke-dasharray: 5 5;
+  classDef abstractStyle stroke-width:4px
+  subgraph SharedLibraryCore.Helpers
+  SharedLibraryCore.Helpers.Hashing[[Hashing]]
+  end
+```
+
+## Members
+### Methods
+#### Public Static methods
+| Returns | Name |
+| --- | --- |
+| `string``[]` | [`Hash`](#hash)(`string` password, `string` saltStr)<br>Generate password hash and salt |
+
+## Details
+### Constructors
+#### Hashing
+```csharp
+public Hashing()
+```
+
+### Methods
+#### Hash
+```csharp
+public static string Hash(string password, string saltStr)
+```
+##### Arguments
+| Type | Name | Description |
+| --- | --- | --- |
+| `string` | password | plaintext password |
+| `string` | saltStr | salt of password |
+
+##### Summary
+Generate password hash and salt
+
+##### Returns
+
+
+*Generated with* [*ModularDoc*](https://github.com/hailstorm75/ModularDoc)
