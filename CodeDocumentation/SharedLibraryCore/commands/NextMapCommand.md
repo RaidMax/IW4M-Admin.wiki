@@ -1,0 +1,74 @@
+# NextMapCommand `Public class`
+
+## Description
+Retrieves the next map in rotation
+
+## Diagram
+```mermaid
+  flowchart LR
+  classDef interfaceStyle stroke-dasharray: 5 5;
+  classDef abstractStyle stroke-width:4px
+  subgraph SharedLibraryCore.Commands
+  SharedLibraryCore.Commands.NextMapCommand[[NextMapCommand]]
+  end
+  subgraph SharedLibraryCore
+  SharedLibraryCore.Command[[Command]]
+  class SharedLibraryCore.Command abstractStyle;
+  end
+SharedLibraryCore.Command --> SharedLibraryCore.Commands.NextMapCommand
+```
+
+## Members
+### Methods
+#### Public Static methods
+| Returns | Name |
+| --- | --- |
+| `Task`&lt;`string`&gt; | [`GetNextMap`](#getnextmap)([`Server`](../Server.md) s, [`ITranslationLookup`](../interfaces/ITranslationLookup.md) lookup) |
+
+#### Public  methods
+| Returns | Name |
+| --- | --- |
+| `Task` | [`ExecuteAsync`](#executeasync)([`GameEvent`](../GameEvent.md) E) |
+
+## Details
+### Summary
+Retrieves the next map in rotation
+
+### Inheritance
+ - [
+`Command`
+](../Command.md)
+
+### Constructors
+#### NextMapCommand
+[*Source code*](https://github.com/RaidMax/IW4M-Admin/blob/release/pre/SharedLibraryCore/Commands/NativeCommands.cs#L1178)
+```csharp
+public NextMapCommand(CommandConfiguration config, ITranslationLookup translationLookup)
+```
+##### Arguments
+| Type | Name | Description |
+| --- | --- | --- |
+| [`CommandConfiguration`](../configuration/CommandConfiguration.md) | config |   |
+| [`ITranslationLookup`](../interfaces/ITranslationLookup.md) | translationLookup |   |
+
+### Methods
+#### GetNextMap
+```csharp
+public static async Task<string> GetNextMap(Server s, ITranslationLookup lookup)
+```
+##### Arguments
+| Type | Name | Description |
+| --- | --- | --- |
+| [`Server`](../Server.md) | s |   |
+| [`ITranslationLookup`](../interfaces/ITranslationLookup.md) | lookup |   |
+
+#### ExecuteAsync
+```csharp
+public override async Task ExecuteAsync(GameEvent E)
+```
+##### Arguments
+| Type | Name | Description |
+| --- | --- | --- |
+| [`GameEvent`](../GameEvent.md) | E |   |
+
+*Generated with* [*ModularDoc*](https://github.com/hailstorm75/ModularDoc)

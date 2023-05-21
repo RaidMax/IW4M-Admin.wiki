@@ -1,0 +1,52 @@
+# ICoreEventHandler `Public interface`
+
+## Description
+Handles games events (from log, manual events, etc)
+
+## Diagram
+```mermaid
+  flowchart LR
+  classDef interfaceStyle stroke-dasharray: 5 5;
+  classDef abstractStyle stroke-width:4px
+  subgraph SharedLibraryCore.Interfaces
+  SharedLibraryCore.Interfaces.ICoreEventHandler[[ICoreEventHandler]]
+  class SharedLibraryCore.Interfaces.ICoreEventHandler interfaceStyle;
+  end
+```
+
+## Members
+### Methods
+#### Public  methods
+| Returns | Name |
+| --- | --- |
+| `void` | [`QueueEvent`](#queueevent)([`IManager`](./IManager.md) manager, [`CoreEvent`](../events/CoreEvent.md) coreEvent)<br>Add a core event event to the queue to be processed |
+| `void` | [`StartProcessing`](#startprocessing)(`CancellationToken` token) |
+
+## Details
+### Summary
+Handles games events (from log, manual events, etc)
+
+### Methods
+#### QueueEvent
+```csharp
+public void QueueEvent(IManager manager, CoreEvent coreEvent)
+```
+##### Arguments
+| Type | Name | Description |
+| --- | --- | --- |
+| [`IManager`](./IManager.md) | manager | [IManager](./IManager.md) |
+| [`CoreEvent`](../events/CoreEvent.md) | coreEvent | [CoreEvent](../events/CoreEvent.md) |
+
+##### Summary
+Add a core event event to the queue to be processed
+
+#### StartProcessing
+```csharp
+public void StartProcessing(CancellationToken token)
+```
+##### Arguments
+| Type | Name | Description |
+| --- | --- | --- |
+| `CancellationToken` | token |   |
+
+*Generated with* [*ModularDoc*](https://github.com/hailstorm75/ModularDoc)
