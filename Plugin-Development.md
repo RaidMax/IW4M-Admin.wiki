@@ -40,13 +40,13 @@ const init = (registerNotify, serviceResolver, config) => {
 | Name | Description |
 | --- | --- |
 | registerNotify | Helper to subscribe to events  |
-| serviceResolver | [IScriptPluginServiceResolver](./CodeDocumentation/SharedLibraryCore/interfaces/IScriptPluginServiceResolver.md) |
-| config | [ScriptPluginConfigurationWrapper](./CodeDocumentation/iw4madmin/application/plugin/script/ScriptPluginConfigurationWrapper.md) |
+| serviceResolver | [IScriptPluginServiceResolver](./CodeDocumentation/sharedlibrarycoreinterfaces-IScriptPluginServiceResolver.md) |
+| config | [ScriptPluginConfigurationWrapper](./CodeDocumentation/iw4madminapplicationpluginscript-ScriptPluginConfigurationWrapper.md) |
 
 ##### `registerNotify` event sources
-[IManagementEventSubscriptions](./CodeDocumentation/SharedLibraryCore/interfaces/events/IManagementEventSubscriptions.md)  
-[IGameServerEventSubscriptions](./CodeDocumentation/SharedLibraryCore/interfaces/events/IGameServerEventSubscriptions.md)  
-[IGameEventSubscriptions](./CodeDocumentation/SharedLibraryCore/interfaces/events/IGameEventSubscriptions.md)  
+[IManagementEventSubscriptions](./CodeDocumentation/sharedlibrarycoreinterfacesevents-IManagementEventSubscriptions.md)  
+[IGameServerEventSubscriptions](./CodeDocumentation/sharedlibrarycoreinterfacesevents-IGameServerEventSubscriptions.md)  
+[IGameEventSubscriptions](./CodeDocumentation/sharedlibrarycoreinterfacesevents-IGameEventSubscriptions.md)  
 
 ---
 
@@ -71,9 +71,9 @@ const plugin = {
     }
 }
 ```
-[IManager](./CodeDocumentation/SharedLibraryCore/interfaces/IManager.md.md)  
-[ServerCommandExecuteRequested](./CodeDocumentation/SharedLibraryCore/events/server/ServerCommandRequestExecuteEvent.md)  
-[IPluginV2](./CodeDocumentation/SharedLibraryCore/interfaces/IPluginV2.md)
+[IManager](./CodeDocumentation/sharedlibrarycoreinterfaces-IManager.md)  
+[ServerCommandExecuteRequested](./CodeDocumentation/sharedlibrarycoreeventsserver-ServerCommandRequestExecuteEvent.md)  
+[IPluginV2](./CodeDocumentation/sharedlibrarycoreinterfaces-IPluginV2.md)
 
 ---
 ```javascript
@@ -89,9 +89,9 @@ const commands = [{
     }
 }];
 ```
-[IManagerCommand](./CodeDocumentation/SharedLibraryCore/interfaces/IManagerCommand.md)  
-[Permission](./CodeDocumentation/data/models/client/efclient/Permission.md)  
-[GameEvent](./CodeDocumentation/SharedLibraryCore/GameEvent.md)
+[IManagerCommand](./CodeDocumentation/sharedlibrarycoreinterfaces-IManagerCommand.md)  
+[Permission](./CodeDocumentation/datamodelsclientefclient-Permission.md)  
+[GameEvent](./CodeDocumentation/sharedlibrarycore-GameEvent.md)
 
 ---
 
