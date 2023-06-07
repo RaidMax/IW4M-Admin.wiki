@@ -7,7 +7,7 @@ Enter the **Game Interface**...
 # What is the game interface?
 
 The **Game Interface** is a set of utilities that allows IW4MAdmin and the Call of Duty® game scripting engine to communicate with each other.  
-Without getting too technical, the **Game Interface** uses a [bus](https://en.wikipedia.org/wiki/Bus_(computing)) system to allow two way communication with **IW4MAdmin**.  
+Without getting too technical, the **Game Interface** uses a [bus](https://en.wikipedia.org/wiki/Software_bus) system to allow two way communication with **IW4MAdmin**.  
 This allows creation of custom commands that directly interact with the game using scripting. 
 These custom commands enrich the experience and enhance the integration of **IW4MAdmin**.
 
