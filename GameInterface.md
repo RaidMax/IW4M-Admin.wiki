@@ -31,8 +31,8 @@ The fastest way to install the game interface is *copying the .gsc files to your
 | Source                                          	| Destination     	| Notes 	|
 |-------------------------------------------------	|-----------------	|-------	|
 | Gamefiles/GameInterface/_integration_base.gsc   	| `%IW4XInstall%`/userraw/scripts 	|       	|
-| GameFiles/GameInterface/_integration_shared.gsc 	| `%IW4XInstall%`/scripts 	|       	|
-| GameFiles/GameInterface/_integration_iw4x.gsc   	| `%IW4XInstall%`/scripts 	|       	|
+| GameFiles/GameInterface/_integration_shared.gsc 	| `%IW4XInstall%`/userraw/scripts 	|       	|
+| GameFiles/GameInterface/_integration_iw4x.gsc   	| `%IW4XInstall%`/userraw/scripts 	|       	|
 
 ## Pluto IW5
 
