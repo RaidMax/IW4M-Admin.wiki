@@ -26,7 +26,7 @@ The following games are supported in some capacity
 # How to install
 
 **[1]** Install the game interface by *copying the .gsc files to your game server install*.   
-**[2]** Set `sv_iw4madmin_integration_enabled 1` in your game server config.  
+**[2]** Add `set sv_iw4madmin_integration_enabled 1` to your game server config.  
 
 | :information_source: **For `Plutonium` games you can execute the provided `deploy.bat` (on Windows) to automatically copy the files** |
 |-|
@@ -137,6 +137,6 @@ File bus mode is supported on these games
 
 ### Configuring bus mode
 
-Set the following values in your server configuration 
+Set the following values in your server configuration  
 `set sv_iw4madmin_integration_busmode "file"`  
 `set sv_iw4madmin_integration_busdir "<absolute path to default gsc filesystem access>"`
