@@ -25,10 +25,12 @@ The following games are supported in some capacity
 
 # How to install
 
-Install the game interface by *copying the .gsc files to your game server install*.   
-For `Plutonium` games you can execute the provided `deploy.bat` (on Windows) to automatically copy the files.  
+**[1]** Install the game interface by *copying the .gsc files to your game server install*.   
+- For `Plutonium` games you can execute the provided `deploy.bat` (on Windows) to automatically copy the files.  
+- The source .gsc files are provided in the `GameFiles` directory of your **IW4MAdmin** installation.  
 
-The source .gsc files are provided in the `GameFiles` directory of your **IW4MAdmin** installation.  
+**[2]** Set `sv_iw4madmin_integration_enabled 1` in your game server config
+
 |⚠️ **Make sure to restart IW4MAdmin *and* your game server after installation** |
 |-|
 
