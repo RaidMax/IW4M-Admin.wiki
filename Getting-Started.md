@@ -1,4 +1,3 @@
-# Download
 Grab the latest build from [GitHub Releases](https://github.com/RaidMax/IW4M-Admin/releases).
 
 |:information_source:  See [Versions](https://github.com/RaidMax/IW4M-Admin/wiki#versions) to determine the right release cadence for you |
