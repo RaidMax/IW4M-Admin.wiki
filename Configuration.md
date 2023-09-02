@@ -149,6 +149,7 @@ If you wish to further customize your experience of **IW4MAdmin**, the following
 | Modern Warfare Remastered      | H1-Mod Parser                       |
 | CS: GO                         | CS:GO Parser                        |
 | CS: GO /w SourceMod            | CS:GO (SourceMod) Parser            |
+| Left 4 Dead 2 /w SourceMode    | L4D2 (SourceMod) Parser             |
 
 ### Webfront Configuration
 | Name            | Description                                                  | Validation        | Default |
