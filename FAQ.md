@@ -22,6 +22,13 @@ rcon_password "this is right"
 **Make sure the port the server is running on matches what you entered for IW4MAdmin**
 - You can verify this by entering `net_port` into the server console and comparing the output with IW4MAdmin configuration to make sure they are **identical**.
 
+**Note for Plutonium**
+
+If IW4MAdmin is running on a different machine than your game server, OR IW4MAdmin is **NOT** using the loopback IP Address `127.0.0.1` 
+ 
+- You must add the source IP Address of IW4MAdmin to the rcon whitelist in your game server config
+- Example &mdash; `rconWhitelistAdd "<iw4madmin_ip_here>"`
+
 **Note for Tekno MW3**
 - You must use the auth port `8766` (default)
 - You must use the following server launch parameters `-enable_rcon -enable_b3 -secure_b3`
