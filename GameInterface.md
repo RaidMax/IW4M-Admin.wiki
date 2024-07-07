@@ -82,6 +82,29 @@ See [example_module.gsc](https://github.com/RaidMax/IW4M-Admin/blob/develop/Game
 
 # Troubleshooting
 
+## Game interface is not enabled / GSC integration is disabled for \<server\>
+
+Verify all the required GameInterface GSC files are in the appropriate directory (refer to table above).  
+
+Ensure your server is not RCon throttling IW4MAdmin:
+
+**Plutonium server configuration setting**
+```cfg
+rcon_rate_limit "100"    
+``` 
+```diff
+rconWhitelistAdd "<iw4madmin_ip_here>"   
+```
+| ℹ️ **If IW4MAdmin is running on a different machine than the game server you will need to whitelist the remote IP Address** |
+|-|  
+
+**IW4x server configuration setting**
+```cfg
+rcon_timeout "100"
+```
+
+
+
 ## Regular commands stop working when game interface is enabled
 
 Increase the `pollingRate` value in `Configuration/ScriptPluginSettings.json`.  
