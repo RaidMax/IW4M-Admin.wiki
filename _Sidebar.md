@@ -1,4 +1,4 @@
-  * [Overview](https://github.com/RaidMax/IW4M-Admin/wiki/Overview)
+  * [Overview](https://github.com/RaidMax/IW4M-Admin/wiki)
   * [Getting Started](https://github.com/RaidMax/IW4M-Admin/wiki/Getting-Started)
   * [FAQ](https://github.com/RaidMax/IW4M-Admin/wiki/FAQ)
   * [Knowledge Base](https://github.com/RaidMax/IW4M-Admin/wiki/Knowledge-Base)
