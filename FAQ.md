@@ -60,7 +60,13 @@ If IW4MAdmin is running on a different machine than your game server, OR IW4MAdm
 - You can verify this by entering `net_port` into the server console and comparing it to the port printed in the error message
 - Ensure the `EventParserVersion` and `RconParserVersion` are identical in `IW4MAdminSettings.json` and they correspond to the game server you are hosting. (see [Parser Names](https://github.com/RaidMax/IW4M-Admin/wiki/Configuration#parser-names) for valid parser values)
 
-*** 
+***
+
+### Game log path does not exist C:\somepath\game_mp.log  
+**If IW4MAdmin and your game server are on different machines, you will need to use the [GameLogServer](https://github.com/RaidMax/IW4MAdmin-GameLogServer) to provide IW4MAdminn with your server logs.**  
+Otherwise, please refer to the **Commands not responding** section to troubleshoot log file creation.
+
+***
 
 ### How do I add more servers after IW4MAdmin is already configured?
 Open up `IW4MAdminSettings.json`, scroll down to the `Servers` section and add a new entry.  
