@@ -39,7 +39,7 @@ This container requires a mandatory, user-generated configuration file (`IW4MAdm
 
 We recommend using Docker Compose to manage your container, but a `docker run` command is also provided.
 
-### docker-compose (recommended)
+### docker compose (recommended)
 
 ```yaml
 ---
@@ -66,7 +66,7 @@ services:
       - /path/to/your/iw4madmin/Log:/app/Log
 ```
 
-After creating the file, start the container by running `docker-compose up -d` in the same directory.
+After creating the file, start the container by running `docker compose up -d` in the same directory.
 
 ### docker cli
 
@@ -150,8 +150,8 @@ uid=1000(your_user) gid=1000(your_user) groups=1000(your_user)
 
 ### Via Docker Compose
 
-  * **Update the image:** `docker-compose pull`
-  * **Update the container:** `docker-compose up -d`
+  * **Update the image:** `docker compose pull`
+  * **Update the container:** `docker compose up -d`
   * **Remove old images:** `docker image prune`
 
 ### Via Docker Run
