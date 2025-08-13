@@ -86,7 +86,7 @@ docker run -d \
   ghcr.io/raidmax/iw4madmin:latest
 ```
 
-### Network Logging (Advanced)
+### Network Logging (Advanced) (Optional)
 
 Due to a limitation in how the application handles network binding, you cannot use the standard `0.0.0.0` address for network logging. The application requires a specific IP to bind to.
 
