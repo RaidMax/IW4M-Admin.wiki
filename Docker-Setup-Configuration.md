@@ -86,6 +86,31 @@ docker run -d \
   ghcr.io/raidmax/iw4madmin:latest
 ```
 
+### Network Logging (Advanced)
+
+If you configure IW4MAdmin to listen for game logs over the network (by setting `"ManualLogPath": "net.tcp://<ip_address>:<port>"` in `IW4MAdminSettings.json`), you must expose the specified UDP port on your container. Failure to do so will result in `Cannot assign requested address` errors in the logs.
+
+**docker compose:**
+Add the port to your `ports` section. For example, if your log path is `net.tcp://10.10.1.20:28990`, you would add:
+
+```yaml
+    ports:
+      - "1624:1624"
+      - "28990:28990/udp" # Add this line for your network logging port
+```
+
+**docker cli:**
+Add another `-p` flag to your `docker run` command.
+
+```bash
+docker run -d \
+  # ... other flags
+  -p 1624:1624 \
+  -p 28990:28990/udp \ # Add this line for your network logging port
+  # ... other flags
+  ghcr.io/raidmax/iw4madmin:latest
+```
+
 ## Parameters
 
 Containers are configured using parameters passed at runtime. These parameters are separated by a colon and indicate `<host>:<container>` respectively.
