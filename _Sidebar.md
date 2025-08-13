@@ -2,6 +2,7 @@
   * [Getting Started](https://github.com/RaidMax/IW4M-Admin/wiki/Getting-Started)
   * [FAQ](https://github.com/RaidMax/IW4M-Admin/wiki/FAQ)
   * [Knowledge Base](https://github.com/RaidMax/IW4M-Admin/wiki/Knowledge-Base)
+  * [Docker](https://github.com/RaidMax/IW4M-Admin/wiki/Docker)
   * [Features](https://github.com/RaidMax/IW4M-Admin/wiki/Features)
   * [Commands](https://github.com/RaidMax/IW4M-Admin/wiki/Commands)  
     * [Webfront](https://github.com/RaidMax/IW4M-Admin/wiki/Webfront)
