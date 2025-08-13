@@ -165,7 +165,7 @@ uid=1000(your_user) gid=1000(your_user) groups=1000(your_user)
     ```bash
     docker logs -f iw4madmin
     ```
-  * **Container version number:** The previous command didn't work because the `build_version` label isn't set by default. The version is stored in a standard OCI (Open Container Initiative) label. Use this command instead:
+  * **Container version number:**
     ```bash
     docker inspect -f '{{ index .Config.Labels "org.opencontainers.image.version" }}' iw4madmin
     ```
