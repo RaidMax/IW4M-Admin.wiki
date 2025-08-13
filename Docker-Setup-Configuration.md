@@ -88,28 +88,70 @@ docker run -d \
 
 ### Network Logging (Advanced)
 
-If you configure IW4MAdmin to listen for game logs over the network (by setting `"ManualLogPath": "net.tcp://<ip_address>:<port>"` in `IW4MAdminSettings.json`), you must expose the specified TCP port on your container. Failure to do so will result in `Cannot assign requested address` errors in the logs.
+Due to a limitation in how the application handles network binding, you cannot use the standard `0.0.0.0` address for network logging. The application requires a specific IP to bind to.
+
+The correct solution is to create a dedicated Docker network and assign a **static IP address** to the container. This provides a stable IP for the application to bind to while maintaining network isolation.
+
+#### **Step 1: Update Configuration File**
+
+In your `IW4MAdminSettings.json`, set the `ManualLogPath` to the static IP you will assign to the container. The port can be any available port.
+
+```json
+    "ManualLogPath": "net.tcp://172.20.0.100:28990",
+```
+
+#### **Step 2: Update Docker Setup**
 
 **docker compose:**
-Add the port to your `ports` section. For example, if your log path is `net.tcp://10.10.1.20:28990`, you would add:
+Modify your `docker-compose.yml` to define the network and assign the static IP to the service.
 
 ```yaml
+---
+services:
+  iw4madmin:
+    image: ghcr.io/raidmax/iw4madmin:latest
+    container_name: iw4madmin
+    restart: unless-stopped
     ports:
       - "1624:1624"
-      - "28990:28990" # Add this line for your network logging port
+      # Expose your TCP ports used for network logging
+      - "28990:28990/tcp"
+      # ...
+    environment:
+      # ...
+    volumes:
+      # ...
+    networks:
+      iw4m-net:
+        ipv4_address: 172.20.0.100
+
+networks:
+  iw4m-net:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.20.0.0/24
 ```
 
 **docker cli:**
-Add another `-p` flag to your `docker run` command.
+You must first create the Docker network manually, and then add flags to your `run` command.
 
-```bash
-docker run -d \
-  # ... other flags
-  -p 1624:1624 \
-  -p 28990:28990 \ # Add this line for your network logging port
-  # ... other flags
-  ghcr.io/raidmax/iw4madmin:latest
-```
+1.  Create the network:
+    ```bash
+    docker network create --subnet=172.20.0.0/24 iw4m-net
+    ```
+2.  Add the `--network` and `--ip` flags to your `docker run` command:
+    ```bash
+    docker run -d \
+      --name=iw4madmin \
+      --network iw4m-net \
+      --ip 172.20.0.100 \
+      --restart=unless-stopped \
+      -p 1624:1624 \
+      -p 28990:28990/tcp \
+      # ... other flags
+      ghcr.io/raidmax/iw4madmin:latest
+    ```
 
 ## Parameters
 
