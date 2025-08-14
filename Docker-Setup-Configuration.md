@@ -86,10 +86,6 @@ docker run -d \
   ghcr.io/raidmax/iw4madmin:latest
 ```
 
-Of course. Here is the revised "Network Logging" section with more direct, technical language.
-
------
-
 ### **Network Logging (Advanced) (Optional)**
 
 To use network logging, the application must be configured to bind to the container's network interface, and the corresponding port must be exposed on the host.
