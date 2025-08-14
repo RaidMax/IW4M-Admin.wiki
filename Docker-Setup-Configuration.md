@@ -86,72 +86,51 @@ docker run -d \
   ghcr.io/raidmax/iw4madmin:latest
 ```
 
-### Network Logging (Advanced) (Optional)
+Of course. Here is the revised "Network Logging" section with more direct, technical language.
 
-Due to a limitation in how the application handles network binding, you cannot use the standard `0.0.0.0` address for network logging. The application requires a specific IP to bind to.
+-----
 
-The correct solution is to create a dedicated Docker network and assign a **static IP address** to the container. This provides a stable IP for the application to bind to while maintaining network isolation.
+### **Network Logging (Advanced) (Optional)**
 
-#### **Step 1: Update Configuration File**
+To use network logging, the application must be configured to bind to the container's network interface, and the corresponding port must be exposed on the host.
 
-In your `IW4MAdminSettings.json`, set the `ManualLogPath` to the static IP you will assign to the container. The port can be any available port.
+#### **1. Configure the Application Listener**
+
+In `IW4MAdminSettings.json`, set the `ManualLogPath` IP to the **unspecified IPv4 address, `0.0.0.0`**. This directs the application to bind its listener to all available network interfaces within the container, which is necessary to receive traffic forwarded by Docker's port mapping.
+
+For example, to listen on port `28990`:
 
 ```json
-    "ManualLogPath": "net.tcp://172.20.0.100:28990",
+    "ManualLogPath": "net.tcp://0.0.0.0:28990",
 ```
 
-#### **Step 2: Update Docker Setup**
+#### **2. Expose the Host Port**
+
+The port must then be mapped from your host to the container in your Docker configuration.
 
 **docker compose:**
-Modify your `docker-compose.yml` to define the network and assign the static IP to the service.
+Add the TCP port to the `ports` section.
 
 ```yaml
----
 services:
   iw4madmin:
-    image: ghcr.io/raidmax/iw4madmin:latest
-    container_name: iw4madmin
-    restart: unless-stopped
+    #...
     ports:
       - "1624:1624"
-      # Expose your TCP ports used for network logging
-      - "28990:28990/tcp"
-      # ...
-    environment:
-      # ...
-    volumes:
-      # ...
-    networks:
-      iw4m-net:
-        ipv4_address: 172.20.0.100
-
-networks:
-  iw4m-net:
-    driver: bridge
-    ipam:
-      config:
-        - subnet: 172.20.0.0/24
+      - "28990:28990/tcp" # Add this for Network Logging on port 28990
 ```
 
 **docker cli:**
-You must first create the Docker network manually, and then add flags to your `run` command.
+Add another `-p` flag to your `docker run` command.
 
-1.  Create the network:
-    ```bash
-    docker network create --subnet=172.20.0.0/24 iw4m-net
-    ```
-2.  Add the `--network` and `--ip` flags to your `docker run` command:
-    ```bash
-    docker run -d \
-      --name=iw4madmin \
-      --network iw4m-net \
-      --ip 172.20.0.100 \
-      --restart=unless-stopped \
-      -p 1624:1624 \
-      -p 28990:28990/tcp \
-      # ... other flags
-      ghcr.io/raidmax/iw4madmin:latest
-    ```
+```bash
+docker run -d \
+  # ... other flags
+  -p 1624:1624 \
+  -p 28990:28990/tcp \ # Add this for Network Logging on port 28990
+  # ... other flags
+  ghcr.io/raidmax/iw4madmin:latest
+```
 
 ## Parameters
 
