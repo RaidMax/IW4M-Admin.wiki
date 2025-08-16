@@ -128,6 +128,52 @@ docker run -d \
   ghcr.io/raidmax/iw4madmin:latest
 ```
 
+### Static Outbound IP (for RCON Whitelisting)
+
+Some game server configurations or firewalls require you to whitelist the IP address that is allowed to make RCON connections. By default, a Docker container's IP address is dynamic and will change upon recreation. To ensure IW4MAdmin has a predictable IP for whitelisting, you can assign it a static IP address on a custom Docker network. Note, this range/IP may be taken by other containers. I've included an example below.
+
+**docker compose:**
+Modify your `docker-compose.yml` to define the network and assign the static IP to the service.
+
+```yaml
+---
+services:
+  iw4madmin:
+    image: ghcr.io/raidmax/iw4madmin:latest
+    container_name: iw4madmin
+    restart: unless-stopped
+    # ... ports, environment, volumes
+    networks:
+      iw4m-net:
+        ipv4_address: 172.21.0.100 # Assign the static IP here
+
+networks:
+  iw4m-net:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.21.0.0/24 # Define the network range here
+```
+
+You can now use the static IP (`172.21.0.100` in this example) in your game server's whitelist.
+
+**docker cli:**
+You must first create the Docker network manually, and then add flags to your `run` command.
+
+1.  Create the network:
+    ```bash
+    docker network create --subnet=172.21.0.0/24 iw4m-net
+    ```
+2.  Add the `--network` and `--ip` flags to your `docker run` command:
+    ```bash
+    docker run -d \
+      --name=iw4madmin \
+      --network iw4m-net \
+      --ip 172.21.0.100 \
+      # ... other flags
+      ghcr.io/raidmax/iw4madmin:latest
+    ```
+
 ## Parameters
 
 Containers are configured using parameters passed at runtime. These parameters are separated by a colon and indicate `<host>:<container>` respectively.
