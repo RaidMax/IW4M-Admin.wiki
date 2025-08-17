@@ -128,7 +128,7 @@ docker run -d \
   ghcr.io/raidmax/iw4madmin:latest
 ```
 
-### Static Outbound IP (for RCON Whitelisting)
+### Static Outbound IP (for RCON Whitelisting) (Optional)
 
 Some game server configurations or firewalls require you to whitelist the IP address that is allowed to make RCON connections. By default, a Docker container's IP address is dynamic and will change upon recreation. To ensure IW4MAdmin has a predictable IP for whitelisting, you can assign it a static IP address on a custom Docker network. Note, this range/IP may be taken by other containers. I've included an example below.
 
