@@ -145,31 +145,32 @@ services:
     # ... ports, environment, volumes
     networks:
       iw4m-net:
-        ipv4_address: 172.21.0.100 # Assign the static IP here
+        ipv4_address: 100.64.10.2 # Assign the static IP here
 
 networks:
   iw4m-net:
     driver: bridge
     ipam:
       config:
-        - subnet: 172.21.0.0/24 # Define the network range here
+        - subnet: 100.64.10.0/30 # Define the network range here
+          gateway: 100.64.10.1 # Assign its gateway
 ```
 
-You can now use the static IP (`172.21.0.100` in this example) in your game server's whitelist.
+You can now use the static IP (`100.64.10.2` in this example) in your game server's whitelist.
 
 **docker cli:**
 You must first create the Docker network manually, and then add flags to your `run` command.
 
 1.  Create the network:
     ```bash
-    docker network create --subnet=172.21.0.0/24 iw4m-net
+    docker network create --subnet=100.64.10.0/30 --gateway=100.64.10.1 iw4m-net
     ```
 2.  Add the `--network` and `--ip` flags to your `docker run` command:
     ```bash
     docker run -d \
       --name=iw4madmin \
       --network iw4m-net \
-      --ip 172.21.0.100 \
+      --ip 100.64.10.2 \
       # ... other flags
       ghcr.io/raidmax/iw4madmin:latest
     ```
