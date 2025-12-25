@@ -1,168 +1,158 @@
-## Client
-### Find Client Request
-GET `api/client/find`
-| Parameter | Method | Description                                    | Type    | Validation                     | Default    |
-|-----------|--------|------------------------------------------------|---------|--------------------------------|------------|
-| name      | Query  | Name of client to search for                   | String  | Name or xuid required          | --         |
-| xuid      | Query  | Xuid of client to search for                   | String  | Name or xuid required          | --         |
-| count     | Query  | Number of items to retrieve                    | Integer | Min &mdash; 1, Max &mdash; 100 | 100        |
-| offset    | Query  | Number of items to skip                        | Integer | Min &mdash; 0                  | 0          |
-| direction | Query  | Sort direction of results (by last connection) | String  | ascending\|descending          | descending |
-### Find Client Response
-| Name              | Description                      | Type    |
-|-------------------|----------------------------------|---------|
-| totalFoundClients | Number of clients matching query | Integer |
-| clients           | Collection of **client info**        | Array   |
+# API Endpoints
+---
 
-**Client Info**
+## AdminController
+**Base Route:** `api/admin`  
+**Controller Authorization:** `[Authorize]` (authenticated users)
 
-| Name     | Description                 | Type    |
-|----------|-----------------------------|---------|
-| clientId | IW4MAdmin client identifier | Integer |
-| xuid     | Network identifier          | String  |
-| name     | Client name                 | String  |
+| Method | Route | Parameters | Return Type | Authorization |
+|--------|-------|------------|-------------|---------------|
+| `GET` | `/audit` | `PaginationRequest` (query) | `IList<AuditInfo>` | `Permissions.AuditPage.Read` |
+| `GET` | `/bans` | `BanInfoRequest` (query) | `ResourceQueryHelperResult<BanInfo>` | `Permissions.BanManagementPage.Read` |
+| `GET` | `/alerts` | - | `IEnumerable<AlertState>` | Authenticated |
+| `POST` | `/alerts/{id:guid}/dismiss` | `id` (route, Guid) | - | Authenticated |
+| `POST` | `/alerts/dismiss/all` | - | - | Authenticated |
+| `GET` | `/reports` | - | `IEnumerable<ServerReportsInfo>` | Authenticated |
 
-**Sample**
-```json
-{ 
+---
 
-   "totalFoundClients":1,
-   "clients":[ 
-      { 
-         "clientId":1,
-         "xuid":"FFFFFFFFFFFFFFFF",
-         "name":"/dev/../^7"
-      }
-   ]
-}
-```
+## ClientController
+**Base Route:** `api/client`  
+**Controller Authorization:** None (per-endpoint)
 
-### Login Request
-POST `api/client/<clientId>/login`
-| Parameter | Method    | Description                                    | Type    | Validation                     | Default    |
-|-----------|-----------|------------------------------------------------|---------|--------------------------------|------------|
-| clientId  | URI/Route | Client identifier                              | Integer | Required                       | --         |
-| password  | POST Body | Client password                                | String  | Required                       | --         |
+| Method | Route | Parameters | Return Type | Authorization |
+|--------|-------|------------|-------------|---------------|
+| `GET` | `/search` | `ClientResourceRequest` (query) | `IEnumerable<ClientResourceResponse>` | None |
+| `GET` | `/privileged` | - | `Dictionary<Permission, IList<ClientInfo>>` | `Permissions.PrivilegedClientsPage.Read` |
+| `GET` | `/{clientId:int}` | `clientId` (route, int) | `ClientInfoResult` | None |
+| `GET` | `/{clientId:int}/profile` | `clientId` (route), `metaFilterType` (query, MetaType?) | `PlayerInfo` | None |
+| `GET` | `/{clientId:int}/meta` | `clientId` (route), `count`, `offset`, `startAt`, `metaType` (query) | `IEnumerable<BaseMetaResponse>` | None |
+| `POST` | `/{clientId:int}/login` | `clientId` (route), `PasswordRequest` (body) | - | None |
+| `POST` | `/logout` | - | - | None |
 
-**Adds cookie with key `.AspNetCore.Cookies` to be used to authenticate subsequent requests**
+### ClientResourceRequest Parameters
+- `ClientName` (string?), `IsExactClientName` (bool)
+- `ClientIp` (string?), `IsExactClientIp` (bool)
+- `ClientGuid` (string?)
+- `ClientLevel` (EFClient.Permission?)
+- `GameName` (Reference.Game?)
+- `ClientConnected` (DateTime?)
+- `Direction` (SortDirection?)
+- `SortColumn` (string?)
+- `Offset` (int), `Count` (int)
 
-### Logout Request
-POST `api/client/<clientId>/logout`
-| Parameter | Method    | Description                                    | Type    | Validation                     | Default    |
-|-----------|-----------|------------------------------------------------|---------|--------------------------------|------------|
-| clientId  | URI/Route | Client identifier                              | Integer | Required                       | --         |
+---
 
-**Invalidates and removes cookie with key `.AspNetCore.Cookies`**
+## ConfigurationController
+**Base Route:** `api/configuration`  
+**Controller Authorization:** `[Authorize(Roles = "Owner")]`
 
-## Server
-### Get Servers
-GET `api/server`
-### Get Servers Response (Array)
-| Name               | Description                                  | Type     |
-|--------------------|----------------------------------------------|----------|
-| Id                 | Unique Identifier for the server             | Long     |
-| Hostname           | Name of the server                           | String   |
-| IP                 | IP Address of the server                     | String   |
-| Port               | Port of the server                           | Short    |
+| Method | Route | Parameters | Return Type | Authorization |
+|--------|-------|------------|-------------|---------------|
+| `GET` | `/files` | - | `IEnumerable<ConfigurationFileInfo>` | Owner role |
+| `POST` | `/files/{fileName}` | `fileName` (route), `ConfigurationFileInfo` (body) | - | Owner role |
 
-### Sample
-```json
-[
-    {
-        "id": 12700128960,
-        "hostname": "IW4Host",
-        "ip": "127.0.0.1",
-        "port": 28960
-    }
-]
-```
+---
 
-### Get Server By ID
-GET `api/server/<serverId>`
-### Request
-| Parameter | Method    | Description                                    | Type    | Validation                     | Default    |
-|-----------|-----------|------------------------------------------------|---------|--------------------------------|------------|
-| serverId  | Route/URI | Server identifier                              | Long    | Required, >0                   | --         |
+## ConsoleController
+**Base Route:** `api/console`  
+**Controller Authorization:** None (per-endpoint)
 
-### Response
-| Name               | Description                                  | Type     |
-|--------------------|----------------------------------------------|----------|
-| Id                 | Unique Identifier for the server             | Long     |
-| Hostname           | Name of the server                           | String   |
-| IP                 | IP Address of the server                     | String   |
-| Port               | Port of the server                           | Short    |
+| Method | Route | Parameters | Return Type | Authorization |
+|--------|-------|------------|-------------|---------------|
+| `POST` | `/execute` | `CommandRequest` (body: `ServerId`, `Command`) | `IEnumerable<CommandResponseInfo>` | `Permissions.ConsolePage.Read` |
 
-### Sample
-```json
-[
-    {
-        "id": 12700128960,
-        "hostname": "IW4Host",
-        "ip": "127.0.0.1",
-        "port": 28960
-    }
-]
-```
+---
 
-### Execute Command For Server
-POST `api/server/<serverId>/execute`
-### Request
-| Parameter | Method    | Description                                    | Type    | Validation                     | Default    |
-|-----------|-----------|------------------------------------------------|---------|--------------------------------|------------|
-| serverId  | Route/URI | Server identifier                              | Long    | Required, >0                   | --         |
-| Command   | Body      | Command to execute for the given server        | String  | Required                       | --         |
+## InformationController
+**Base Route:** `api/information`  
+**Controller Authorization:** None
 
-### Response
-| Name               | Description                                        | Type          |
-|--------------------|----------------------------------------------------|---------------|
-| ExecutionTimeMs    | Time in milliseconds to execute command            | Integer       |
-| Output             | Messages generated by the execution of the command | Array(String) |
+| Method | Route | Parameters | Return Type | Authorization |
+|--------|-------|------------|-------------|---------------|
+| `GET` | `/about` | - | `AboutInfo` | None |
+| `GET` | `/help` | - | `List<CommandGroupInfo>` | None |
+| `GET` | `/stats` | - | `SystemInfo` | None |
 
-### Sample
-```json
-{
-    "executionTimeMs": 73,
-    "output": [
-        "IW4MAdmin has been online for 3 minutes, 4 seconds, 215 milliseconds"
-    ]
-}
-```
+---
 
-## Stats
-### Get Client Stats Request
-GET `api/stats/{clientId}`
-| Parameter | Method | Description                                    | Type    | Validation                     | Default    |
-|-----------|--------|------------------------------------------------|---------|--------------------------------|------------|
-| clientid | Query  | client identifier                   | Integer | Required, >0          | --         |
+## InteractionController
+**Base Route:** `api/interaction`  
+**Controller Authorization:** None
 
-### Get Client Stats Response (Array)
-| Name               | Description                                  | Type     |
-|--------------------|----------------------------------------------|----------|
-| name               | Last used client name                        | Integer  |
-| ranking            | Client ranking on the server                 | Integer  |
-| kills              | Number of kills                              | Integer  |
-| deaths             | Number of kills                              | Integer  |
-| performance        | Performance level (elo rating + skill) / 2.0 | Double   |
-| scorePerMinute     | Score per minute                             | Double   |
-| lastPlayed         | When the client's rating was last calculated | DateTime |
-| totalSecondsPlayed | The number of seconds the client has played  | Integer  |
-| serverName         | Name of the server                           | String   |
-| serverGame         | Game the server is running                   | String   |
+| Method | Route | Parameters | Return Type | Authorization |
+|--------|-------|------------|-------------|---------------|
+| `GET` | `/{interactionName}` | `interactionName` (route), query params (dynamic) | `InteractionResponse` | None (interaction-specific) |
 
-**Sample**
-```json
-[
-   {
-      "name": "/dev/../",
-      "ranking":125,
-      "kills":8,
-      "deaths":21,
-      "performance":92.85,
-      "scorePerMinute":12.753,
-      "lastPlayed":"2018-10-04T08:15:11",
-      "totalSecondsPlayed":541,
-      "serverName":"IW4Host",
-      "serverGame":"IW4"
-   }
-]
-```
+---
+
+## NavigationController
+**Base Route:** `api/navigation`  
+**Controller Authorization:** None
+
+| Method | Route | Parameters | Return Type | Authorization |
+|--------|-------|------------|-------------|---------------|
+| `GET` | `/` | - | `NavigationInfo` | None |
+
+---
+
+## PenaltyController
+**Base Route:** `api/penalty`  
+**Controller Authorization:** None (per-endpoint)
+
+| Method | Route | Parameters | Return Type | Authorization |
+|--------|-------|------------|-------------|---------------|
+| `GET` | `/` | `offset`, `count`, `showOnly` (PenaltyType), `ignoreAutomated` (query) | `IList<PenaltyInfo>` | `Permissions.Penalty.Read` |
+| `POST` | `/unban/{targetId:int}` | `targetId` (route), `UnbanRequest` (body: `Reason`) | `{ message }` | Authenticated |
+
+---
+
+## ServerController
+**Base Route:** `api/server`  
+**Controller Authorization:** None
+
+| Method | Route | Parameters | Return Type | Authorization |
+|--------|-------|------------|-------------|---------------|
+| `GET` | `/` | `game` (query, Reference.Game?) | `IEnumerable<ServerInfo>` | None |
+| `GET` | `/{id}` | `id` (route, string) | `ServerInfo` | None |
+| `GET` | `/{id}/scoreboard` | `id` (route, string) | `ScoreboardInfo` | None |
+| `GET` | `/{id}/history` | `id` (route, string) | `IEnumerable<ClientCountSnapshot>` | None |
+
+---
+
+## StatsController
+**Base Route:** `api/stats`  
+**Controller Authorization:** None (per-endpoint)
+
+| Method | Route | Parameters | Return Type | Authorization |
+|--------|-------|------------|-------------|---------------|
+| `GET` | `/{clientId:int}/advanced` | `clientId` (route), `serverId` (query, string?) | `AdvancedStatsInfo` | None |
+| `GET` | `/top` | `count`, `offset`, `serverId` (query) | `TopStatsResponse` | None |
+| `GET` | `/{clientId:int}` | `clientId` (route) | `IList<StatsInfoResult>` | None |
+| `GET` | `/message/context` | `serverId`, `when` (query) | `List<MessageResponse>` | None |
+| `GET` | `/penalty/{penaltyId:int}/context` | `penaltyId` (route) | `List<Dictionary<string, string>>` | `Permissions.BanManagementPage.Read` |
+
+---
+
+## Authorization Policies Summary
+
+| Policy | Required Permission |
+|--------|---------------------|
+| `Permissions.AuditPage.Read` | View audit logs |
+| `Permissions.BanManagementPage.Read` | View ban management |
+| `Permissions.PrivilegedClientsPage.Read` | View privileged clients list |
+| `Permissions.ConsolePage.Read` | Execute console commands |
+| `Permissions.Penalty.Read` | View penalties |
+| `Owner` role | Configuration management |
+
+---
+
+## Sensitive Data Filtering
+
+The following fields are automatically filtered based on user permissions:
+
+| Permission | Filtered Fields |
+|------------|-----------------|
+| `ClientIPAddress.Read` | `IPAddress`, `IPs`, `CurrentClientIp`, `MatchedClientIp`, `OffenderIPAddress`, `PunisherIPAddress` |
+| `ClientGuid.Read` | `NetworkId`, `OffenderNetworkId`, `PunisherNetworkId` |
+| `ClientLevel.Read` | `Level`, `LevelInt`, `ClientLevel`, `ClientLevelValue`, `OffenderLevel`, `PunisherLevel` (defaults to "User") |
