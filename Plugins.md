@@ -1,63 +1,200 @@
-## Action On Report
-This JavaScript plugin performs an action when a certain number of reports have been filed against a client.  
-### Configurable Options
-The following options can be configured by modifying `ActionOnReport.js`
-| Name                   | Description                                         | Valid Values |
-|------------------------|-----------------------------------------------------|--------------|
-| enabled                | Indicates if the plugin is enabled                  | true\|false  |
-| reportAction           | Type of action to perform when threshold is reached | Ban\|TempBan |
-| maxReportCount         | How many reports can occur before action is taken   | >0           |
-| tempBanDurationMinutes | How long to temporarily ban the client              | >0           |
+# Plugins
 
+IW4MAdmin supports plugins to extend functionality. Plugins are automatically loaded from the `Plugins` directory.
 
-## Welcome   
-- This plugin uses geo-location data to welcome a player based on their country of origin
-- All privileged users ( Trusted or higher ) receive a specialized welcome message as well 
-- Welcome messages can be customized in `WelcomePluginSettings.json`
+---
 
-## Stats
-- This plugin calculates basic player performance, skill approximation, and kill/death ratio 
-- Skill is an number derived from an algorithmic processing of a player's Kill Death Ratio (KDR) and Score per Minute (SPM).
-- Elo Rating is based off of the number of encounters a player wins.
-- Performance is the average of Skill + Elo Rating
+## Built-in Plugins
 
-**Commands added by this plugin** 
+### Stats
 
-|Name              |Alias|Description                                                                               |Requires Target|Syntax           |Required Level|
-|--------------| -----| --------------------------------------------------------| -----------------| -------------| ----------------|
-|resetstats|rs|reset your stats to factory-new|False|!rs |User|
-|stats|xlrstats|view your stats|False|!xlrstats \<optional player\>|User|
-|topstats|ts|view the top 5 players on this server|False|!ts |User|
-|mostplayed|mp|view the top 5 dedicated players on the server|False|!mp |User|
+Track player performance, statistics, and rankings.
 
-- To qualify for top stats, a client must have played for at least `3 hours` and connected within the past `15 days`.
+**Features:**
+- Kill/death ratio tracking
+- Score per minute calculations
+- Skill rating (based on KDR and SPM)
+- Elo rating (based on encounter wins)
+- Performance rating (average of Skill + Elo)
+- Global and per-server leaderboards
 
-## Login
-- This plugin deters GUID spoofing by requiring privileged users to login with their password before executing commands
-- A password must be set using the `setpassword` command before logging in
+**Qualification Requirements:**
+- Minimum 3 hours playtime
+- Connected within past 15 days
 
- **Commands added by this plugin**  
+**Commands:**
 
-|Name              |Alias|Description                                                                               |Requires Target|Syntax           |Required Level|
-|--------------| -----| --------------------------------------------------------| -----------------| -------------| ----------------|
-|login|l|login using password|False|!l \<password\>|Trusted|
+| Command | Alias | Description | Level |
+|---------|-------|-------------|-------|
+| stats | `xlrstats` | View player stats | User |
+| topstats | `ts` | View top 5 players on server | User |
+| mostplayed | `mp` | View top 5 by playtime | User |
+| mostkills | `mk` | View top players by kills | User |
+| resetstats | `rs` | Reset your stats | User |
+| resetanticheat | `rsa` | Reset anticheat metrics | Owner |
 
-## Profanity Determent
-- This plugin warns and kicks players for using profanity
-- Profane words and warning message can be specified in `ProfanityDetermentSettings.json`
-- If a client's name contains a word listed in the settings, they will immediately be kicked
+---
 
-## IW4 Script Commands
-- This plugin provides additional integration to IW4x
-- In order to take advantage of it, copy the `userraw` folder into your IW4x server directory
+### Mute
 
-## VPN Detection [Script Plugin]
-- This plugin detects if a client is using a VPN and kicks them if they are
-- To disable this plugin, delete `Plugins\VPNDetection.js`
-- Adding **Client IDs** to the `vpnExceptionIds`  array will prevent a client from being kicked.
+Silence players in chat.
 
-• This can be done by **vpnExceptionIds:** `[123456]` or for multiple user IDs **vpnExceptionIds:** `[1, 2, 345678]`
+**Commands:**
 
-## Shared GUID Kicker [Script Plugin]
-- This plugin kicks users using a specific GUID
-- GUID `F4D2C30B712AC6E3` on IW4x was packed into a torrent version of the game.
+| Command | Alias | Description | Level |
+|---------|-------|-------------|-------|
+| mute | `mu` | Mute a player | Moderator |
+| tempmute | `tm` | Temporarily mute | Moderator |
+| unmute | `um` | Unmute a player | Moderator |
+| muteinfo | `mi` | View mute information | Moderator |
+
+---
+
+### Login
+
+Password-based authentication for privileged users. Deters GUID spoofing by requiring login before commands work.
+
+**Setup:**
+1. Set password using `!setpassword <password>`
+2. Login using `!login <password>`
+
+**Commands:**
+
+| Command | Alias | Description | Level |
+|---------|-------|-------------|-------|
+| login | `li` | Login with password | Trusted |
+
+---
+
+### Welcome
+
+Geo-location based welcome messages.
+
+**Features:**
+- Welcome players based on country of origin
+- Special messages for privileged users (Trusted+)
+- Customizable messages
+
+**Configuration:** `WelcomePluginSettings.json`
+
+---
+
+### Profanity Determent
+
+Automated profanity filtering.
+
+**Features:**
+- Warn and kick players for profanity
+- Immediate kick for profane names
+- Customizable word list
+
+**Configuration:** `ProfanityDetermentSettings.json`
+
+---
+
+## Script Plugins
+
+JavaScript-based plugins for extended functionality.
+
+### VPN Detection
+
+Detect and kick VPN users.
+
+| Setting | Description |
+|---------|-------------|
+| `vpnExceptionIds` | Client IDs exempt from VPN kicks |
+
+**Configuration Examples:**
+```javascript
+// Single user
+vpnExceptionIds: [123456]
+
+// Multiple users
+vpnExceptionIds: [1, 2, 345678]
+```
+
+**Disable:** Delete `Plugins\VPNDetection.js`
+
+**Commands:**
+
+| Command | Alias | Description | Level |
+|---------|-------|-------------|-------|
+| whitelistvpn | `wv` | Whitelist from VPN detection | Senior Admin |
+| disallowvpn | `dv` | Disallow VPN for player | Senior Admin |
+
+---
+
+### Action on Report
+
+Automated action when report threshold is reached.
+
+| Setting | Description | Values |
+|---------|-------------|--------|
+| `enabled` | Enable plugin | `true`/`false` |
+| `reportAction` | Action to perform | `Ban`/`TempBan` |
+| `maxReportCount` | Reports before action | > 0 |
+| `tempBanDurationMinutes` | Temp ban duration | > 0 |
+
+**Configuration:** `ActionOnReport.js`
+
+---
+
+### Shared GUID Kicker
+
+Kicks users using known shared GUIDs.
+
+**Purpose:** Block players using torrented game copies with shared GUID `F4D2C30B712AC6E3`.
+
+---
+
+### Subnet Ban
+
+Ban entire IP ranges.
+
+**Commands:**
+
+| Command | Alias | Description | Level |
+|---------|-------|-------------|-------|
+| bansubnet | `bs` | Ban IPv4 subnet (CIDR) | Senior Admin |
+| unbansubnet | `ubs` | Unban IPv4 subnet | Senior Admin |
+
+---
+
+## Game-Specific Plugins
+
+### IW4 Script Commands
+
+Additional IW4x integration.
+
+**Setup:** Copy `userraw` folder to IW4x server directory.
+
+**Commands (IW4/IW5/T5/T6):**
+
+| Command | Alias | Description | Level |
+|---------|-------|-------------|-------|
+| giveweapon | `gw` | Give weapon to player | Senior Admin |
+| takeweapons | `tw` | Remove all weapons | Senior Admin |
+| noclip | `nc` | Enable noclip | Senior Admin |
+| hide | `hi` | Hide yourself in-game | Senior Admin |
+| alert | `alr` | Alert a player | Senior Admin |
+| gotoplayer | `g2p` | Teleport to player | Senior Admin |
+| playertome | `p2m` | Teleport player to you | Senior Admin |
+| goto | `g2` | Teleport to coordinates | Senior Admin |
+| kill | `kpl` | Kill a player | Senior Admin |
+| switchteam | `st` | Switch player's team | Administrator |
+| lockcontrols | `lc` | Lock player controls | Administrator |
+| setspectator | `spec` | Set as spectator | Administrator |
+
+---
+
+## Plugin Development
+
+Create custom plugins using C# or JavaScript.
+
+### Resources
+- [Plugin Development Guide](https://github.com/RaidMax/IW4M-Admin/wiki/Plugin-Development)
+- [Plugin Examples](https://github.com/RaidMax/IW4M-Admin/wiki/Plugin-Examples)
+- [Building Locally](https://github.com/RaidMax/IW4M-Admin/wiki/Building-Locally)
+
+### Plugin Store
+Browse community plugins at [store.raidmax.org](https://store.raidmax.org)
