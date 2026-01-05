@@ -1,135 +1,238 @@
+# IW4MAdmin Commands
 
-| Name                | Alias | Description                                                                       | Requires Target | Syntax                                          | Required Level |
-|---------------------|-------|-----------------------------------------------------------------------------------|-----------------|-------------------------------------------------|----------------|
-| quit                | q     | quit IW4MAdmin                                                                    | False           | !q                                              | Owner          |
-| restart             | res   | Restart IW4MAdmin                                                                 | False           | !res                                            | Owner          |
-| rcon                | rcon  | send rcon command to server                                                       | False           | !rcon \<commands\>                              | Owner          |
-| prune               | pa    | demote any trusted clients that have not connected recently (defaults to 30 days) | False           | !pa \<optional inactive days\>                  | Owner          |
-| ban                 | b     | permanently ban a client from the server                                          | True            | !b \<player\> \<reason\>                        | SeniorAdmin    |
-| unban               | ub    | unban client by client id                                                         | True            | !ub \<client id\> \<reason\>                    | SeniorAdmin    |
-| tempban             | tb    | temporarily ban a client for specified time (defaults to 1 hour)                  | True            | !tb \<player\> \<duration(m,d,w,y)\> \<reason\> | Administrator  |
-| maprotate           | mr    | cycle to the next map in rotation                                                 | False           | !mr                                             | Administrator  |
-| map                 | m     | change to specified map                                                           | False           | !m \<map\>                                      | Administrator  |
-| unlinkclient        | uc    | Unlink a client from a shared GUID link                                           | True            | !uc                                             | Administrator  |
-| kick                | k     | kick a client by name                                                             | True            | !k \<player\> \<reason\>                        | Moderator      |
-| fastrestart         | fr    | fast restart current map                                                          | False           | !fr                                             | Moderator      |
-| setlevel            | sl    | set client to specified privilege level                                           | True            | !sl \<player\> \<level\>                        | Moderator      |
-| usage               | us    | get application memory usage                                                      | False           | !us                                             | Moderator      |
-| uptime              | up    | get current application running time                                              | False           | !up                                             | Moderator      |
-| flag                | fp    | flag a suspicious client and announce to admins on join                           | True            | !fp \<player\> \<reason\>                       | Moderator      |
-| unflag              | uf    | Remove flag for client                                                            | True            | !uf \<player\> \<reason\>                       | Moderator      |
-| mask                | hide  | hide your presence as a privileged client                                         | False           | !hide                                           | Moderator      |
-| baninfo             | bi    | get information about a ban for a client                                          | True            | !bi \<player\>                                  | Moderator      |
-| setpassword         | sp    | set your authentication password                                                  | False           | !sp \<password\>                                | Moderator      |
-| privatemessageadmin | pma   | Send a private message to all online privileged users                             | False           | !pma                                            | Moderator      |
-| runas               | ra    | Run a command as another client (impersonate)                                     | True            | !ra \<commands\>                                | Moderator      |
-| warn                | w     | warn client for infringing rules                                                  | True            | !w \<player\> \<reason\>                        | Trusted        |
-| warnclear           | wc    | remove all warnings for a client                                                  | True            | !wc \<player\>                                  | Trusted        |
-| requesttoken        | rt    | generate a login token for the webfront                                           | False           | !rt                                             | Trusted        |
-| rules               | r     | list server rules                                                                 | False           | !r                                              | User           |
-| getexternalip       | ip    | view your external IP address                                                     | False           | !ip                                             | User           |
-| ping                | pi    | get client's latency                                                              | False           | !pi \<optional player\>                         | User           |
-| setgravatar         | sg    | set gravatar for webfront profile                                                 | False           | !sg \<gravatar email\>                          | User           |
-| nextmap             | nm    | view next map in rotation                                                         | False           | !nm                                             | User           |
+Complete reference for all IW4MAdmin commands, organized by plugin and permission level.
 
-| Name            | Alias    | Description                                                    | Requires Target | Syntax                                                          | Required Level |
-|-----------------|----------|----------------------------------------------------------------|-----------------|-----------------------------------------------------------------|----------------|
-| addclienttag    | act      | Create a new client tag (descriptor)                           | False           | !act \<Client tag name\>                                        | Owner          |
-| listclienttags  | lct      | List all available client tags                                 | False           | !lct                                                            | Owner          |
-| removeclienttag | rct      | Remove a client tag (descriptor)                               | False           | !rct \<Client tag name\>                                        | Owner          |
-| setclienttag    | sct      | Set a tag for specified client                                 | True            | !sct \<Client tag name\>                                        | Owner          |
-| unsetclienttag  | uct      | Remove a tag from client                                       | True            | !uct \<Client tag name\>                                        | Owner          |
-| giveweapon      | gw       | gives specified weapon                                         | True            | !gw \<player\> \<weapon name\>                                  | SeniorAdmin    |
-| takeweapons     | tw       | take all weapons from specified player                         | True            | !tw \<player\>                                                  | SeniorAdmin    |
-| hide            | hi       | hide yourself ingame                                           | False           | !hi                                                             | SeniorAdmin    |
-| unhide          | unh      | unhide yourself ingame                                         | False           | !unh                                                            | SeniorAdmin    |
-| alert           | alr      | alert a player                                                 | True            | !alr \<player\> \<message\>                                     | SeniorAdmin    |
-| gotoplayer      | g2p      | teleport to a player                                           | True            | !g2p \<player\>                                                 | SeniorAdmin    |
-| goto            | g2       | teleport to a position                                         | False           | !g2 \<x\> \<y\> \<z\>                                           | SeniorAdmin    |
-| kill            | kpl      | kill a player                                                  | True            | !kpl \<player\>                                                 | SeniorAdmin    |
-| nightmode       | nitem    | sets server into nightmode                                     | False           | !nitem                                                          | SeniorAdmin    |
-| whitelistvpn    | wv       | whitelists a player's client id from VPN detection             | True            | !wv \<players\>                                                 | SeniorAdmin    |
-| bansubnet       | bs       | bans an IPv4 subnet                                            | False           | !bs \<subnet in IPv4 CIDR notation\>                            | SeniorAdmin    |
-| find            | f        | find client in database                                        | False           | !f \<player\>                                                   | Administrator  |
-| plugins         | p        | view all loaded plugins                                        | False           | !p                                                              | Administrator  |
-| mapandgametype  | mag      | Change map and gametype                                        | False           | !mag \<Map (eg mp_rust or ''Black Box'')\> \<Gametype (eg dm)\> | Administrator  |
-| switchteam      | st       | switches specified player to the opposite team                 | True            | !st \<player\>                                                  | Administrator  |
-| setspectator    | spec     | sets a player as spectator                                     | True            | !spec \<player\>                                                | Administrator  |
-| alias           | known    | get past aliases and ips of a client                           | True            | !known \<player\>                                               | Moderator      |
-| list            | l        | list active clients                                            | False           | !l                                                              | Moderator      |
-| reports         | reps     | get or clear recent reports                                    | False           | !reps \<optional clear\>                                        | Moderator      |
-| offlinemessage  | om       | Send a message to an offline player                            | True            | !om                                                             | Moderator      |
-| sayall          | sa       | Broadcast message to all clients on all servers                | False           | !sa \<message\>                                                 | Moderator      |
-| say             | s        | broadcast message to all clients                               | False           | !s \<message\>                                                  | Moderator      |
-| readmessage     | rm       | Retrieve messages that were sent to you while you were offline | False           | !rm                                                             | Flagged        |
-| help            | h        | list all available commands                                    | False           | !h \<optional commands\>                                        | User           |
-| admins          | a        | list currently connected privileged clients                    | False           | !a                                                              | User           |
-| privatemessage  | pm       | send message to other client                                   | True            | !pm \<player\> \<message\>                                      | User           |
-| report          | rep      | report a client for suspicious behavior                        | True            | !rep \<player\> \<reason\>                                      | User           |
-| whoami          | who      | give information about yourself                                | False           | !who                                                            | User           |
-| resetanticheat  | rsa      | Reset anticheat metrics for specified client                   | True            | !rsa                                                            | Owner          |
-| mostkills       | mk       | list players with the most kills                               | False           | !mk                                                             | User           |
-| mostplayed      | mp       | view the top 5 dedicated players on the server                 | False           | !mp                                                             | User           |
-| resetstats      | rs       | reset your stats to factory-new                                | False           | !rs                                                             | User           |
-| topstats        | ts       | view the top 5 players in this server                          | False           | !ts                                                             | User           |
-| stats           | xlrstats | view your stats                                                | False           | !xlrstats \<optional player\>                                   | User           |
-| login           | li       | login using password                                           | False           | !li \<password\>                                                | Trusted        |
-
-
-
-_These commands include all shipped plugin commands._
+---
 
 ## Player Identification
-All players are identified 5 separate ways   
-1. `npID/GUID/XUID` - The ID corresponding to the player's hardware or forum account   
-2. `IP` - The player's IP Address   
-3. `Client ID` - The internal reference to a player, generated by **IW4MAdmin**   
-4. `Name` - The visible player name as it appears in game   
-5. `Client Number` - The slot the client occupies on a server. (The number ranges between 0 and the max number of clients allowed on the server)
 
-For most commands players are identified by their `Name`  
-However, if they are currently offline, or their name contains un-typable characters, their `Client ID` must be used   
+Players can be identified in 5 ways:
 
-The `Client ID` is specified by prefixing a player's [reference number](https://i.imgur.com/kx1gxrt.png) with `@`.  
-For example, `@123` would reference the player with a `Client ID` of 123.  
+| Method | Description | Example |
+|--------|-------------|---------|
+| **Name** | Visible player name in-game | `Player1` |
+| **Client ID** | Internal ID (prefix with `@`) | `@123` |
+| **Client Number** | Server slot (0 to max players) | `3` |
+| **IP Address** | Player's IP | `192.168.1.1` |
+| **GUID/XUID** | Hardware or platform ID | — |
 
-**All commands that require a `target` look at the `first argument` for a form of player identification**
+**Most commands use the player's name.** If the player is offline or has special characters in their name, use their Client ID with the `@` prefix (e.g., `@123`).
 
-## Additional Command Examples
-`setlevel`
-- _shortcut_ - `sl`
-- _Parameter 1_ - Player to modify level of
-- _Parameter 2_ - Level to set the player to ```[ User, Trusted, Moderator, Administrator, SeniorAdmin, Owner ]```
-- _Example_ - `!setlevel Player1 SeniorAdmin`, `!sl @123 Moderator`
-- **NOTE** - An `owner` cannot set another player's level to `owner` unless the configuration option is enabled during setup
+---
 
-`ban`
-- _Shortcut_ - `b`
-- _Parameter 1_ - Player to ban
-- _Parameter 2_ - Reason for ban
-- _Example_ - `!ban Player1 caught cheating`, `!b @123 GUID Spoofing`
+## Native Commands
 
-`tempban`
-- _Shortcut_ - `tb`
-- _Parameter 1_ - Player to ban
-- _Parameter 2_ - Ban length (minutes|hours|days|weeks|years)
-- _Parameter 3_ - Reason for ban
-- _Example_ - `!tempban Player1 3w racism`, `!tb @123 8h Abusive behaivor`
+### Owner
 
-`reports`  
-- _Shortcut_ - `reps`
-- _Optional Parameter 1_ - `clear` (erases reports for current server)
+| Command | Alias | Description | Syntax |
+|---------|-------|-------------|--------|
+| quit | `q` | Quit IW4MAdmin | `!q` |
+| restart | `res` | Restart IW4MAdmin | `!res` |
+| rcon | `rcon` | Send RCON command to server | `!rcon <command>` |
+| prune | `pa` | Demote inactive trusted clients (default: 30 days) | `!pa [days]` |
+| loglevel | `ll` | Set minimum logging level | `!ll <level> [override] [isDev]` |
+| addclienttag | `act` | Create a new client tag | `!act <tag name>` |
+| listclienttags | `lct` | List all client tags | `!lct` |
+| removeclienttag | `rct` | Remove a client tag | `!rct <tag name>` |
+| setclienttag | `sct` | Assign a tag to a client | `!sct <player> <tag>` |
+| unsetclienttag | `uct` | Remove a tag from a client | `!uct <player>` |
 
-## Rules shortcut
-You can use `rule` shortcuts to provide a reason for administering a penalty (warn, kick, tempban, ban)  
-### Example usage
-#### Global Rules
- - No camping
- - Respect other players 
- 
-#### Server Rules  
- - Don't team kill
- - Stay out of spawns
+### Senior Administrator
 
-`!kick client rule1` => Client kicked for "No camping"  
-`!ban client serverrule2` => Client banned for "Stay out of spawns"
+| Command | Alias | Description | Syntax |
+|---------|-------|-------------|--------|
+| ban | `b` | Permanently ban a client | `!b <player> <reason>` |
+| unban | `ub` | Unban a client by ID | `!ub <client id> <reason>` |
+
+### Administrator
+
+| Command | Alias | Description | Syntax |
+|---------|-------|-------------|--------|
+| tempban | `tb` | Temporarily ban a client | `!tb <player> <duration> <reason>` |
+| maprotate | `mr` | Cycle to next map in rotation | `!mr` |
+| map | `m` | Change to specified map | `!m <map>` |
+| mapandgametype | `mag` | Change map and gametype | `!mag <map> <gametype>` |
+| unlinkclient | `uc` | Unlink client from shared GUID | `!uc <player>` |
+| clearallreports | `car` | Clear reports for all servers | `!car` |
+| find | `f` | Find client in database | `!f <player>` |
+| plugins | `p` | View all loaded plugins | `!p` |
+
+### Moderator
+
+| Command | Alias | Description | Syntax |
+|---------|-------|-------------|--------|
+| kick | `k` | Kick a client | `!k <player> <reason>` |
+| fastrestart | `fr` | Fast restart current map | `!fr` |
+| setlevel | `sl` | Set client privilege level | `!sl <player> <level>` |
+| flag | `fp` | Flag a suspicious client | `!fp <player> <reason>` |
+| unflag | `uf` | Remove flag from client | `!uf <player> <reason>` |
+| mask | `ma` | Hide your privileged status | `!ma` |
+| baninfo | `bi` | Get ban information for client | `!bi <player>` |
+| setpassword | `sp` | Set your authentication password | `!sp <password>` |
+| privatemessageadmin | `pma` | Message all online admins | `!pma <message>` |
+| runas | `ra` | Run command as another client | `!ra <player> <command>` |
+| addnote | `an` | Add note to client | `!an <player> [note]` |
+| alias | `known` | Get past aliases and IPs | `!known <player>` |
+| list | `l` | List active clients | `!l` |
+| reports | `reps` | Get or clear recent reports | `!reps [clear]` |
+| offlinemessage | `om` | Send message to offline player | `!om <player> <message>` |
+| sayall | `sa` | Broadcast to all servers | `!sa <message>` |
+| say | `s` | Broadcast to current server | `!s <message>` |
+| usage | `us` | Get application memory usage | `!us` |
+| uptime | `up` | Get application uptime | `!up` |
+
+### Trusted
+
+| Command | Alias | Description | Syntax |
+|---------|-------|-------------|--------|
+| warn | `w` | Warn client for rule infraction | `!w <player> <reason>` |
+| warnclear | `wc` | Remove all warnings from client | `!wc <player>` |
+| requesttoken | `rt` | Generate webfront login token | `!rt` |
+| login | `li` | Login using password | `!li <password>` |
+
+### User
+
+| Command | Alias | Description | Syntax |
+|---------|-------|-------------|--------|
+| rules | `r` | List server rules | `!r` |
+| getexternalip | `ip` | View your external IP | `!ip` |
+| ping | `pi` | Get client latency | `!pi [player]` |
+| setgravatar | `sg` | Set webfront profile avatar | `!sg <email>` |
+| nextmap | `nm` | View next map in rotation | `!nm` |
+| help | `h` | List available commands | `!h [command]` |
+| admins | `a` | List connected admins | `!a` |
+| privatemessage | `pm` | Send private message | `!pm <player> <message>` |
+| readmessage | `rm` | Read offline messages | `!rm` |
+| report | `rep` | Report suspicious behavior | `!rep <player> <reason>` |
+| whoami | `who` | View your own information | `!who` |
+
+---
+
+## Simple Stats Plugin
+
+| Command | Alias | Description | Syntax | Level |
+|---------|-------|-------------|--------|-------|
+| resetanticheat | `rsa` | Reset anticheat metrics | `!rsa <player>` | Owner |
+| mostkills | `mk` | List players with most kills | `!mk` | User |
+| mostplayed | `mp` | View top 5 dedicated players | `!mp` | User |
+| resetstats | `rs` | Reset your stats | `!rs` | User |
+| topstats | `ts` | View top 5 players on server | `!ts` | User |
+| stats | `xlrstats` | View player stats | `!xlrstats [player]` | User |
+
+---
+
+## Script Plugin
+
+Game-specific commands (IW4, IW5, T5, T6 where noted).
+
+### Senior Administrator
+
+| Command | Alias | Description | Syntax | Games |
+|---------|-------|-------------|--------|-------|
+| bansubnet | `bs` | Ban an IPv4 subnet | `!bs <CIDR>` | All |
+| unbansubnet | `ubs` | Unban an IPv4 subnet | `!ubs <CIDR>` | All |
+| whitelistvpn | `wv` | Whitelist client from VPN detection | `!wv <player>` | All |
+| disallowvpn | `dv` | Disallow VPN for client | `!dv <player>` | All |
+| giveweapon | `gw` | Give weapon to player | `!gw <player> <weapon>` | IW4/IW5/T5/T6 |
+| takeweapons | `tw` | Remove all weapons from player | `!tw <player>` | IW4/IW5/T5/T6 |
+| noclip | `nc` | Enable noclip on yourself | `!nc` | IW4/IW5 |
+| hide | `hi` | Hide yourself in-game | `!hi` | IW4/IW5/T5/T6 |
+| alert | `alr` | Alert a player with message | `!alr <player> <message>` | IW4/IW5/T5/T6 |
+| gotoplayer | `g2p` | Teleport to a player | `!g2p <player>` | IW4/IW5/T5/T6 |
+| playertome | `p2m` | Teleport player to you | `!p2m <player>` | IW4/IW5/T5/T6 |
+| goto | `g2` | Teleport to coordinates | `!g2 <x> <y> <z>` | IW4/IW5/T5/T6 |
+| kill | `kpl` | Kill a player | `!kpl <player>` | IW4/IW5/T5/T6 |
+
+### Administrator
+
+| Command | Alias | Description | Syntax | Games |
+|---------|-------|-------------|--------|-------|
+| switchteam | `st` | Switch player to opposite team | `!st <player>` | IW4/IW5/T5/T6 |
+| lockcontrols | `lc` | Lock player's controls | `!lc <player>` | IW4/IW5/T5/T6 |
+| setspectator | `spec` | Set player as spectator | `!spec <player>` | IW4/IW5/T5/T6 |
+
+---
+
+## Mute Plugin
+
+| Command | Alias | Description | Syntax | Level |
+|---------|-------|-------------|--------|-------|
+| mute | `mu` | Mute a player | `!mu <player> <reason>` | Moderator |
+| tempmute | `tm` | Temporarily mute a player | `!tm <player> <duration> <reason>` | Moderator |
+| unmute | `um` | Unmute a player | `!um <player> <reason>` | Moderator |
+| muteinfo | `mi` | Get mute information | `!mi <player>` | Moderator |
+
+
+## Duration Format
+
+For time-based commands (`tempban`, `tempmute`), use:
+
+| Unit | Suffix | Example |
+|------|--------|---------|
+| Minutes | `m` | `30m` |
+| Hours | `h` | `2h` |
+| Days | `d` | `7d` |
+| Weeks | `w` | `2w` |
+| Years | `y` | `1y` |
+
+**Example:** `!tb Player1 3d Repeated rule violations`
+
+---
+
+## Permission Levels
+
+From lowest to highest:
+
+1. **User** — Default level, basic commands
+2. **Flagged** — Flagged for suspicious activity
+3. **Trusted** — Verified trusted players
+4. **Moderator** — Can kick, warn, flag players
+5. **Administrator** — Can tempban, change maps
+6. **Senior Administrator** — Can permanently ban
+7. **Owner** — Full access to all commands
+
+---
+
+## Rules Shortcuts
+
+Use rule shortcuts as reasons for penalties. Rules are numbered starting at 1.
+
+**Global rules:** `rule1`, `rule2`, etc.  
+**Server rules:** `serverrule1`, `serverrule2`, etc.
+
+### Example
+
+If your rules are:
+1. No camping
+2. Respect other players
+
+Then: `!kick Player1 rule1` → Kicks for "No camping"
+
+---
+
+## Command Examples
+
+### setlevel
+```
+!setlevel Player1 Moderator
+!sl @123 Administrator
+```
+> **Note:** Owners cannot promote to Owner unless enabled in configuration.
+
+### ban
+```
+!ban Player1 Cheating
+!b @123 GUID Spoofing
+```
+
+### tempban
+```
+!tempban Player1 3d Racism
+!tb @123 8h Abusive behavior
+```
+
+### reports
+```
+!reps           # View reports
+!reps clear     # Clear reports
+```
