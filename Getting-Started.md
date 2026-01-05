@@ -9,9 +9,9 @@ See the [FAQ](https://github.com/RaidMax/IW4M-Admin/wiki/FAQ) for walkthrough vi
 
 ## Prerequisites
 
-| **.NET 8.0.x ASP.NET Hosting Bundle** |
+| **.NET 10.0.x ASP.NET Hosting Bundle** |
 |-|
-| [Direct Download (Windows)](https://dotnet.microsoft.com/en-us/download/dotnet/thank-you/runtime-aspnetcore-8.0.6-windows-hosting-bundle-installer) |
+| [Direct Download (Windows)](https://dotnet.microsoft.com/en-us/download/dotnet/thank-you/runtime-aspnetcore-10.0.1-windows-hosting-bundle-installer) |
 | [Package Installation Instructions (Linux)](https://learn.microsoft.com/en-us/dotnet/core/install/linux?WT.mc_id=dotnet-35129-website) |
 
 |:information_source:  Hosting bundle is required for Windows installs |
