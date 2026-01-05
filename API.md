@@ -1,6 +1,6 @@
 # WebfrontCore API Documentation
 
-Complete reference documentation for all WebfrontCore REST API endpoints, including authorization policies, request parameters, and response objects.
+Complete reference for all WebfrontCore REST API endpoints.
 
 ---
 
@@ -19,21 +19,19 @@ Complete reference documentation for all WebfrontCore REST API endpoints, includ
   - [PenaltyController](#penaltycontroller)
   - [ServerController](#servercontroller)
   - [StatsController](#statscontroller)
-  - [AccountController](#accountcontroller)
 - [Common Objects](#common-objects)
 - [Sensitive Data Filtering](#sensitive-data-filtering)
+- [Error Responses](#error-responses)
 
 ---
 
 ## Authentication
 
-The API uses cookie-based authentication with ASP.NET Core Identity. To authenticate:
+Cookie-based authentication using ASP.NET Core Identity.
 
-1. **Login** via `POST /api/client/{clientId}/login` with password in request body
-2. **Session cookie** is returned and must be included in subsequent requests
-3. **Logout** via `POST /logout`
-
-Alternative authentication via form-based login at `/Account/Login`.
+1. **Login:** `POST /api/client/{clientId}/login` with password in body
+2. **Session cookie** returned and required for authenticated requests
+3. **Logout:** `POST /logout`
 
 ---
 
@@ -46,111 +44,74 @@ Alternative authentication via form-based login at `/Account/Login`.
 | `Permissions.PrivilegedClientsPage.Read` | View privileged clients list |
 | `Permissions.ConsolePage.Read` | Execute console commands |
 | `Permissions.Penalty.Read` | View penalties |
-| `Owner` role | Full configuration management access |
+| `Owner` role | Full configuration access |
 
 ---
 
 ## Controllers
 
----
-
 ### AdminController
 
 **Base Route:** `api/admin`  
-**Controller Authorization:** `[Authorize]` (authenticated users required)
+**Authorization:** `[Authorize]` (all endpoints require authentication)
+
+---
 
 #### GET `/api/admin/audit`
 
-Retrieves paginated audit log entries.
+Retrieve paginated audit log entries.
 
-| Parameter | Type | Location | Required | Description |
-|-----------|------|----------|----------|-------------|
-| `offset` | `int` | Query | No | Number of items to skip (default: 0) |
-| `count` | `int` | Query | No | Number of items to return (default: 50) |
-| `filter` | `string` | Query | No | Filter query string |
-| `direction` | `SortDirection` | Query | No | Sort direction: `Ascending` or `Descending` |
-| `sortColumn` | `string` | Query | No | Column to sort by |
-| `before` | `DateTime?` | Query | No | Filter entries before this date |
-| `after` | `DateTime?` | Query | No | Filter entries after this date |
+| Parameter | Type | Location | Description |
+|-----------|------|----------|-------------|
+| `offset` | `int` | Query | Items to skip (default: 0) |
+| `count` | `int` | Query | Items to return (default: 50) |
+| `searchQuery` | `string` | Query | Filter query |
+| `actionTypes` | `ChangeType[]` | Query | Filter by action types |
+| `originId` | `int?` | Query | Filter by admin ID |
+| `targetId` | `int?` | Query | Filter by target ID |
+| `before` | `DateTime?` | Query | Filter before date |
+| `after` | `DateTime?` | Query | Filter after date |
 
 **Authorization:** `Permissions.AuditPage.Read`
 
 **Response:** `IList<AuditInfo>`
 
-```json
-[
-  {
-    "originName": "string",
-    "originId": 0,
-    "targetName": "string",
-    "targetId": 0,
-    "when": "2024-01-01T00:00:00Z",
-    "action": "string",
-    "data": "string",
-    "oldValue": "string",
-    "newValue": "string"
-  }
-]
-```
-
 ---
 
 #### GET `/api/admin/bans`
 
-Retrieves paginated ban information.
+Retrieve paginated ban information.
 
-| Parameter | Type | Location | Required | Description |
-|-----------|------|----------|----------|-------------|
-| `offset` | `int` | Query | No | Number of items to skip |
-| `count` | `int` | Query | No | Number of items to return |
-| `clientName` | `string` | Query | No | Filter by client name |
-| `clientGuid` | `string` | Query | No | Filter by client GUID |
-| `clientId` | `int?` | Query | No | Filter by client ID |
-| `clientIP` | `string` | Query | No | Filter by client IP |
+| Parameter | Type | Location | Description |
+|-----------|------|----------|-------------|
+| `offset` | `int` | Query | Items to skip |
+| `count` | `int` | Query | Items to return |
+| `clientName` | `string` | Query | Filter by name |
+| `clientGuid` | `string` | Query | Filter by GUID |
+| `clientId` | `int?` | Query | Filter by client ID |
+| `clientIP` | `string` | Query | Filter by IP |
 
 **Authorization:** `Permissions.BanManagementPage.Read`
 
 **Response:** `ResourceQueryHelperResult<BanInfo>`
 
-```json
-{
-  "totalResultCount": 100,
-  "retrievedResultCount": 10,
-  "results": [
-    {
-      "clientName": "string",
-      "clientId": 0,
-      "ipAddress": 0,
-      "networkId": 0,
-      "game": "IW4",
-      "attachedPenalty": { /* PenaltyInfo */ },
-      "associatedPenalties": [ /* PenaltyInfo[] */ ]
-    }
-  ]
-}
-```
-
 ---
 
 #### GET `/api/admin/alerts`
 
-Retrieves all active alerts.
-
-**Authorization:** Authenticated
+Retrieve all active alerts.
 
 **Response:** `IEnumerable<AlertState>`
 
 ---
 
-#### POST `/api/admin/alerts/{id}/dismiss`
+#### POST `/api/admin/alerts/{id:guid}/dismiss`
 
-Dismisses a specific alert.
+Dismiss a specific alert.
 
-| Parameter | Type | Location | Required | Description |
-|-----------|------|----------|----------|-------------|
-| `id` | `Guid` | Route | Yes | Alert ID to dismiss |
-
-**Authorization:** Authenticated
+| Parameter | Type | Location | Description |
+|-----------|------|----------|-------------|
+| `id` | `Guid` | Route | Alert ID |
 
 **Response:** `200 OK`
 
@@ -158,9 +119,7 @@ Dismisses a specific alert.
 
 #### POST `/api/admin/alerts/dismiss/all`
 
-Dismisses all alerts.
-
-**Authorization:** Authenticated
+Dismiss all alerts.
 
 **Response:** `200 OK`
 
@@ -168,85 +127,46 @@ Dismisses all alerts.
 
 #### GET `/api/admin/reports`
 
-Retrieves all server reports.
-
-**Authorization:** Authenticated
+Retrieve all server reports.
 
 **Response:** `IEnumerable<ServerReportsInfo>`
-
-```json
-[
-  {
-    "id": 0,
-    "name": "Server Name",
-    "reports": [
-      {
-        "target": { "name": "string", "clientId": 0 },
-        "origin": { "name": "string", "clientId": 0 },
-        "reason": "string",
-        "reportedOn": "2024-01-01T00:00:00Z"
-      }
-    ]
-  }
-]
-```
 
 ---
 
 ### ClientController
 
-**Base Route:** `api/client`  
-**Controller Authorization:** None (per-endpoint)
+**Base Route:** `api/client`
+
+---
 
 #### GET `/api/client/search`
 
-Searches for clients based on various criteria.
+Search for clients.
 
-| Parameter | Type | Location | Required | Description |
-|-----------|------|----------|----------|-------------|
-| `clientName` | `string` | Query | No | Client name to search |
-| `isExactClientName` | `bool` | Query | No | Exact name match |
-| `clientIp` | `string` | Query | No | Client IP address |
-| `isExactClientIp` | `bool` | Query | No | Exact IP match |
-| `clientGuid` | `string` | Query | No | Client GUID/NetworkId |
-| `clientLevel` | `Permission` | Query | No | Filter by permission level |
-| `gameName` | `Game` | Query | No | Filter by game |
-| `clientConnected` | `DateTime?` | Query | No | Filter by connection date |
-| `direction` | `SortDirection` | Query | No | Sort direction |
-| `sortColumn` | `string` | Query | No | Column to sort by |
-| `offset` | `int` | Query | No | Number of items to skip |
-| `count` | `int` | Query | No | Number of items to return |
+| Parameter | Type | Location | Description |
+|-----------|------|----------|-------------|
+| `clientName` | `string` | Query | Name to search |
+| `isExactClientName` | `bool` | Query | Exact match |
+| `clientIp` | `string` | Query | IP address |
+| `isExactClientIp` | `bool` | Query | Exact IP match |
+| `clientGuid` | `string` | Query | GUID/NetworkId |
+| `clientLevel` | `Permission` | Query | Permission level |
+| `gameName` | `Game` | Query | Game filter |
+| `clientConnected` | `DateTime?` | Query | Connection date |
+| `direction` | `SortDirection` | Query | Sort direction |
+| `sortColumn` | `string` | Query | Sort column |
+| `offset` | `int` | Query | Items to skip |
+| `count` | `int` | Query | Items to return |
 
-**Authorization:** None
+> **Note:** At least one search criteria required.
 
 **Response:** `IEnumerable<ClientResourceResponse>`
-
-```json
-[
-  {
-    "clientId": 0,
-    "aliasId": 0,
-    "linkId": 0,
-    "currentClientName": "string",
-    "matchedClientName": "string",
-    "currentClientIp": 0,
-    "matchedClientIp": 0,
-    "clientCountryCode": "US",
-    "clientCountryDisplayName": "United States",
-    "clientLevel": "User",
-    "clientLevelValue": 0,
-    "lastConnection": "2024-01-01T00:00:00Z",
-    "firstConnection": "2024-01-01T00:00:00Z",
-    "game": "IW4"
-  }
-]
-```
 
 ---
 
 #### GET `/api/client/privileged`
 
-Retrieves all privileged clients grouped by permission level.
+Retrieve privileged clients grouped by level.
 
 **Authorization:** `Permissions.PrivilegedClientsPage.Read`
 
@@ -254,113 +174,68 @@ Retrieves all privileged clients grouped by permission level.
 
 ---
 
-#### GET `/api/client/{clientId}`
+#### GET `/api/client/{clientId:int}`
 
-Retrieves basic client information.
+Retrieve basic client information.
 
-| Parameter | Type | Location | Required | Description |
-|-----------|------|----------|----------|-------------|
-| `clientId` | `int` | Route | Yes | Client ID |
-
-**Authorization:** None
+| Parameter | Type | Location | Description |
+|-----------|------|----------|-------------|
+| `clientId` | `int` | Route | Client ID |
 
 **Response:** `ClientInfoResult`
 
 ---
 
-#### GET `/api/client/{clientId}/profile`
+#### GET `/api/client/{clientId:int}/profile`
 
-Retrieves detailed client profile information.
+Retrieve detailed client profile.
 
-| Parameter | Type | Location | Required | Description |
-|-----------|------|----------|----------|-------------|
-| `clientId` | `int` | Route | Yes | Client ID |
-| `metaFilterType` | `MetaType?` | Query | No | Filter meta by type |
-
-**Authorization:** None
+| Parameter | Type | Location | Description |
+|-----------|------|----------|-------------|
+| `clientId` | `int` | Route | Client ID |
+| `metaFilterType` | `MetaType?` | Query | Filter meta type |
 
 **Response:** `PlayerInfo`
 
-```json
-{
-  "name": "string",
-  "game": "IW4",
-  "clientId": 0,
-  "level": "User",
-  "tag": "string",
-  "levelInt": 0,
-  "ipAddress": "string",
-  "networkId": 0,
-  "aliases": [ /* ProfileMetaEntry[] */ ],
-  "ips": [ /* ProfileMetaEntry[] */ ],
-  "hasActivePenalty": false,
-  "activePenaltyType": "string",
-  "authenticated": false,
-  "meta": [ /* InformationResponse[] */ ],
-  "online": false,
-  "timeOnline": "string",
-  "lastConnection": "2024-01-01T00:00:00Z",
-  "linkedAccounts": {},
-  "zScore": 0.0,
-  "connectProtocolUrl": "string",
-  "currentServerName": "string",
-  "geoLocationInfo": { /* GeoLocationInfo */ },
-  "noteMeta": { /* ClientNoteMetaResponse */ },
-  "interactions": [ /* InteractionInfo[] */ ],
-  "score": 0,
-  "kills": 0,
-  "deaths": 0,
-  "ping": 0
-}
-```
-
 ---
 
-#### GET `/api/client/{clientId}/meta`
+#### GET `/api/client/{clientId:int}/meta`
 
-Retrieves paginated client metadata.
+Retrieve paginated client metadata.
 
-| Parameter | Type | Location | Required | Description |
-|-----------|------|----------|----------|-------------|
-| `clientId` | `int` | Route | Yes | Client ID |
-| `count` | `int` | Query | Yes | Number of items |
-| `offset` | `int` | Query | Yes | Items to skip |
-| `startAt` | `long?` | Query | No | Unix timestamp to start from |
-| `metaType` | `MetaType?` | Query | No | Filter by meta type |
-
-**Authorization:** None
+| Parameter | Type | Location | Description |
+|-----------|------|----------|-------------|
+| `clientId` | `int` | Route | Client ID |
+| `count` | `int` | Query | Items to return |
+| `offset` | `int` | Query | Items to skip |
+| `startAt` | `long?` | Query | Unix timestamp start |
+| `metaType` | `MetaType?` | Query | Filter type |
 
 **Response:** `IEnumerable<BaseMetaResponse>`
 
 ---
 
-#### POST `/api/client/{clientId}/login`
+#### POST `/api/client/{clientId:int}/login`
 
-Authenticates a client.
+Authenticate a client.
 
-| Parameter | Type | Location | Required | Description |
-|-----------|------|----------|----------|-------------|
-| `clientId` | `int` | Route | Yes | Client ID |
-| `password` | `string` | Body | Yes | Password or token |
+| Parameter | Type | Location | Description |
+|-----------|------|----------|-------------|
+| `clientId` | `int` | Route | Client ID |
+| `password` | `string` | Body | Password or token |
 
 **Request Body:**
 ```json
-{
-  "password": "string"
-}
+{ "password": "string" }
 ```
 
-**Authorization:** None
-
-**Response:** `200 OK` on success, `401 Unauthorized` on failure
+**Response:** `200 OK` or `401 Unauthorized`
 
 ---
 
 #### POST `/logout`
 
-Logs out the current authenticated user.
-
-**Authorization:** None
+Logout current user.
 
 **Response:** `200 OK`
 
@@ -369,13 +244,13 @@ Logs out the current authenticated user.
 ### ConfigurationController
 
 **Base Route:** `api/configuration`  
-**Controller Authorization:** `[Authorize(Roles = "Owner")]`
+**Authorization:** `[Authorize(Roles = "Owner")]`
+
+---
 
 #### GET `/api/configuration/files`
 
-Retrieves list of configuration files.
-
-**Authorization:** Owner role
+List configuration files.
 
 **Response:** `IEnumerable<ConfigurationFileInfo>`
 
@@ -383,23 +258,18 @@ Retrieves list of configuration files.
 
 #### POST `/api/configuration/files/{fileName}`
 
-Saves a configuration file.
+Save a configuration file.
 
-| Parameter | Type | Location | Required | Description |
-|-----------|------|----------|----------|-------------|
-| `fileName` | `string` | Route | Yes | Configuration file name |
+| Parameter | Type | Location | Description |
+|-----------|------|----------|-------------|
+| `fileName` | `string` | Route | File name |
 
 **Request Body:**
 ```json
-{
-  "fileName": "string",
-  "fileContent": "string"
-}
+{ "fileName": "string", "fileContent": "string" }
 ```
 
-**Authorization:** Owner role
-
-**Response:** `204 No Content` on success
+**Response:** `204 No Content`
 
 ---
 
@@ -407,87 +277,48 @@ Saves a configuration file.
 
 **Base Route:** `api/console`
 
+---
+
 #### POST `/api/console/execute`
 
-Executes a console command on a server.
-
-**Request Body:**
-```json
-{
-  "serverId": "string",
-  "command": "string"
-}
-```
+Execute a console command.
 
 **Authorization:** `Permissions.ConsolePage.Read`
 
-**Response:** `IEnumerable<CommandResponseInfo>`
-
+**Request Body:**
 ```json
-[
-  {
-    "response": "string",
-    "clientId": 0
-  }
-]
+{ "serverId": "string", "command": "string" }
 ```
+
+**Response:** `IEnumerable<CommandResponseInfo>`
 
 ---
 
 ### InformationController
 
-**Base Route:** `api/information`  
-**Controller Authorization:** None
+**Base Route:** `api/information`
+
+---
 
 #### GET `/api/information/about`
 
-Retrieves community information and rules.
+Retrieve community information and rules.
 
 **Response:** `AboutInfo`
-
-```json
-{
-  "communityInformation": { /* CommunityInformationConfiguration */ },
-  "globalRules": ["string"],
-  "serverRules": [
-    {
-      "serverName": "string",
-      "rules": ["string"]
-    }
-  ]
-}
-```
 
 ---
 
 #### GET `/api/information/help`
 
-Retrieves available commands grouped by category.
+Retrieve available commands.
 
 **Response:** `List<CommandGroupInfo>`
-
-```json
-[
-  {
-    "name": "Category Name",
-    "commands": [
-      {
-        "name": "string",
-        "alias": "string",
-        "description": "string",
-        "minimumPermission": "User",
-        "syntax": "!command <param>"
-      }
-    ]
-  }
-]
-```
 
 ---
 
 #### GET `/api/information/stats`
 
-Retrieves system statistics.
+Retrieve system statistics.
 
 **Response:** `SystemInfo`
 
@@ -496,16 +327,8 @@ Retrieves system statistics.
   "totalConnectedClients": 0,
   "totalClientSlots": 0,
   "totalTrackedClients": 0,
-  "totalRecentClients": {
-    "value": 0,
-    "time": "2024-01-01T00:00:00Z",
-    "startAt": "2024-01-01T00:00:00Z",
-    "endAt": "2024-01-01T00:00:00Z"
-  },
-  "maxConcurrentClients": {
-    "value": 0,
-    "time": "2024-01-01T00:00:00Z"
-  },
+  "totalRecentClients": { "value": 0, "time": "...", "startAt": "...", "endAt": "..." },
+  "maxConcurrentClients": { "value": 0, "time": "..." },
   "uptime": "00:00:00"
 }
 ```
@@ -516,27 +339,18 @@ Retrieves system statistics.
 
 **Base Route:** `api/interaction`
 
+---
+
 #### GET `/api/interaction/{interactionName}`
 
-Renders a dynamic interaction.
+Render a dynamic interaction.
 
-| Parameter | Type | Location | Required | Description |
-|-----------|------|----------|----------|-------------|
-| `interactionName` | `string` | Route | Yes | Interaction identifier |
-| `*` | `string` | Query | No | Dynamic meta parameters |
+| Parameter | Type | Location | Description |
+|-----------|------|----------|-------------|
+| `interactionName` | `string` | Route | Interaction ID |
+| `*` | `string` | Query | Dynamic meta params |
 
-**Authorization:** None (interaction-specific authorization may apply)
-
-**Response:** `InteractionResponse`
-
-```json
-{
-  "title": "string",
-  "content": "string",
-  "interactionType": "string",
-  "displayMeta": "string"
-}
-```
+**Response:** `InteractionResponse` or `401 Unauthorized` or `404 Not Found`
 
 ---
 
@@ -544,9 +358,11 @@ Renders a dynamic interaction.
 
 **Base Route:** `api/navigation`
 
+---
+
 #### GET `/api/navigation`
 
-Retrieves navigation menu data.
+Retrieve navigation menu data.
 
 **Response:** `NavigationInfo`
 
@@ -556,78 +372,44 @@ Retrieves navigation menu data.
 
 **Base Route:** `api/penalty`
 
+---
+
 #### GET `/api/penalty`
 
-Retrieves paginated penalties.
+Retrieve paginated penalties.
 
-| Parameter | Type | Location | Required | Description |
-|-----------|------|----------|----------|-------------|
-| `offset` | `int` | Query | No | Items to skip (default: 0) |
-| `count` | `int` | Query | No | Items to return (default: 30) |
-| `showOnly` | `PenaltyType` | Query | No | Filter by penalty type (default: Any) |
-| `ignoreAutomated` | `bool` | Query | No | Exclude automated penalties (default: true) |
+| Parameter | Type | Location | Default | Description |
+|-----------|------|----------|---------|-------------|
+| `offset` | `int` | Query | 0 | Items to skip |
+| `count` | `int` | Query | 30 | Items to return |
+| `showOnly` | `PenaltyType` | Query | Any | Filter type |
+| `ignoreAutomated` | `bool` | Query | true | Exclude automated |
 
 **Authorization:** `Permissions.Penalty.Read`
 
-**Penalty Types:**
-- `Any`
-- `Report`
-- `Warning`
-- `Flag`
-- `Kick`
-- `TempBan`
-- `Ban`
-- `Unban`
+**Penalty Types:** `Any`, `Report`, `Warning`, `Flag`, `Kick`, `TempBan`, `Ban`, `Unban`
 
 **Response:** `IList<PenaltyInfo>`
 
-```json
-[
-  {
-    "offenderInfo": {
-      "clientName": "string",
-      "clientId": 0,
-      "ipAddress": 0,
-      "networkId": 0
-    },
-    "punisherInfo": {
-      "clientName": "string",
-      "clientId": 0,
-      "ipAddress": 0,
-      "networkId": 0
-    },
-    "offense": "string",
-    "dateTime": "2024-01-01T00:00:00Z",
-    "timeStamp": 1704067200
-  }
-]
-```
-
 ---
 
-#### POST `/api/penalty/unban/{targetId}`
+#### POST `/api/penalty/unban/{targetId:int}`
 
-Unbans a client.
+Unban a client.
 
-| Parameter | Type | Location | Required | Description |
-|-----------|------|----------|----------|-------------|
-| `targetId` | `int` | Route | Yes | Client ID to unban |
-
-**Request Body:**
-```json
-{
-  "reason": "string"
-}
-```
+| Parameter | Type | Location | Description |
+|-----------|------|----------|-------------|
+| `targetId` | `int` | Route | Client ID |
+| `reason` | `string` | Body | Unban reason |
 
 **Authorization:** Authenticated
 
-**Response:**
+**Request Body:**
 ```json
-{
-  "message": "string"
-}
+{ "reason": "string" }
 ```
+
+**Response:** `{ "message": "string" }`
 
 ---
 
@@ -635,101 +417,51 @@ Unbans a client.
 
 **Base Route:** `api/server`
 
+---
+
 #### GET `/api/server`
 
-Retrieves all servers.
+Retrieve all servers.
 
-| Parameter | Type | Location | Required | Description |
-|-----------|------|----------|----------|-------------|
-| `game` | `Game?` | Query | No | Filter by game type |
+| Parameter | Type | Location | Description |
+|-----------|------|----------|-------------|
+| `game` | `Game?` | Query | Filter by game |
 
 **Response:** `IEnumerable<ServerInfo>`
-
-```json
-[
-  {
-    "name": "string",
-    "port": 0,
-    "map": "string",
-    "gameType": "string",
-    "clientCount": 0,
-    "maxClients": 0,
-    "privateClientSlots": 0,
-    "chatHistory": [ /* ChatInfo[] */ ],
-    "players": [ /* PlayerInfo[] */ ],
-    "reports": [ /* Report[] */ ],
-    "clientHistory": { /* ClientHistoryInfo */ },
-    "id": "string",
-    "online": true,
-    "connectProtocolUrl": "string",
-    "ipAddress": "string",
-    "externalIPAddress": "string",
-    "isPasswordProtected": false,
-    "resolvedExternalIPAddress": "string",
-    "endpoint": "127.0.0.1:28960",
-    "game": "IW4"
-  }
-]
-```
 
 ---
 
 #### GET `/api/server/{id}`
 
-Retrieves a specific server.
+Retrieve a specific server.
 
-| Parameter | Type | Location | Required | Description |
-|-----------|------|----------|----------|-------------|
-| `id` | `string` | Route | Yes | Server ID |
+| Parameter | Type | Location | Description |
+|-----------|------|----------|-------------|
+| `id` | `string` | Route | Server ID |
 
-**Response:** `ServerInfo`
+**Response:** `ServerInfo` or `404 Not Found`
 
 ---
 
 #### GET `/api/server/{id}/scoreboard`
 
-Retrieves server scoreboard.
+Retrieve server scoreboard.
 
-| Parameter | Type | Location | Required | Description |
-|-----------|------|----------|----------|-------------|
-| `id` | `string` | Route | Yes | Server ID |
+| Parameter | Type | Location | Description |
+|-----------|------|----------|-------------|
+| `id` | `string` | Route | Server ID |
 
 **Response:** `ScoreboardInfo`
-
-```json
-{
-  "serverName": "string",
-  "serverId": "string",
-  "gameCode": "IW4",
-  "mapName": "string",
-  "orderByKey": "score",
-  "shouldOrderDescending": true,
-  "clientInfo": [
-    {
-      "clientName": "string",
-      "clientId": 0,
-      "score": 0,
-      "ping": 0,
-      "kills": 0,
-      "deaths": 0,
-      "scorePerMinute": 0.0,
-      "kdr": 0.0,
-      "zScore": 0.0,
-      "team": "None"
-    }
-  ]
-}
-```
 
 ---
 
 #### GET `/api/server/{id}/history`
 
-Retrieves server client history.
+Retrieve client history.
 
-| Parameter | Type | Location | Required | Description |
-|-----------|------|----------|----------|-------------|
-| `id` | `string` | Route | Yes | Server ID |
+| Parameter | Type | Location | Description |
+|-----------|------|----------|-------------|
+| `id` | `string` | Route | Server ID |
 
 **Response:** `IEnumerable<ClientCountSnapshot>`
 
@@ -739,58 +471,42 @@ Retrieves server client history.
 
 **Base Route:** `api/stats`
 
-#### GET `/api/stats/{clientId}/advanced`
+---
 
-Retrieves advanced client statistics.
+#### GET `/api/stats/{clientId:int}/advanced`
 
-| Parameter | Type | Location | Required | Description |
-|-----------|------|----------|----------|-------------|
-| `clientId` | `int` | Route | Yes | Client ID |
-| `serverId` | `string?` | Query | No | Filter by server |
+Retrieve advanced client statistics.
 
-**Response:** `AdvancedStatsInfo`
+| Parameter | Type | Location | Description |
+|-----------|------|----------|-------------|
+| `clientId` | `int` | Route | Client ID |
+| `serverId` | `string?` | Query | Server filter |
+
+**Response:** `AdvancedStatsInfo` or `404 Not Found`
 
 ---
 
 #### GET `/api/stats/top`
 
-Retrieves top players.
+Retrieve top players.
 
-| Parameter | Type | Location | Required | Description |
-|-----------|------|----------|----------|-------------|
-| `count` | `int` | Query | No | Number of players (default: 25) |
-| `offset` | `int` | Query | No | Items to skip (default: 0) |
-| `serverId` | `string?` | Query | No | Filter by server |
+| Parameter | Type | Location | Default | Description |
+|-----------|------|----------|---------|-------------|
+| `count` | `int` | Query | 25 | Number of players |
+| `offset` | `int` | Query | 0 | Items to skip |
+| `serverId` | `string?` | Query | — | Server filter |
 
 **Response:** `TopStatsResponse`
 
-```json
-{
-  "players": [
-    {
-      "name": "string",
-      "clientId": 0,
-      "kills": 0,
-      "deaths": 0,
-      "kdr": 0.0,
-      "rating": 0.0,
-      "ranking": 1,
-      "timePlayed": 0
-    }
-  ],
-  "totalRankedClients": 0
-}
-```
-
 ---
 
-#### GET `/api/stats/{clientId}`
+#### GET `/api/stats/{clientId:int}`
 
-Retrieves client statistics.
+Retrieve client statistics.
 
-| Parameter | Type | Location | Required | Description |
-|-----------|------|----------|----------|-------------|
-| `clientId` | `int` | Route | Yes | Client ID |
+| Parameter | Type | Location | Description |
+|-----------|------|----------|-------------|
+| `clientId` | `int` | Route | Client ID |
 
 **Response:** `IList<StatsInfoResult>`
 
@@ -798,75 +514,54 @@ Retrieves client statistics.
 
 #### GET `/api/stats/message/context`
 
-Retrieves chat message context around a timestamp.
+Retrieve chat context around a timestamp.
 
-| Parameter | Type | Location | Required | Description |
-|-----------|------|----------|----------|-------------|
-| `serverId` | `string` | Query | Yes | Server ID |
-| `when` | `long` | Query | Yes | Unix timestamp |
+| Parameter | Type | Location | Description |
+|-----------|------|----------|-------------|
+| `serverId` | `string` | Query | Server ID |
+| `when` | `long` | Query | Unix timestamp |
 
 **Response:** `List<MessageResponse>`
 
 ---
 
-#### GET `/api/stats/penalty/{penaltyId}/context`
+#### GET `/api/stats/message/search`
 
-Retrieves automated penalty context information.
+Search chat messages.
 
-| Parameter | Type | Location | Required | Description |
-|-----------|------|----------|----------|-------------|
-| `penaltyId` | `int` | Route | Yes | Penalty ID |
+| Parameter | Type | Location | Description |
+|-----------|------|----------|-------------|
+| `messageContains` | `string` | Query | Search text |
+| `isExactMatch` | `bool` | Query | Exact match |
+| `clientId` | `int?` | Query | Client filter |
+| `serverId` | `string?` | Query | Server filter |
+| `sentAfter` | `DateTime?` | Query | After date |
+| `sentBefore` | `DateTime?` | Query | Before date |
+| `direction` | `SortDirection` | Query | Sort direction |
+| `offset` | `int` | Query | Items to skip |
+| `count` | `int` | Query | Items to return |
+
+**Response:** `ResourceQueryHelperResult<MessageResponse>`
+
+---
+
+#### GET `/api/stats/penalty/{penaltyId:int}/context`
+
+Retrieve automated penalty context.
+
+| Parameter | Type | Location | Description |
+|-----------|------|----------|-------------|
+| `penaltyId` | `int` | Route | Penalty ID |
 
 **Authorization:** `Permissions.BanManagementPage.Read`
 
-**Response:** `List<Dictionary<string, string>>`
-
----
-
-### AccountController
-
-**Route:** `/Account`
-
-#### POST `/Account/Login`
-
-Authenticates via form submission.
-
-| Parameter | Type | Location | Required | Description |
-|-----------|------|----------|----------|-------------|
-| `clientId` | `int` | Form | Yes | Client ID |
-| `password` | `string` | Form | Yes | Password |
-
-**Response:** Redirect on success, `401 Unauthorized` on failure
-
----
-
-#### POST `/Account/Logout`
-
-Logs out and redirects to home.
-
-**Response:** Redirect to `/`
+**Response:** `List<Dictionary<string, string>>` or `404 Not Found`
 
 ---
 
 ## Common Objects
 
-### PaginationRequest
-
-Base class for paginated requests.
-
-| Property | Type | Description |
-|----------|------|-------------|
-| `offset` | `int` | Number of items to skip |
-| `count` | `int` | Number of items to return (default: 50) |
-| `filter` | `string` | Filter query string |
-| `direction` | `SortDirection` | `Ascending` or `Descending` |
-| `sortColumn` | `string` | Column to sort by |
-| `before` | `DateTime?` | Filter before date |
-| `after` | `DateTime?` | Filter after date |
-
 ### Game Enum
-
-Supported game types:
 
 | Value | Description |
 |-------|-------------|
@@ -884,8 +579,6 @@ Supported game types:
 
 ### Permission Enum
 
-Client permission levels:
-
 | Value | Level |
 |-------|-------|
 | `Banned` | -1 |
@@ -898,24 +591,24 @@ Client permission levels:
 | `Owner` | 6 |
 | `Console` | 7 |
 
-### MetaType Enum
+### SortDirection Enum
 
-Client metadata types for filtering profile data.
+| Value | Description |
+|-------|-------------|
+| `Ascending` | Oldest first |
+| `Descending` | Newest first |
 
 ---
 
 ## Sensitive Data Filtering
 
-The following fields are automatically filtered based on user permissions:
+Fields are filtered based on user permissions:
 
-| Required Permission | Filtered Fields |
-|---------------------|-----------------|
-| `ClientIPAddress.Read` | `IPAddress`, `IPs`, `CurrentClientIp`, `MatchedClientIp`, `OffenderIPAddress`, `PunisherIPAddress` |
-| `ClientGuid.Read` | `NetworkId`, `OffenderNetworkId`, `PunisherNetworkId` |
-| `ClientLevel.Read` | `Level`, `LevelInt`, `ClientLevel`, `ClientLevelValue`, `OffenderLevel`, `PunisherLevel` (defaults to "User") |
-
-> [!IMPORTANT]
-> Sensitive fields will be omitted or masked if the requesting user lacks the appropriate permissions.
+| Permission | Filtered Fields |
+|------------|-----------------|
+| `ClientIPAddress.Read` | IP addresses |
+| `ClientGuid.Read` | NetworkId/GUID |
+| `ClientLevel.Read` | Permission levels (defaults to "User") |
 
 ---
 
@@ -923,12 +616,8 @@ The following fields are automatically filtered based on user permissions:
 
 ### ErrorResponse
 
-Standard error response format:
-
 ```json
-{
-  "messages": ["Error message 1", "Error message 2"]
-}
+{ "messages": ["Error message 1", "Error message 2"] }
 ```
 
 ### HTTP Status Codes
@@ -937,8 +626,8 @@ Standard error response format:
 |------|-------------|
 | `200` | Success |
 | `204` | Success (no content) |
-| `400` | Bad Request - Invalid parameters |
-| `401` | Unauthorized - Authentication required |
-| `403` | Forbidden - Insufficient permissions |
-| `404` | Not Found - Resource does not exist |
+| `400` | Bad Request |
+| `401` | Unauthorized |
+| `403` | Forbidden |
+| `404` | Not Found |
 | `500` | Internal Server Error |
