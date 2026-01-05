@@ -1,7 +1,4 @@
-### Wiki
-
 * [Overview](https://github.com/RaidMax/IW4M-Admin/wiki)
-* [Getting Started](https://github.com/RaidMax/IW4M-Admin/wiki/Getting-Started)
 * [FAQ](https://github.com/RaidMax/IW4M-Admin/wiki/FAQ)
 * [Knowledge Base](https://github.com/RaidMax/IW4M-Admin/wiki/Knowledge-Base)
 
@@ -9,10 +6,9 @@
 
 ### Setup & Configuration
 
-* [Docker Setup](https://github.com/RaidMax/IW4M-Admin/wiki/Docker-Setup-Configuration)
+* [Getting Started](https://github.com/RaidMax/IW4M-Admin/wiki/Getting-Started)
 * [Configuration](https://github.com/RaidMax/IW4M-Admin/wiki/Configuration)
-* [Game Interface](https://github.com/RaidMax/IW4M-Admin/wiki/GameInterface)
-* [Game Log Server](https://github.com/RaidMax/IW4M-Admin/wiki/Game-Log-Server)
+* [Docker Setup](https://github.com/RaidMax/IW4M-Admin/wiki/Docker-Setup-Configuration)
 
 ---
 
@@ -32,3 +28,5 @@
 * [Plugin Development](https://github.com/RaidMax/IW4M-Admin/wiki/Plugin-Development)
   * [Examples](https://github.com/RaidMax/IW4M-Admin/wiki/Plugin-Examples)
   * [Building Locally](https://github.com/RaidMax/IW4M-Admin/wiki/Building-Locally)
+* [Game Interface](https://github.com/RaidMax/IW4M-Admin/wiki/GameInterface)
+* [Game Log Server](https://github.com/RaidMax/IW4M-Admin/wiki/Game-Log-Server)
