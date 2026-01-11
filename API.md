@@ -467,6 +467,81 @@ Retrieve client history.
 
 ---
 
+#### GET `/api/server/parsers`
+
+Retrieve available RCon and Event parser names.
+
+**Response:** `IEnumerable<string>`
+
+---
+
+#### POST `/api/server/add`
+
+Dynamically add a server at runtime.
+
+**Authorization:** `Owner` role required
+
+**Request Body:**
+```json
+{
+  "ipAddress": "192.168.1.100",
+  "port": 28960,
+  "password": "rcon_password",
+  "rConParserVersion": "IW4",
+  "eventParserVersion": "IW4",
+  "persistToConfiguration": false,
+  "customHostname": "My Server",
+  "gameLogServerUrl": null,
+  "manualLogPath": null,
+  "reservedSlotNumber": 0
+}
+```
+
+| Field | Type | Required | Description |
+|-------|------|----------|-------------|
+| `ipAddress` | `string` | Yes | Server IP address |
+| `port` | `int` | Yes | RCON port |
+| `password` | `string` | Yes | RCON password |
+| `rConParserVersion` | `string` | Yes | Parser name (e.g., "IW4", "T6") |
+| `eventParserVersion` | `string` | Yes | Event parser name |
+| `persistToConfiguration` | `bool` | No | Save to config file (default: false) |
+| `customHostname` | `string` | No | Custom display name |
+| `gameLogServerUrl` | `string` | No | Remote log server URL |
+| `manualLogPath` | `string` | No | Local log path |
+| `reservedSlotNumber` | `int` | No | Reserved slots |
+
+**Response (200 OK):**
+```json
+{
+  "serverId": "192.168.1.100:28960",
+  "hostname": "My Server",
+  "game": "IW4",
+  "persisted": false
+}
+```
+
+**Error Response (400 Bad Request):**
+```json
+{ "messages": ["Server already exists", "Invalid parser version"] }
+```
+
+---
+
+#### DELETE `/api/server/{id}`
+
+Remove a server at runtime.
+
+**Authorization:** `Owner` role required
+
+| Parameter | Type | Location | Description |
+|-----------|------|----------|-------------|
+| `id` | `string` | Route | Server ID (IP:Port format) |
+| `persist` | `bool` | Query | Remove from config file (default: false) |
+
+**Response:** `204 No Content` or `404 Not Found`
+
+---
+
 ### StatsController
 
 **Base Route:** `api/stats`
