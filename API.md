@@ -475,7 +475,7 @@ Retrieve available RCon and Event parser names.
 
 ---
 
-#### POST `/api/server/add`
+#### POST `/api/server`
 
 Dynamically add a server at runtime.
 
