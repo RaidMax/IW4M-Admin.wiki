@@ -504,7 +504,7 @@ Dynamically add a server at runtime.
 | `password` | `string` | Yes | RCON password |
 | `rConParserVersion` | `string` | Yes | Parser name (e.g., "IW4", "T6") |
 | `eventParserVersion` | `string` | Yes | Event parser name |
-| `persistToConfiguration` | `bool` | No | Save to config file (default: false) |
+| `persistToConfiguration` | `bool` | No | Save to config file (default: true) |
 | `customHostname` | `string` | No | Custom display name |
 | `gameLogServerUrl` | `string` | No | Remote log server URL |
 | `manualLogPath` | `string` | No | Local log path |
@@ -536,7 +536,7 @@ Remove a server at runtime.
 | Parameter | Type | Location | Description |
 |-----------|------|----------|-------------|
 | `id` | `string` | Route | Server ID (IP:Port format) |
-| `persist` | `bool` | Query | Remove from config file (default: false) |
+| `shouldPersist` | `bool` | Query | Remove from config file (default: true) |
 
 **Response:** `204 No Content` or `404 Not Found`
 
