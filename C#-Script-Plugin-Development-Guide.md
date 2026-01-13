@@ -496,7 +496,7 @@ player.Tell("^2Success! ^7Your score: ^3" + score);
 
 ## Complete Example
 
-See [SimpleWelcome.cs](./SimpleWelcome.cs) for a complete, documented example that demonstrates:
+See [SimpleWelcome Plugin](https://github.com/RaidMax/IW4M-Admin/wiki/CS-Plugin-Examples) for a complete, documented example that demonstrates:
 
 - Plugin structure with `IPluginV2`
 - Configuration with `RegisterDependencies`
