@@ -213,12 +213,6 @@ public class SimpleWelcomeConfiguration
  *    - Commands: Add more Command classes (like HelloCommand) for players to use
  *    - Configuration: Add more settings to SimpleWelcomeConfiguration
  * 
- * 6. CONFIGURATION OPTIONS:
- *    - This plugin uses FULL DI-based configuration (custom config class)
- *    - See SimpleWelcomeSharedConfig.cs for the simpler shared config approach
- *    - Shared config (ICsScriptPluginConfiguration) is better for simple key-value settings
- *    - Full DI config is better for complex nested objects, validation, etc.
- * 
  * COLOR CODES (use (Color::Name) syntax):
  * (Color::Black)   (Color::Red)     (Color::Green)   (Color::Yellow)
  * (Color::Blue)    (Color::Cyan)    (Color::Purple)  (Color::Pink)
