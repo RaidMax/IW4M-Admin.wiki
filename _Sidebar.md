@@ -26,6 +26,7 @@
 
 * [Plugins](https://github.com/RaidMax/IW4M-Admin/wiki/Plugins)
 * [CS Script Plugin Development](https://github.com/RaidMax/IW4M-Admin/wiki/C%23-Script-Plugin-Development-Guide)
+  * [Examples](https://github.com/RaidMax/IW4M-Admin/wiki/CS-Plugin-Examples)
 * [JS Plugin Development](https://github.com/RaidMax/IW4M-Admin/wiki/Plugin-Development)
   * [Examples](https://github.com/RaidMax/IW4M-Admin/wiki/JS-Plugin-Examples)
   * [Building Locally](https://github.com/RaidMax/IW4M-Admin/wiki/Building-Locally)
