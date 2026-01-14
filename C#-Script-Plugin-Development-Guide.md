@@ -25,7 +25,7 @@ IW4MAdmin supports loading `.cs` script files directly from the `Plugins/` folde
 | **Hot Reload** | ✅ Save & auto-reload | ✅ Supported |
 | **Debugging** | ✅ Full .NET debugging | ⚠️ Limited |
 | **All .NET APIs** | ✅ Full access | ⚠️ Subset |
-| **Dependency Injection** | ✅ Native support | ⚠️ Subset |
+| **Dependency Injection** | ✅ Native support | ⚠️ Via 'Service Locator' Subsystem |
 
 C# script plugins provide **rapid development** with the full power of .NET, making them ideal for complex plugins that need access to databases, logging, configuration, and the complete IW4MAdmin API.
 
