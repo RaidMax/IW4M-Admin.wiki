@@ -11,7 +11,7 @@ IW4MAdmin supports loading `.cs` script files directly from the `Plugins/` folde
 - **VS Code** with the [C# Dev Kit](https://marketplace.visualstudio.com/items?itemName=ms-dotnettools.csdevkit) extension
 
 > [!NOTE]
-> C# Script plugins are designed for **rapid development** without requiring a full IDE or project compilation. If you're using Visual Studio and are comfortable with compiled plugins, you may prefer the traditional [Plugin Development](https://github.com/RaidMax/IW4M-Admin/tree/develop/Plugins) approach instead.
+> C# Script plugins are designed for **rapid development** without requiring a full IDE or project compilation. If you're using Visual Studio and are comfortable with compiled plugins, you may prefer the traditional [Plugin Development](https://github.com/RaidMax/IW4M-Admin/wiki/Plugin-Development) approach instead.
 
 ---
 
