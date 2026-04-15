@@ -32,3 +32,4 @@
   * [Building Locally](https://github.com/RaidMax/IW4M-Admin/wiki/Building-Locally)
 * [Game Interface](https://github.com/RaidMax/IW4M-Admin/wiki/GameInterface)
 * [Game Log Server](https://github.com/RaidMax/IW4M-Admin/wiki/Game-Log-Server)
+* [Zombie Stats](https://github.com/RaidMax/IW4M-Admin/wiki/Zombie-Stats)
