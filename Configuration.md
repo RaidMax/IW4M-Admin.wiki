@@ -204,6 +204,7 @@ Per-server settings under `Servers`:
 | `CustomHostname` | Override server name | — |
 | `RConParserVersion` | RCon parser name | — |
 | `EventParserVersion` | Event parser name | — |
+| `PerformanceBucketCode` | Performance bucket for stat grouping (see [Stats Plugin](https://github.com/RaidMax/IW4M-Admin/wiki/Plugins#performance-buckets)) | — |
 
 ---
 

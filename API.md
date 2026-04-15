@@ -429,6 +429,16 @@ Retrieve all servers.
 
 **Response:** `IEnumerable<ServerInfo>`
 
+Notable fields in `ServerInfo`:
+
+| Field | Type | Description |
+|-------|------|-------------|
+| `performanceBucket` | `string?` | Performance bucket code assigned to this server (see [Performance Buckets](https://github.com/RaidMax/IW4M-Admin/wiki/Plugins#performance-buckets)) |
+| `isZombieServer` | `bool` | Whether the server is running a zombie gametype |
+| `zombieRoundNumber` | `int?` | Current zombie round number (null if no match in progress) |
+| `rconRoundTripMs` | `double?` | RCon latency in milliseconds |
+| `gameLogPipelineMs` | `double?` | Game log pipeline latency in milliseconds |
+
 ---
 
 #### GET `/api/server/{id}`
@@ -570,6 +580,7 @@ Retrieve top players.
 | `count` | `int` | Query | 25 | Number of players |
 | `offset` | `int` | Query | 0 | Items to skip |
 | `serverId` | `string?` | Query | — | Server filter |
+| `performanceBucketCode` | `string?` | Query | — | Filter by [performance bucket](https://github.com/RaidMax/IW4M-Admin/wiki/Plugins#performance-buckets) |
 
 **Response:** `TopStatsResponse`
 

@@ -17,10 +17,43 @@ Track player performance, statistics, and rankings.
 - Elo rating (based on encounter wins)
 - Performance rating (average of Skill + Elo)
 - Global and per-server leaderboards
+- Performance buckets for isolated ranking pools
 
 **Qualification Requirements:**
-- Minimum 3 hours playtime
-- Connected within past 15 days
+- Minimum 3 hours playtime (configurable per bucket)
+- Connected within past 15 days (configurable per bucket)
+
+#### Performance Buckets
+
+Performance buckets let you group servers into isolated ranking pools. Players are ranked independently within each bucket, so leaderboards and Z-scores are computed separately. This is useful when you want to separate different play styles or game modes (e.g. competitive vs casual, or zombie servers vs multiplayer).
+
+**How it works:**
+1. Set `PerformanceBucketCode` on each server in `IW4MAdminSettings.json` (see [Configuration](https://github.com/RaidMax/IW4M-Admin/wiki/Configuration))
+2. Servers with the same code share a ranking pool
+3. Servers without a code use the global (default) pool
+4. If a code doesn't exist in the database yet, it is auto-created on server startup
+
+**Per-bucket configuration** is set in `StatsPluginSettings.json` under `PerformanceBuckets`:
+
+```json
+{
+  "PerformanceBuckets": [
+    {
+      "Code": "competitive",
+      "ClientMinPlayTime": "03:00:00",
+      "RankingExpiration": "15.00:00:00"
+    }
+  ]
+}
+```
+
+| Setting | Description | Default |
+|---------|-------------|---------|
+| `Code` | Bucket identifier (matches server config) | — |
+| `ClientMinPlayTime` | Minimum playtime before a player appears on leaderboards | `03:00:00` (3 hours) |
+| `RankingExpiration` | How far back rankings are computed | `15.00:00:00` (15 days) |
+
+If a server's bucket code has no matching entry in `PerformanceBuckets`, the defaults above are used.
 
 **Commands:**
 
