@@ -1,20 +1,115 @@
-# Zombie Stats
-
-Zombie Stats is a tracking and analytics system for Call of Duty Zombies servers running on IW4MAdmin. It captures in-game telemetry (kills, downs, revives, points, power-ups, economy actions, and more) and surfaces the data through the web interface and REST API.
+Zombie Stats tracks your Call of Duty Zombies matches in IW4MAdmin. It records kills, downs, revives, points, power-ups, and more — then shows it all on the web interface so you can see how you and your friends performed.
 
 ## Supported Games
 
-| Game | Platform | Gametypes |
-|------|----------|-----------|
-| World at War (T4) | Plutonium | `zom`, `cmp` |
-| Black Ops (T5) | Plutonium | `zclassic`, `zstandard` |
-| Black Ops II (T6) | Plutonium | `zclassic`, `zstandard`, `zcleansed`, `zgrief` |
+| Game | Platform |
+|------|----------|
+| World at War | Plutonium T4 |
+| Black Ops | Plutonium T5 |
+| Black Ops II | Plutonium T6 |
 
-IW4MAdmin automatically detects zombie servers based on game and gametype. No manual configuration is required.
+Zombie servers are detected automatically based on gametype. No configuration needed.
 
-## What's Tracked
+## What Do I Get for Free?
 
-The GSC scripts installed on your game server emit telemetry for the following events:
+The free Zombie Stats plugin is included with every IW4MAdmin installation. It gives you:
+
+- **Kill/Death tracking** on zombie servers (same stats page you're used to from multiplayer)
+- **Hit location tracking** so you can see your headshot percentage
+- **Live round display** showing the current round number on the server list and API
+- **Zombie server badge** so you can tell which servers are running zombies at a glance
+
+This works out of the box once you install the GSC script on your game server (see [Setup](#setup) below).
+
+## What Does Premium Add?
+
+[Zombie Stats Premium](https://store.raidmax.org/plugins) unlocks the full experience:
+
+- **Leaderboards** — see who reached the highest round, filtered by game, map, and player count
+- **Map Records** — track the best performances across every map (highest round, most kills, best economy, and more)
+- **Match History** — browse your past matches with detailed round-by-round breakdowns
+- **Event Timeline** — visual timeline of everything that happened in a match: downs, power-ups, box hits, perks, purchases. You can filter by category and zoom in
+- **Full Match View** — see every player's stats side-by-side for any match
+- **In-Game Announcements** — automatic broadcasts when someone breaks a record, hits a milestone round, or finishes a match
+- **Player Stats Page** — zombie-specific stats replace the standard multiplayer stats on zombie servers
+- **REST API** — all leaderboard, match history, and record data available for Discord bots, custom dashboards, or community tools
+
+Without Premium, player stat pages on zombie servers show a notice directing you to the store. Everything else in IW4MAdmin continues to work normally.
+
+## Setup
+
+### 1. Install the GSC Script
+
+Copy the script for your game to your Plutonium server's scripts folder:
+
+| Game | Script | Where to Put It |
+|------|--------|-----------------|
+| World at War | `_zm_stats_t4.gsc` | `%LOCALAPPDATA%\Plutonium\storage\t4\raw\scripts\sp\` |
+| Black Ops | `_zm_stats_t5.gsc` | `%LOCALAPPDATA%\Plutonium\storage\t5\scripts\sp\zom\` |
+| Black Ops II | `_zm_stats_t6.gsc` | `%LOCALAPPDATA%\Plutonium\storage\t6\scripts\zm\` |
+
+Or run `deploy.bat` from the `GameFiles` directory to deploy all scripts at once.
+
+> You do **not** need the Game Interface scripts installed. Zombie Stats works independently.
+
+### 2. Install Premium (Optional)
+
+Purchase [Zombie Stats Premium](https://store.raidmax.org/plugins) and drop the plugin DLL into your IW4MAdmin `Plugins` folder. It activates automatically on restart — no configuration required.
+
+### 3. Restart
+
+Restart your game server (to load the GSC script) and IW4MAdmin (to detect the plugin). Stats start tracking as soon as players join a zombie match.
+
+## Using the Web Interface
+
+### Leaderboard *(Premium)*
+
+Go to `/stats/zombies` in the web interface (or click "Zombie Leaderboard" in the navigation menu). Filter by game, map, and player count. Click any entry to see full match details.
+
+A records bar at the top shows notable achievements across all maps.
+
+### Match History *(Premium)*
+
+On any player's stat page, scroll down to see their zombie match history. Each match shows:
+
+- Round-by-round stats (kills, deaths, downs, revives, points, time per round)
+- An interactive event timeline you can filter and zoom into
+
+### Player Stats *(Premium)*
+
+When you view a player's stat page on a zombie server, you'll see zombie-specific metrics instead of the standard multiplayer stats.
+
+## FAQ
+
+### Do I need any other scripts for this to work?
+
+No. The Zombie Stats GSC scripts are completely standalone. You don't need the Game Interface or AntiCheat scripts.
+
+### Why can't I see Mystery Box stats on Black Ops?
+
+Black Ops (T5) has timing issues with its internal mystery box state that cause inaccurate tracking. Box tracking is disabled on T5 to avoid showing wrong data. All other events work fine.
+
+### Can I use the API without Premium?
+
+The free server API (`GET /api/server`) includes `isZombieServer` and `zombieRoundNumber` for every zombie server. The dedicated zombie endpoints (`/api/zombie/*`) require Premium — they return 404 without it.
+
+### What happens if I uninstall Premium?
+
+IW4MAdmin keeps working normally. Free stats still track. Your data stays in the database — if you reinstall Premium later, everything comes back.
+
+### Do I need to configure anything?
+
+No. Both free and premium auto-detect zombie servers and start working immediately. Premium has optional settings for in-game announcements (record broadcasts, round milestones, match summaries) you can tweak if you want.
+
+---
+
+## Technical Reference
+
+The sections below are for developers and advanced users who want to integrate with the API or understand what's tracked under the hood.
+
+### Tracked Events
+
+The GSC scripts emit telemetry for these events:
 
 | Event | T4 | T5 | T6 |
 |-------|:--:|:--:|:--:|
@@ -35,138 +130,48 @@ The GSC scripts installed on your game server emit telemetry for the following e
 | Round Progress | Yes | Yes | Yes |
 | Points Earned/Spent | Yes | Yes | Yes |
 
-> **Note:** Mystery Box tracking is disabled on T5 due to timing issues with the game's internal state management. All other events are fully supported.
+### Supported Gametypes
 
-## Free vs Premium
+| Game | Gametypes |
+|------|-----------|
+| World at War (T4) | `zom`, `cmp` |
+| Black Ops (T5) | `zclassic`, `zstandard` |
+| Black Ops II (T6) | `zclassic`, `zstandard`, `zcleansed`, `zgrief` |
 
-### Free (Zombie Stats Plugin)
+### API Endpoints
 
-The free Zombie Stats plugin is included with IW4MAdmin and provides:
+#### Free Endpoints
 
-- **Basic stat bridging** — zombie kills, damage, and deaths are converted to standard Stats plugin events, giving you K/D ratios and hit location tracking on zombie servers
-- **Live round tracking** — current round number is displayed on the server in the web interface and API (`zombieRoundNumber` field)
-- **Zombie server identification** — servers running zombie gametypes are flagged in the API (`isZombieServer` field)
+Included in the standard server API:
 
-The free plugin requires the GSC scripts to be installed on your game server. Without the scripts, IW4MAdmin cannot receive zombie telemetry.
-
-### Premium ([Zombie Stats Premium](https://store.raidmax.org/plugins))
-
-Zombie Stats Premium unlocks the full analytics suite:
-
-- **Leaderboards** — ranked by highest round, filterable by game, map, and player count
-- **Map Records** — track records across all maps (highest round, most kills, best economy, etc.)
-- **Match History** — per-player match history with round-by-round stat breakdowns
-- **Event Timeline** — visual timeline of every match event (downs, power-ups, box hits, perks) with filtering and zoom
-- **Match Detail** — full multi-player match view with per-player stats, round breakdowns, and event timelines
-- **In-Game Announcements** — configurable broadcasts for broken records, personal bests, round milestones, and match summaries
-- **REST API** — programmatic access to all leaderboard, match history, and record data (see [API Endpoints](#api-endpoints) below)
-- **Advanced Player Stats** — zombie-specific metrics on player stat pages (replacing the "Available with Zombie Stats Premium" notice)
-
-## Installation
-
-### 1. Install the GSC Scripts
-
-Copy the appropriate script for your game to your Plutonium server's scripts directory:
-
-| Game | Script | Destination |
-|------|--------|-------------|
-| T4 (WaW) | `_zm_stats_t4.gsc` | `%LOCALAPPDATA%\Plutonium\storage\t4\raw\scripts\sp\` |
-| T5 (BO1) | `_zm_stats_t5.gsc` | `%LOCALAPPDATA%\Plutonium\storage\t5\scripts\sp\zom\` |
-| T6 (BO2) | `_zm_stats_t6.gsc` | `%LOCALAPPDATA%\Plutonium\storage\t6\scripts\zm\` |
-
-Or run `deploy.bat` from the `GameFiles` directory to deploy all scripts at once.
-
-> The Zombie Stats GSC scripts are independent of the Game Interface scripts. You do not need the Game Interface installed for Zombie Stats to work.
-
-### 2. Install the Premium Plugin (Optional)
-
-Purchase [Zombie Stats Premium](https://store.raidmax.org/plugins) and place the plugin DLL in your IW4MAdmin `Plugins` directory. The premium features activate automatically on next restart — no additional configuration is needed.
-
-### 3. Restart
-
-Restart your game server (to load the GSC script) and IW4MAdmin (to detect the plugin). Zombie data will start flowing as soon as players connect to a zombie match.
-
-## Web Interface
-
-### Leaderboard
-
-The Zombie Leaderboard page (`/stats/zombies`) shows ranked matches filtered by game, map, and player count. Each entry can be expanded to view full match detail with per-player stats and event timelines.
-
-A records marquee at the top displays notable map records (highest round, most kills, etc.).
-
-> The leaderboard page is only available when Zombie Stats Premium is installed. Without it, the page returns a 404.
-
-### Match History
-
-Each player's stat page includes their zombie match history with:
-
-- Round-by-round breakdowns (kills, deaths, downs, revives, points, duration per round)
-- Interactive event timeline with category filtering (Critical, Power-ups, Economy, All)
-- Timeline zoom (1x to 5x) for detailed inspection
-
-### Player Stats
-
-With Premium installed, player stat pages on zombie servers show zombie-specific metrics instead of the standard multiplayer stats. Without Premium, a notice is shown directing users to the store.
-
-## API Endpoints
-
-### Free Endpoints
-
-Zombie information is included in existing API responses:
-
-**`GET /api/server`** — server list includes:
+**`GET /api/server`** returns:
 - `isZombieServer` (bool) — whether the server is running a zombie gametype
 - `zombieRoundNumber` (int, nullable) — current round number if a match is in progress
 
-### Premium Endpoints
+#### Premium Endpoints
 
-All premium endpoints are under `/api/zombie`. They return `404 Not Found` when the Premium plugin is not installed.
+All under `/api/zombie`. Return `404` when Premium is not installed.
 
-#### Leaderboard Metadata
+**`GET /api/zombie/leaderboard/metadata`**
+Returns available games, maps, and player counts for building leaderboard filters.
 
-```
-GET /api/zombie/leaderboard/metadata
-```
-
-Returns available games, maps, and player counts for populating leaderboard filters.
-
-#### Leaderboard Entries
-
-```
-GET /api/zombie/leaderboard?game={game}&mapId={mapId}&playerCount={playerCount}&offset={offset}&count={count}
-```
+**`GET /api/zombie/leaderboard`**
 
 | Parameter | Type | Default | Description |
 |-----------|------|---------|-------------|
-| `game` | enum | required | Game code (e.g. `T4`, `T5`, `T6`) |
+| `game` | enum | required | Game code (`T4`, `T5`, `T6`) |
 | `mapId` | int | required | Map identifier from metadata |
 | `playerCount` | int | required | Player count filter |
 | `offset` | int | `0` | Pagination offset |
 | `count` | int | `25` | Page size (max 100) |
 
-Returns ranked leaderboard entries with player stats per match.
+**`GET /api/zombie/leaderboard/records?game={game}&mapId={mapId}`**
+Returns stat records for a map (highest round, most kills, etc.).
 
-#### Map Records
-
-```
-GET /api/zombie/leaderboard/records?game={game}&mapId={mapId}
-```
-
-Returns stat records for a specific map across all player counts (e.g. "Highest Round", "Most Kills").
-
-#### Match Detail
-
-```
-GET /api/zombie/match/{matchId}
-```
-
+**`GET /api/zombie/match/{matchId}`**
 Returns full match detail with all players' stats, round breakdowns, and event timelines.
 
-#### Player Match History
-
-```
-GET /api/zombie/client/{clientId}/history?serverEndpoint={serverEndpoint}&offset={offset}&count={count}
-```
+**`GET /api/zombie/client/{clientId}/history`**
 
 | Parameter | Type | Default | Description |
 |-----------|------|---------|-------------|
@@ -174,31 +179,3 @@ GET /api/zombie/client/{clientId}/history?serverEndpoint={serverEndpoint}&offset
 | `serverEndpoint` | string | `null` | Filter by server (optional) |
 | `offset` | int | `0` | Pagination offset |
 | `count` | int | `10` | Page size (max 50) |
-
-Returns the player's recent zombie matches with round breakdowns and event timelines.
-
-## FAQ
-
-### Do I need the Game Interface scripts for Zombie Stats?
-
-No. The Zombie Stats GSC scripts are completely independent. They communicate directly with IW4MAdmin through the game log.
-
-### Why is Mystery Box tracking missing on T5?
-
-T5's internal mystery box state management has timing issues that cause inaccurate tracking (rapid re-pulls appear as a single use, and teddy detection conflicts with fast interactions). Box tracking is disabled on T5 to avoid reporting incorrect data.
-
-### Can I use the API without Premium?
-
-The free server API (`/api/server`) includes `isZombieServer` and `zombieRoundNumber` for all zombie servers. The dedicated zombie endpoints (`/api/zombie/*`) require Premium — they return 404 without it.
-
-### What happens if I uninstall Premium?
-
-IW4MAdmin continues to work normally. The free plugin still bridges basic stats. Existing data in the database is preserved, but leaderboards, match history, and the zombie API endpoints become unavailable until Premium is reinstalled.
-
-### Do I need to configure anything?
-
-No. Both the free and premium plugins auto-detect zombie servers by gametype and start processing events automatically. Premium includes optional configuration for in-game announcements (record broadcasts, round milestones, match summaries) which can be adjusted in the plugin settings.
-
-### How do I access the leaderboard?
-
-Navigate to `/stats/zombies` in the web interface, or use the "Zombie Leaderboard" link in the navigation menu. This page is only present when Premium is installed.
