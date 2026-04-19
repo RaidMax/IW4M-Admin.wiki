@@ -1,3 +1,7 @@
+# JS SCRIPTING IS BEING DEPRECATED.
+# Use the new scripting functionality: ["C# 'Scripting'"](https://github.com/RaidMax/IW4M-Admin/wiki/C%23-Script-Plugin-Development-Guide) 
+
+
 You can extend the functionality of IW4MAdmin by writing your own plugins.
 
 ### NuGet Package
