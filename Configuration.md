@@ -218,7 +218,7 @@ Per-server settings under `Servers`:
 | S1x | `S1x Parser` |
 | CoD4x | `CoD4x Parser` |
 | Plutonium IW5 | `Plutonium IW5 Parser` |
-| Plutonium T6 | `Plutonium T6 Parser` |
+| Plutonium T6 | `Plutonium T6 Parser (2024)` |
 | Plutonium T5 | `Plutonium T5 Parser` |
 | Plutonium T4 (MP) | `Plutonium T4 MP Parser` |
 | Plutonium T4 (CO-OP/Zombies) | `Plutonium T4 CO-OP/Zombies Parser` |
